@@ -7,8 +7,10 @@ classes:
     c.multi(chunks, cut), c.from_buffer(base, offsets, lengths, cut), c.coo(chunk, cut)
 
 Differences from the CPU classes:
-  * lz4 only, 8 kB blocks (the bitshuffle default), pixels u8/u16/u32/i8/i16/i32/f32; `pipeline` is
-    accepted and ignored;
+  * builtin decoder: lz4 only, 8 kB blocks (the bitshuffle default); when the optional `slabitz`
+    package is installed, `decoder="auto"` (default) also decodes bitshuffle-zstd chunks and LZ4
+    chunks of any block size (and `decoder="slabitz"` / `BSLZ4_DECODER=slabitz` selects it for
+    8 kB LZ4 too); pixels u8/u16/u32/i8/i16/i32/f32; `pipeline` is accepted and ignored;
   * `acc` chooses the accumulator of the matrix product: 'f64' (default: f32 weights, f64 sums as
     pyFAI), 'f32' (fast; relative error about 1e-6); a matrix from fixed_point_matrix is summed as
     'i64' (exact integer sums, returned as int64: divide by `powder_scale` for float);
@@ -70,7 +72,7 @@ else:
         from . import _backend_drv as cu
 backend = "driver" if cu.__name__.endswith("_backend_drv") else "cupy"
 from .. import _matrix, _toppix
-from .._pipeline import CODEC_LZ4
+from .._pipeline import CODEC_LZ4, CODEC_ZSTD
 
 BLOCK = 8192
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -182,18 +184,29 @@ def _bytes(buf):
     return buf.reshape(-1).view(np.uint8) if isinstance(buf, np.ndarray) else np.frombuffer(buf, np.uint8)
 
 
+def _try_import_slabitz():
+    try:
+        import slabitz
+        return slabitz
+    except ImportError:
+        return None
+
+
 def _chunk_header(cmp):
     """(total bytes, block bytes) from the 12-byte bitshuffle header."""
     return struct.unpack_from(">QI", cmp)
 
 
-_UNBLOCK_ERRORS = {  # err of the unblock and decompress kernels (bslz4_split.cu)
+_UNBLOCK_ERRORS = {  # err of the unblock and decompress kernels (bslz4_split.cu) and slabitz
     1: "a chunk is corrupt or truncated (a block lies outside it)",
     2: "a chunk is corrupt or truncated (its raw tail lies outside it)",
     3: "-106: a chunk is not a frame of the mask's size",
     4: "a chunk's blocks are not %d bytes, the only size the GPU decoder takes" % BLOCK,
     5: "a chunk is zstd: the GPU decoder does lz4 only",
     6: "a chunk is corrupt (an lz4 block does not decode to its size)",
+    -5: "a chunk is corrupt or truncated (slabitz)",
+    -6: "a chunk exceeds decoder limits (slabitz)",
+    -7: "a chunk uses an unsupported zstd feature (slabitz)",
 }
 
 
@@ -207,9 +220,12 @@ def _raise_bad_chunks(err, f0):
 
 
 class chunk2sparse(object):
-    """Decode bitshuffle-lz4 chunks of (ni, nj) frames into the pixels above a cut (and not
-    masked).  lz4 only (a zstd chunk is refused), and no from_frames; last_host counts the frames
-    that fell back to the host (see the module docstring)."""
+    """Decode bitshuffle-lz4 (and, when `slabitz` is installed, bitshuffle-zstd) chunks of
+    (ni, nj) frames into the pixels above a cut (and not masked).  No from_frames; last_host
+    counts the frames that fell back to the host (see the module docstring).
+
+    decoder: "auto" (default; or env BSLZ4_DECODER), "builtin", or "slabitz".
+      "auto" uses builtin for 8 kB-block LZ4, and slabitz for zstd or other LZ4 block sizes."""
 
     def __init__(
         self,
@@ -223,12 +239,30 @@ class chunk2sparse(object):
         group=None,
         unblock="gpu",
         device=None,
+        decoder=None,
     ):
         self._dev = cu.device_id() if device is None else int(device)
         cu.use_device(self._dev)  # another library may have made its own context current
-        if codec is not None and codec != CODEC_LZ4:
-            raise ValueError("the GPU decoder does lz4 only")
+        if decoder is None:
+            decoder = os.environ.get("BSLZ4_DECODER") or "auto"
+        if decoder not in ("auto", "builtin", "slabitz"):
+            raise ValueError("decoder must be 'auto', 'builtin', or 'slabitz'")
+        self.decoder = decoder
+        if decoder == "slabitz":
+            import slabitz  # noqa: F401
+        if codec is not None:
+            if codec == CODEC_LZ4:
+                pass
+            elif codec == CODEC_ZSTD:
+                if decoder == "builtin" or (decoder == "auto" and _try_import_slabitz() is None):
+                    raise ValueError("the GPU decoder does lz4 only")
+            else:
+                raise ValueError("the GPU decoder does lz4 only")
+        self._codec = codec
         self._codec_pending = codec is None
+        self._block_bytes = None
+        self._sbz_dec = None
+        self._use_slabitz = (decoder == "slabitz") or (decoder == "auto" and codec == CODEC_ZSTD)
         self.dtype = np.dtype(dtype)
         if (
             self.dtype.itemsize not in (1, 2, 4)
@@ -360,6 +394,30 @@ class chunk2sparse(object):
         c = np.floor(cut) if np.isfinite(cut) else (2.0**62 if cut > 0 else -(2.0**62))
         return np.int64(int(max(min(c, 2.0**62), -(2.0**62)))), np.float32(0)
 
+    def _get_slabitz_decoder(self):
+        import slabitz
+
+        if self._sbz_dec is None:
+            self._sbz_dec = slabitz.Decoder(device=self._dev)
+        return slabitz, self._sbz_dec
+
+    def _sbz_codec(self, sbz):
+        if self._codec == CODEC_ZSTD:
+            return sbz.ZSTD
+        if self._codec == CODEC_LZ4:
+            return sbz.LZ4
+        raise ValueError("unsupported codec %r for slabitz" % (self._codec,))
+
+    def _sbz_geom(self):
+        return (self.bpp, self.nbytes, self._block_bytes or BLOCK)
+
+    def _prepare_slabitz(self, slab, offs, lens):
+        self._slab = slab
+        self._slab_offs = np.asarray(offs, np.int64)
+        self._slab_lens = np.asarray(lens, np.int64)
+        self.stream.use()
+        return len(self._slab_offs)
+
     # -- one group of up to `group` chunks: upload, walk the block headers
     def _upload(self, chunk_views):
         n = len(chunk_views)
@@ -371,6 +429,8 @@ class chunk2sparse(object):
             slab[o : o + l] = v
         s = self.stream
         self.d_slab[: slab.size].set(slab, s)
+        if self._use_slabitz:
+            return self._prepare_slabitz(self.d_slab, offs, lens)
         if self.unblock == "cpu":
             self.d_off[:n].set(offs, s)
             self.d_end[:n].set(ends, s)
@@ -428,6 +488,20 @@ class chunk2sparse(object):
     # -- frames s0 .. s0 + n of the group (n <= batch): decompress, collect, matrix product
     def _decompress(self, s0, n, dense, stride):
         """frames s0 .. s0 + n of the group -> dense + f * stride bytes"""
+        if self._use_slabitz:
+            sbz, dec = self._get_slabitz_decoder()
+            dec.decode_device(
+                self._slab,
+                self._slab_offs[s0 : s0 + n],
+                self._slab_lens[s0 : s0 + n],
+                dense,
+                codec=self._sbz_codec(sbz),
+                geom=self._sbz_geom(),
+                stride=stride,
+                err=self.d_err[s0 : s0 + n],
+                stream=self.stream,
+            )
+            return
         self.k_decompress(
             (n, (self.ntot + 1) // 2),
             (32, 2),
@@ -574,9 +648,18 @@ class chunk2sparse(object):
         if self._codec_pending:  # the first chunk decides, as in the CPU classes
             from .. import _codec_of_chunk
 
-            if _codec_of_chunk(views[0]) != CODEC_LZ4:
+            c = _codec_of_chunk(views[0])
+            if c == CODEC_ZSTD:
+                if self.decoder == "builtin" or (
+                    self.decoder == "auto" and _try_import_slabitz() is None
+                ):
+                    raise ValueError("the GPU decoder does lz4 only")
+            elif c != CODEC_LZ4:
                 raise ValueError("the GPU decoder does lz4 only")
+            self._codec = c
             self._codec_pending = False
+        bs0 = None
+        any_non_default = False
         for v in views:
             try:
                 tot, bs = _chunk_header(v)
@@ -587,11 +670,21 @@ class chunk2sparse(object):
                     "Error decoding chunk: -106: the chunk is for %d bytes, expected %d"
                     % (tot, self.nbytes)
                 )
+            if bs0 is None:
+                bs0 = bs or BLOCK
             if bs not in (0, BLOCK):  # 0: the default, 8192 bytes
-                raise Exception(
-                    "Error decoding chunk: block size %d bytes; the GPU decoder takes %d"
-                    % (bs, BLOCK)
-                )
+                if self.decoder == "builtin" or (
+                    self.decoder == "auto" and _try_import_slabitz() is None
+                ):
+                    raise Exception(
+                        "Error decoding chunk: block size %d bytes; the GPU decoder takes %d"
+                        % (bs, BLOCK)
+                    )
+                any_non_default = True
+        self._block_bytes = bs0
+        self._use_slabitz = (self.decoder == "slabitz") or (
+            self.decoder == "auto" and (self._codec == CODEC_ZSTD or any_non_default)
+        )
 
     def _run(self, views, cut):
         cu.use_device(self._dev)  # another library may have made its own context current
@@ -656,7 +749,7 @@ class chunk2sparse(object):
         return nf, slab_bytes, lambda g0, G: self._upload(views[g0 : g0 + G])
 
     def _device_chunks(self, buf, offsets, lengths):
-        if self.unblock == "cpu":
+        if self.unblock == "cpu" and not self._use_slabitz:
             raise ValueError("chunks in GPU memory need unblock='gpu'")
         slab = cu.device_bytes(buf, self._dev)
         cu.wait_default(self.stream)  # work on the default stream (torch's) may still write buf
@@ -669,6 +762,23 @@ class chunk2sparse(object):
         ).any():
             raise Exception(
                 "Error decoding batch: -108: a chunk offset or size lies outside the buffer"
+            )
+        if self._use_slabitz:
+            if self._codec is None or self._block_bytes is None:
+                o0 = int(offs[0])
+                n0 = min(int(lens[0]), 20)
+                hdr = slab[o0 : o0 + n0].get()
+                _, bs0 = _chunk_header(hdr[:12])
+                self._block_bytes = bs0 or BLOCK
+                if self._codec is None:
+                    if n0 >= 20 and hdr[16:20].tobytes() == b"\x28\xb5\x2f\xfd":
+                        self._codec = CODEC_ZSTD
+                    else:
+                        self._codec = CODEC_LZ4
+            return (
+                len(offs),
+                lambda G: 0,
+                lambda g0, G: self._prepare_slabitz(slab, offs[g0 : g0 + G], lens[g0 : g0 + G]),
             )
         return (len(offs), lambda G: 0,
                 lambda g0, G: self._unblock(slab, offs[g0 : g0 + G], lens[g0 : g0 + G]))
@@ -824,6 +934,7 @@ class chunk2sparseCSC(chunk2sparse):
         group=None,
         unblock="gpu",
         device=None,
+        decoder=None,
     ):
         import scipy.sparse as ss
 
@@ -841,7 +952,8 @@ class chunk2sparseCSC(chunk2sparse):
             raise ValueError("acc must be one of %s" % list(ACC))
         self.acc = acc
         super(chunk2sparseCSC, self).__init__(
-            mask, dtype, codec, pipeline, batch, howmany, thresholds, group, unblock, device
+            mask, dtype, codec, pipeline, batch, howmany, thresholds, group, unblock, device,
+            decoder=decoder,
         )
         if self.kind == 2 and acc == "i64":
             raise ValueError("acc='i64' needs integer pixels")

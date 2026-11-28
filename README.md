@@ -69,6 +69,16 @@ avx512cs/avx2cs/sse2 on POWER/ARM) are skipped by
 
 The licences of the bundled upstream code are in `licenses/`.
 
+## Optional GPU zstd / variable-block LZ4 (`slabitz`)
+
+The CUDA classes (`bslz4_to_sparse.cuda.chunk2sparse` and `chunk2sparseCSC`)
+have a built-in decoder for 8 kB-block bitshuffle-LZ4 chunks. If the optional
+`slabitz` package is installed (`pip install bslz4_to_sparse[slabitz]`),
+`decoder="auto"` (the default, overridable via `BSLZ4_DECODER`) automatically
+delegates bitshuffle-zstd chunks and non-8 kB LZ4 chunks to `slabitz`, while
+keeping the built-in decoder for 8 kB LZ4 (`decoder="slabitz"` uses `slabitz`
+for 8 kB LZ4 as well, and `decoder="builtin"` forces the built-in decoder).
+
 ## Acknowledgements
 
 This package is mostly a regrouping of other people's work, put together
