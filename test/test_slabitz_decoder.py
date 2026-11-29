@@ -268,6 +268,30 @@ def test_corrupt_zstd_chunk_skipped(tmpdir):
     # Context survives and decodes valid chunks after an error
     assert np.array_equal(c.decompress([chunks[0], chunks[2], chunks[3]]).get(), want)
 
+    p_si = _example_path("silicon_u16_zstd2_256k.h5")
+    if p_si is not None:
+        si_chunks, si_dt, si_shape = _read_h5_chunks(p_si, 4)
+        si_want = b.decompress([si_chunks[0], si_chunks[2], si_chunks[3]], si_dt).reshape(
+            3, si_shape[0], si_shape[1]
+        )
+        si_c = g.chunk2sparse(np.ones(si_shape, np.uint8), si_dt, b.CODEC_ZSTD, decoder="auto")
+        for mode in ("magic", "len"):
+            si_bad = bytearray(si_chunks[1])
+            if mode == "magic":
+                si_bad[16:20] = b"\x00\x00\x00\x00"
+            else:
+                si_bad[12:16] = struct.pack(">I", len(si_bad))
+            si_mixed = [si_chunks[0], bytes(si_bad), si_chunks[2], si_chunks[3]]
+            si_out = _to_device(np.zeros((4, si_shape[0], si_shape[1]), si_dt))
+            with pytest.raises(Exception, match=r"corrupt.*chunks \[1\]"):
+                si_c.decompress(si_mixed, out=si_out)
+            si_err = si_c.d_err[:4].get()
+            assert si_err[0] == 0 and si_err[1] != 0 and si_err[2] == 0 and si_err[3] == 0
+            si_got = si_out.get()
+            assert np.array_equal(si_got[0], si_want[0])
+            assert np.array_equal(si_got[2], si_want[1])
+            assert np.array_equal(si_got[3], si_want[2])
+
 
 def test_non_default_lz4_block_size_and_env_override(tmpdir, monkeypatch):
     """Non-8 kB LZ4 uses slabitz in auto mode; BSLZ4_DECODER overrides default."""
