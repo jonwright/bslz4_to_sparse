@@ -85,9 +85,8 @@ def _rel(path):
 
 
 # (submodule, the one source its patches/<lib>/*.patch apply to)
-_PATCHED = (("lz4", "lz4/lib/lz4.c"),
-            # kcb: function-pointer dispatch on Windows, which has no ifunc
-            ("kcb", "kcb/src/bitshuffle.c"))
+_PATCHED = (  # kcb: function-pointer dispatch on Windows, which has no ifunc
+            ("kcb", "kcb/src/bitshuffle.c"),)
 
 
 def _patch_files(lib):
