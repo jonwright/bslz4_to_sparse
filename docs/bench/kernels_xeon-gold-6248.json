@@ -254,12 +254,12 @@
    ]
   }
  ],
- "date_utc": "2026-12-05 14:22",
+ "date_utc": "2026-12-05 19:23",
  "machine": {
   "compiler": "gcc (conda-forge gcc 13.3.0-2) 13.3.0",
   "cores_usable": 1,
   "cpu": "Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz",
-  "git": "v0.0.22-34-g475bee9",
+  "git": "v0.0.22-36-gcd39339",
   "numpy": "1.26.4",
   "platform": "linux_x86_64",
   "pyFAI": "2025.3.0",
@@ -354,7 +354,7 @@
   "mask": "mask.h5 of the example data; the masked pixels of the frames are -1 in the pixel type",
   "no_mask": "the same frames with the masked pixels 0 and an all-valid mask",
   "repeats": 2,
-  "seconds": 601,
+  "seconds": 581,
   "shape": [
    2162,
    2068
@@ -372,9 +372,9 @@
  "results": [
   {
    "axis": "decode",
-   "compressed_gbs": 0.10681818586315003,
+   "compressed_gbs": 0.1203717760200501,
    "data": "silicon",
-   "fps": 468.8519606313484,
+   "fps": 528.3420864681377,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -382,15 +382,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.1924892352282574,
+   "pixel_gbs": 4.724451844144855,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.10686813338680942,
+   "compressed_gbs": 0.12033189325405703,
    "data": "silicon",
-   "fps": 469.07119291101276,
+   "fps": 528.1670309485168,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -398,15 +398,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.194449617288449,
+   "pixel_gbs": 4.722886492086627,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.13712429209410004,
+   "compressed_gbs": 0.14309752997530234,
    "data": "silicon",
-   "fps": 601.873105024184,
+   "fps": 628.0911527216715,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -414,7 +414,7 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 5.381968565065614,
+   "pixel_gbs": 5.616411186554073,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
@@ -433,9 +433,9 @@
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.08384697418344267,
+   "compressed_gbs": 0.09445728126510926,
    "data": "silicon",
-   "fps": 368.02551851308755,
+   "fps": 414.5968325448887,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -443,15 +443,15 @@
     "mask": "pixel",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.2908959633606214,
+   "pixel_gbs": 3.707338143715036,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.10703682383196603,
+   "compressed_gbs": 0.1203771128584304,
    "data": "silicon",
-   "fps": 469.8116178237966,
+   "fps": 528.3655111979059,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -459,7 +459,7 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.201070520552159,
+   "pixel_gbs": 4.724661308828034,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
@@ -478,9 +478,9 @@
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.10204038049559398,
+   "compressed_gbs": 0.11473781320319186,
    "data": "silicon",
-   "fps": 447.88096776161825,
+   "fps": 503.61320260380916,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -488,15 +488,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx2"
    },
-   "pixel_gbs": 4.004965945915359,
+   "pixel_gbs": 4.503325373305744,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.07498978770742137,
+   "compressed_gbs": 0.0866994559049267,
    "data": "silicon",
-   "fps": 329.14909301115773,
+   "fps": 380.545780273536,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -504,15 +504,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-c"
    },
-   "pixel_gbs": 2.9432617224767488,
+   "pixel_gbs": 3.402852544670928,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.08190319849570037,
+   "compressed_gbs": 0.09249033462034276,
    "data": "silicon",
-   "fps": 359.4937967387345,
+   "fps": 405.9634075957184,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -520,15 +520,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.214605034239259,
+   "pixel_gbs": 3.630137781549957,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.014110630265377644,
+   "compressed_gbs": 0.016695386678064,
    "data": "silicon",
-   "fps": 61.93511537578602,
+   "fps": 73.28026322724862,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -536,15 +536,15 @@
     "mask": "planes",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.5538257836139706,
+   "pixel_gbs": 0.6552744587464805,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.10697035867592809,
+   "compressed_gbs": 0.12039725376398812,
    "data": "silicon",
-   "fps": 469.5198854893607,
+   "fps": 528.4539147125633,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -552,15 +552,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.198461840682199,
+   "pixel_gbs": 4.725451815885012,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.0717351751982064,
+   "compressed_gbs": 0.08191601569996644,
    "data": "silicon",
-   "fps": 314.86377779343155,
+   "fps": 359.550054681157,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx2cs",
@@ -568,15 +568,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.8155219766697543,
+   "pixel_gbs": 3.215108094560656,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.06658520989439776,
+   "compressed_gbs": 0.0751027382968686,
    "data": "silicon",
-   "fps": 292.2592810931457,
+   "fps": 329.64486163790303,
    "kind": "sparsify",
    "pipeline": {
     "collect": "sse2",
@@ -584,15 +584,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.613391843831904,
+   "pixel_gbs": 2.9476949014017015,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.031098916800764577,
+   "compressed_gbs": 0.041914314160632356,
    "data": "silicon",
-   "fps": 136.50098995530414,
+   "fps": 183.97249694829495,
    "kind": "sparsify",
    "pipeline": {
     "collect": "scalar",
@@ -600,15 +600,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.2205962202120082,
+   "pixel_gbs": 1.6450879548315558,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.08181564077978679,
+   "compressed_gbs": 0.09249478918770529,
    "data": "silicon",
-   "fps": 359.10948383880304,
+   "fps": 405.9829598154534,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -616,15 +616,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.2111684959900595,
+   "pixel_gbs": 3.6303126181244982,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.13070292151611757,
+   "compressed_gbs": 0.15478690718244598,
    "data": "silicon",
-   "fps": 874.7864050664299,
+   "fps": 1035.9790011945954,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -632,15 +632,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 7.822368027268978,
+   "pixel_gbs": 9.26375738001011,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.13382949491173257,
+   "compressed_gbs": 0.15477430663335148,
    "data": "silicon",
-   "fps": 895.7123634857228,
+   "fps": 1035.8946665147246,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -648,15 +648,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 8.009488617084966,
+   "pixel_gbs": 9.263003256603996,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.14352701196936107,
+   "compressed_gbs": 0.15209916166818438,
    "data": "silicon",
-   "fps": 960.6172331436449,
+   "fps": 1017.9900900908417,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -664,7 +664,7 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 8.589870038521932,
+   "pixel_gbs": 9.10289996127519,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
@@ -683,9 +683,9 @@
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.1323079872839967,
+   "compressed_gbs": 0.15264045918757801,
    "data": "silicon",
-   "fps": 885.5290089553952,
+   "fps": 1021.6129602269417,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -693,15 +693,15 @@
     "mask": "pixel",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 7.918428735007431,
+   "pixel_gbs": 9.13529578196404,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.1327423531010989,
+   "compressed_gbs": 0.1525403278692298,
    "data": "silicon",
-   "fps": 888.4361919565013,
+   "fps": 1020.9427876325087,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -709,15 +709,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 7.944424858433177,
+   "pixel_gbs": 9.129303077179097,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.1337015615707712,
+   "compressed_gbs": 0.15487887952025697,
    "data": "silicon",
-   "fps": 894.8561137085217,
+   "fps": 1036.5945662472045,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -725,15 +725,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 8.00183200417724,
+   "pixel_gbs": 9.269261782408623,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.12296103720721038,
+   "compressed_gbs": 0.13892286053581884,
    "data": "silicon",
-   "fps": 822.9704619760225,
+   "fps": 929.8019381662239,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -741,15 +741,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx2"
    },
-   "pixel_gbs": 7.359028206044377,
+   "pixel_gbs": 8.314318684744395,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.07204807904257286,
+   "compressed_gbs": 0.08281645537263448,
    "data": "silicon",
-   "fps": 482.2132460889345,
+   "fps": 554.28530927549,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -757,15 +757,15 @@
     "mask": "none",
     "untranspose": "lowplanes-c"
    },
-   "pixel_gbs": 4.311966277351127,
+   "pixel_gbs": 4.956436972671328,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.07187826621697452,
+   "compressed_gbs": 0.07964031888698327,
    "data": "silicon",
-   "fps": 481.0766995640657,
+   "fps": 533.0276282225036,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -773,15 +773,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 4.301803241956262,
+   "pixel_gbs": 4.76635010844973,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.009720189261365657,
+   "compressed_gbs": 0.01146162955786711,
    "data": "silicon",
-   "fps": 65.05661328669555,
+   "fps": 76.7119632891549,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -789,15 +789,15 @@
     "mask": "none",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.5817383178212567,
+   "pixel_gbs": 0.6859608305144483,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.1336516810187884,
+   "compressed_gbs": 0.15460628455358766,
    "data": "silicon",
-   "fps": 894.5222663220545,
+   "fps": 1034.7701053387123,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -805,15 +805,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 7.998846730164334,
+   "pixel_gbs": 9.252947394582137,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.0609814731835748,
+   "compressed_gbs": 0.06763744607311582,
    "data": "silicon",
-   "fps": 408.14515148642636,
+   "fps": 452.6931579787158,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx2cs",
@@ -821,15 +821,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.649647005236472,
+   "pixel_gbs": 4.0479967048267325,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.055113641052184505,
+   "compressed_gbs": 0.061342572032579784,
    "data": "silicon",
-   "fps": 368.8721213489996,
+   "fps": 410.56196329392475,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "sse2",
@@ -837,15 +837,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.2984663130106378,
+   "pixel_gbs": 3.6712582137571004,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.022557124458863487,
+   "compressed_gbs": 0.030862481683621344,
    "data": "silicon",
-   "fps": 150.9734104265749,
+   "fps": 206.56064218208311,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "scalar",
@@ -853,15 +853,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.3500090671835663,
+   "pixel_gbs": 1.847071872332737,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.0718637161006564,
+   "compressed_gbs": 0.079712792523671,
    "data": "silicon",
-   "fps": 480.97931655380404,
+   "fps": 533.5126896990548,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -869,15 +869,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 4.300932439962246,
+   "pixel_gbs": 4.7706875436950185,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.08682320922691776,
+   "compressed_gbs": 0.09425165193980911,
    "data": "silicon",
-   "fps": 381.0889648182022,
+   "fps": 413.69427357001723,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -887,16 +887,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.407709718251238,
+   "pixel_gbs": 3.6992674324798482,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.016950492758676557,
+   "compressed_gbs": 0.017274123777797377,
    "data": "silicon",
-   "fps": 74.39998816076705,
+   "fps": 75.82048633352495,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -906,16 +906,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 0.6652870749332002,
+   "pixel_gbs": 0.6779892150499428,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.08649614098737551,
+   "compressed_gbs": 0.09526145873274235,
    "data": "silicon",
-   "fps": 379.6533798180405,
+   "fps": 418.12657028896876,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -925,16 +925,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.3948726712410724,
+   "pixel_gbs": 3.738901171574208,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.08706523009045267,
+   "compressed_gbs": 0.09530835016200125,
    "data": "silicon",
-   "fps": 382.15125543346704,
+   "fps": 418.3323885994671,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -944,16 +944,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.417208754926236,
+   "pixel_gbs": 3.7407416054928704,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07637282887123067,
+   "compressed_gbs": 0.08424476449926885,
    "data": "silicon",
-   "fps": 335.2196095252334,
+   "fps": 369.77152054437283,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -963,16 +963,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.9975444754021416,
+   "pixel_gbs": 3.3065087693964395,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08610234905075402,
+   "compressed_gbs": 0.09474729990798925,
    "data": "silicon",
-   "fps": 377.9249276816006,
+   "fps": 415.869797520236,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -982,16 +982,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.3794167969265585,
+   "pixel_gbs": 3.718721037259471,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08621240375461314,
+   "compressed_gbs": 0.09474691239479398,
    "data": "silicon",
-   "fps": 378.4079855360671,
+   "fps": 415.86809662707896,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -1001,16 +1001,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.383736315719049,
+   "pixel_gbs": 3.7187058278184324,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08553812789742045,
+   "compressed_gbs": 0.09298694795460606,
    "data": "silicon",
-   "fps": 375.4484187254474,
+   "fps": 408.14316878117165,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -1020,7 +1020,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.35727177459235,
+   "pixel_gbs": 3.6496292758226376,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -1038,9 +1038,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07536420159801385,
+   "compressed_gbs": 0.0843461606309983,
    "data": "silicon",
-   "fps": 330.7924900158287,
+   "fps": 370.21657374180023,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -1050,7 +1050,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.957957031081221,
+   "pixel_gbs": 3.3104884493295375,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -1079,9 +1079,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08087585374489777,
+   "compressed_gbs": 0.08694694426808391,
    "data": "silicon",
-   "fps": 354.98452149907433,
+   "fps": 381.63206912371703,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -1091,16 +1091,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.1742829507494106,
+   "pixel_gbs": 3.4125661743304896,
    "powder_rel": 3.2596686996314593e-13,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08484819163663568,
+   "compressed_gbs": 0.09290810381868017,
    "data": "silicon",
-   "fps": 372.42011445341996,
+   "fps": 407.79710198164275,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -1110,16 +1110,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.330192580886144,
+   "pixel_gbs": 3.646534735427113,
    "powder_rel": 3.2596686996314593e-13,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08801111221166387,
+   "compressed_gbs": 0.09577365130438158,
    "data": "silicon",
-   "fps": 386.30297064443477,
+   "fps": 420.3747126768345,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -1129,7 +1129,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.454333525197596,
+   "pixel_gbs": 3.7590041327470605,
    "powder_rel": 9.086238887101384e-06,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -1147,9 +1147,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.09869543255633756,
+   "compressed_gbs": 0.10876718712178549,
    "data": "silicon",
-   "fps": 433.19914755602736,
+   "fps": 477.40661875440344,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1159,16 +1159,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.873680639818718,
+   "pixel_gbs": 4.2689852619136754,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.031042229234526316,
+   "compressed_gbs": 0.03435959045069881,
    "data": "silicon",
-   "fps": 136.2521739287122,
+   "fps": 150.8129090484558,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1178,16 +1178,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2183712993401103,
+   "pixel_gbs": 1.3485738587243812,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.09964718913378837,
+   "compressed_gbs": 0.11017937419669548,
    "data": "silicon",
-   "fps": 437.37664723715164,
+   "fps": 483.6050640238078,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1197,16 +1197,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.9110359756473216,
+   "pixel_gbs": 4.324411957862938,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.099479949820604,
+   "compressed_gbs": 0.11020142851329937,
    "data": "silicon",
-   "fps": 436.64259170861476,
+   "fps": 483.7018659821688,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1216,16 +1216,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.904472027621368,
+   "pixel_gbs": 4.325277564072264,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08891595206589373,
+   "compressed_gbs": 0.09866624547767898,
    "data": "silicon",
-   "fps": 390.2745409934814,
+   "fps": 433.07103810590326,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1235,16 +1235,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.4898474343490227,
+   "pixel_gbs": 3.8725350810162062,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08963133474887205,
+   "compressed_gbs": 0.09990825067924591,
    "data": "silicon",
-   "fps": 393.4145360308978,
+   "fps": 438.5225122080288,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1254,16 +1254,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.5179253704534412,
+   "pixel_gbs": 3.921282336884584,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08954712473241856,
+   "compressed_gbs": 0.09948388372596341,
    "data": "silicon",
-   "fps": 393.04491702829085,
+   "fps": 436.65985861149085,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1273,16 +1273,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.514620225504322,
+   "pixel_gbs": 3.904626428819427,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.0878268514793507,
+   "compressed_gbs": 0.09653219329913186,
    "data": "silicon",
-   "fps": 385.4942038140087,
+   "fps": 423.70414481974245,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1292,16 +1292,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.4471015063193877,
+   "pixel_gbs": 3.7887760215107713,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09497950308368731,
+   "compressed_gbs": 0.1073468883154201,
    "data": "silicon",
-   "fps": 416.8889958272578,
+   "fps": 471.17256904960965,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1311,16 +1311,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.727834741135206,
+   "pixel_gbs": 4.21324018996382,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08947862737584245,
+   "compressed_gbs": 0.09750616753785503,
    "data": "silicon",
-   "fps": 392.74426485310863,
+   "fps": 427.97916342017834,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1330,16 +1330,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.511931784132973,
+   "pixel_gbs": 3.827003374636464,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09720582447664046,
+   "compressed_gbs": 0.10722255396404352,
    "data": "silicon",
-   "fps": 426.6608819686203,
+   "fps": 470.6268342204167,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1349,7 +1349,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.8152152597116262,
+   "pixel_gbs": 4.208360211657661,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -1367,9 +1367,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08819049771372657,
+   "compressed_gbs": 0.0962696668317037,
    "data": "silicon",
-   "fps": 387.0903388596063,
+   "fps": 422.5518499368373,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1379,16 +1379,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.4613741969734426,
+   "pixel_gbs": 3.7784721637943974,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08904239059907414,
+   "compressed_gbs": 0.09751443552877552,
    "data": "silicon",
-   "fps": 390.8295116073518,
+   "fps": 428.01545371777354,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1398,16 +1398,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.494809999337311,
+   "pixel_gbs": 3.8273278836388496,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09096043037374055,
+   "compressed_gbs": 0.10026852367956786,
    "data": "silicon",
-   "fps": 399.24827196781484,
+   "fps": 440.1038412785289,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1417,16 +1417,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.570090823880903,
+   "pixel_gbs": 3.935422632035526,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09701879754968673,
+   "compressed_gbs": 0.10738705493765298,
    "data": "silicon",
-   "fps": 425.8399736121963,
+   "fps": 471.3488704858646,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -1436,16 +1436,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.807874670919415,
+   "pixel_gbs": 4.214816683048457,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.07279610720430699,
+   "compressed_gbs": 0.07995665886956467,
    "data": "silicon",
-   "fps": 319.52047596834797,
+   "fps": 350.9499433416214,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1455,16 +1455,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.857162320764199,
+   "pixel_gbs": 3.1382056237589655,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.012115988725449802,
+   "compressed_gbs": 0.01264953200755202,
    "data": "silicon",
-   "fps": 53.180130546236306,
+   "fps": 55.52198658763915,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1474,16 +1474,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 0.47553842910862254,
+   "pixel_gbs": 0.49647938077024006,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.07332238346750679,
+   "compressed_gbs": 0.080372892609963,
    "data": "silicon",
-   "fps": 321.83043523081926,
+   "fps": 352.7768982153608,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1493,16 +1493,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.8778180504079134,
+   "pixel_gbs": 3.1545423127024987,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.0732581256992241,
+   "compressed_gbs": 0.08023716652671493,
    "data": "silicon",
-   "fps": 321.54839167801333,
+   "fps": 352.1811622016337,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1512,16 +1512,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.8752960079333287,
+   "pixel_gbs": 3.149215222204199,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.0710056473204616,
+   "compressed_gbs": 0.07653746508258881,
    "data": "silicon",
-   "fps": 311.66169592832597,
+   "fps": 335.9422393832715,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1531,16 +1531,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.7868888581653604,
+   "pixel_gbs": 3.004006254716874,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07244959439123541,
+   "compressed_gbs": 0.07930148080568696,
    "data": "silicon",
-   "fps": 317.9995438304382,
+   "fps": 348.07420156292034,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1550,16 +1550,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.8435620969171804,
+   "pixel_gbs": 3.1124906487500836,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07108296505976826,
+   "compressed_gbs": 0.0791709224923051,
    "data": "silicon",
-   "fps": 312.00106298808817,
+   "fps": 347.5011481946088,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1569,16 +1569,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.7899234892735,
+   "pixel_gbs": 3.107366387192934,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07107594269644396,
+   "compressed_gbs": 0.07739766775184447,
    "data": "silicon",
-   "fps": 311.97024006419883,
+   "fps": 339.7178858685762,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1588,7 +1588,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.789647869701748,
+   "pixel_gbs": 3.0377682064091562,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -1606,9 +1606,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07066754696216483,
+   "compressed_gbs": 0.07682084812142,
    "data": "silicon",
-   "fps": 310.1776881763063,
+   "fps": 337.18607901874225,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1618,7 +1618,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.773618813358552,
+   "pixel_gbs": 3.015128708540122,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -1647,9 +1647,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.06418506878191549,
+   "compressed_gbs": 0.06855338781545074,
    "data": "silicon",
-   "fps": 281.7244563600155,
+   "fps": 300.89811042450367,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1659,16 +1659,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.5191891039538623,
+   "pixel_gbs": 2.690640532155445,
    "powder_rel": 2.8503940301529694e-11,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07219374016893468,
+   "compressed_gbs": 0.07759727183894524,
    "data": "silicon",
-   "fps": 316.8765351143456,
+   "fps": 340.59399855323767,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1678,16 +1678,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.8335201170416022,
+   "pixel_gbs": 3.045602434071005,
    "powder_rel": 2.8503940301529694e-11,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07585693581918737,
+   "compressed_gbs": 0.08183075723878494,
    "data": "silicon",
-   "fps": 332.9552247954976,
+   "fps": 359.1758337901884,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -1697,7 +1697,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.9772962746885328,
+   "pixel_gbs": 3.2117617993785457,
    "powder_rel": 9.362785421662182e-05,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -1715,9 +1715,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.06931888116686077,
+   "compressed_gbs": 0.07825461921406618,
    "data": "silicon",
-   "fps": 304.2580538251401,
+   "fps": 343.4792619861532,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -1727,16 +1727,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.720685253562125,
+   "pixel_gbs": 3.0714025520165653,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.008049085506111863,
+   "compressed_gbs": 0.008275037930818862,
    "data": "silicon",
-   "fps": 35.32946651672921,
+   "fps": 36.32122870101688,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -1746,16 +1746,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 0.3159172201355211,
+   "pixel_gbs": 0.32478558932381135,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.07194987713484641,
+   "compressed_gbs": 0.07831595522577632,
    "data": "silicon",
-   "fps": 315.8061587478693,
+   "fps": 343.74848121240416,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -1765,16 +1765,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.823948777320527,
+   "pixel_gbs": 3.073809918952717,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.072233401926868,
+   "compressed_gbs": 0.0784819412704622,
    "data": "silicon",
-   "fps": 317.05062057384737,
+   "fps": 344.4770358293879,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -1784,16 +1784,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.8350767947912017,
+   "pixel_gbs": 3.0803246776515327,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07322787129126944,
+   "compressed_gbs": 0.07909901467694419,
    "data": "silicon",
-   "fps": 321.415597450395,
+   "fps": 347.1855266555961,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -1803,7 +1803,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.8741085577005507,
+   "pixel_gbs": 3.104544089291193,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -1854,9 +1854,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07178824013332634,
+   "compressed_gbs": 0.07821503274439567,
    "data": "silicon",
-   "fps": 315.09669317830463,
+   "fps": 343.3055069858271,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -1866,7 +1866,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.817604713494582,
+   "pixel_gbs": 3.0698488292434893,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -1895,9 +1895,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07127292452047385,
+   "compressed_gbs": 0.0757315123909791,
    "data": "silicon",
-   "fps": 312.8348429748256,
+   "fps": 332.4047097333911,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -1907,7 +1907,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.7973791765958658,
+   "pixel_gbs": 2.9723735513866942,
    "powder_rel": 2.9706571273444235e-12,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -1947,9 +1947,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.09615903521090999,
+   "compressed_gbs": 0.10721367523278544,
    "data": "silicon",
-   "fps": 422.06625984842856,
+   "fps": 470.58786322943195,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -1959,16 +1959,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.7741300016849633,
+   "pixel_gbs": 4.208011731809204,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.06527186826260642,
+   "compressed_gbs": 0.0754459569082999,
    "data": "silicon",
-   "fps": 286.4946934054927,
+   "fps": 331.1513346939133,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -1978,16 +1978,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.561844716262105,
+   "pixel_gbs": 2.961165831675683,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.09779604612675895,
+   "compressed_gbs": 0.10951175242064196,
    "data": "silicon",
-   "fps": 429.2515136632986,
+   "fps": 480.67470365367484,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -1997,16 +1997,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.8383807712256535,
+   "pixel_gbs": 4.298208581661678,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.09797002536607463,
+   "compressed_gbs": 0.10916674826466252,
    "data": "silicon",
-   "fps": 430.01515242764555,
+   "fps": 479.16039339227274,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -2016,16 +2016,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.845209253492884,
+   "pixel_gbs": 4.284667570846292,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.0940479326779574,
+   "compressed_gbs": 0.10567391255716993,
    "data": "silicon",
-   "fps": 412.8000983453985,
+   "fps": 463.8294564699857,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -2035,16 +2035,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.6912716890077006,
+   "pixel_gbs": 4.14757784229722,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09551498577223856,
+   "compressed_gbs": 0.10651297794410645,
    "data": "silicon",
-   "fps": 419.23936441274424,
+   "fps": 467.51232609171,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -2054,16 +2054,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.74885181223842,
+   "pixel_gbs": 4.180510180306506,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09414644136032886,
+   "compressed_gbs": 0.1057665642562835,
    "data": "silicon",
-   "fps": 413.2324777992889,
+   "fps": 464.23612814704336,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -2073,16 +2073,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.695138039920531,
+   "pixel_gbs": 4.151214313446963,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09417237431579502,
+   "compressed_gbs": 0.10360330772884228,
    "data": "silicon",
-   "fps": 413.34630408193004,
+   "fps": 454.74104960733877,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -2092,7 +2092,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.696155878182349,
+   "pixel_gbs": 4.066309017302411,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -2110,9 +2110,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09355327234596393,
+   "compressed_gbs": 0.10331026680379686,
    "data": "silicon",
-   "fps": 410.6289093795157,
+   "fps": 453.45481907325353,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -2122,7 +2122,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.6718568477967293,
+   "pixel_gbs": 4.054807502707243,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -2151,9 +2151,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09560582667989734,
+   "compressed_gbs": 0.10572570512215747,
    "data": "silicon",
-   "fps": 419.63808806936873,
+   "fps": 464.05678710141626,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -2163,16 +2163,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.7524172119351134,
+   "pixel_gbs": 4.149610640078052,
    "powder_rel": 2.442965761930939e-13,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09318539041567958,
+   "compressed_gbs": 0.10328079929763664,
    "data": "silicon",
-   "fps": 409.0141827962011,
+   "fps": 453.32547875609225,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -2182,16 +2182,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.6574179110174794,
+   "pixel_gbs": 4.053650937452297,
    "powder_rel": 2.442965761930939e-13,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.0946383289626015,
+   "compressed_gbs": 0.10401406005257206,
    "data": "silicon",
-   "fps": 415.3914965550581,
+   "fps": 456.5439451607355,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -2201,7 +2201,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.7144440547232196,
+   "pixel_gbs": 4.082430567033542,
    "powder_rel": 1.387327031866218e-06,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -2219,9 +2219,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.05856595652673519,
+   "compressed_gbs": 0.06126884248819177,
    "data": "silicon",
-   "fps": 257.0607553566662,
+   "fps": 268.9244035936378,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2231,16 +2231,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.2986455003434805,
+   "pixel_gbs": 2.4047306225152245,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.013131539252153211,
+   "compressed_gbs": 0.013250962952718524,
    "data": "silicon",
-   "fps": 57.63763796145398,
+   "fps": 58.16181870561708,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2250,16 +2250,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 0.5153976030557363,
+   "pixel_gbs": 0.5200848440438265,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.05840514828840647,
+   "compressed_gbs": 0.06126775914254719,
    "data": "silicon",
-   "fps": 256.3549274377884,
+   "fps": 268.91964851635015,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2269,16 +2269,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.2923339645063816,
+   "pixel_gbs": 2.4046881024619555,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.05839916182963567,
+   "compressed_gbs": 0.060793902042950716,
    "data": "silicon",
-   "fps": 256.32865136027175,
+   "fps": 266.8397701846818,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2288,16 +2288,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.2920990029803936,
+   "pixel_gbs": 2.386089763864071,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.03024300743641802,
+   "compressed_gbs": 0.030999747115202998,
    "data": "silicon",
-   "fps": 132.74418786815082,
+   "fps": 136.06570919168672,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2307,16 +2307,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.1870027757310164,
+   "pixel_gbs": 1.2167039256947567,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.03060463682890886,
+   "compressed_gbs": 0.03139772113900372,
    "data": "silicon",
-   "fps": 134.3314704860046,
+   "fps": 137.81251756360913,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2326,16 +2326,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2011963076929089,
+   "pixel_gbs": 1.2323239420543548,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.030241203164339762,
+   "compressed_gbs": 0.031187701589011393,
    "data": "silicon",
-   "fps": 132.73626846290566,
+   "fps": 136.8906887852121,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2345,16 +2345,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.1869319601558932,
+   "pixel_gbs": 1.2240809196194076,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.030569860762131775,
+   "compressed_gbs": 0.03119225075298677,
    "data": "silicon",
-   "fps": 134.17882955731133,
+   "fps": 136.91065621334104,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2364,16 +2364,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.1998313876240239,
+   "pixel_gbs": 1.2242594690006945,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.03139361197374719,
+   "compressed_gbs": 0.03213617851325647,
    "data": "silicon",
-   "fps": 137.79448140083858,
+   "fps": 141.05379324118567,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2383,16 +2383,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2321626621097035,
+   "pixel_gbs": 1.2613075328840662,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.030172512540509715,
+   "compressed_gbs": 0.031125410214468317,
    "data": "silicon",
-   "fps": 132.4347679889979,
+   "fps": 136.6172762305151,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2402,16 +2402,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.1842359332701948,
+   "pixel_gbs": 1.2216360558061055,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.031485181902737205,
+   "compressed_gbs": 0.0324271363759618,
    "data": "silicon",
-   "fps": 138.1964049159678,
+   "fps": 142.3308806892469,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2421,16 +2421,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2357566750435414,
+   "pixel_gbs": 1.2727272897114277,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.058766292783056555,
+   "compressed_gbs": 0.06124476105424946,
    "data": "silicon",
-   "fps": 257.94008171671277,
+   "fps": 268.8187041059763,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2440,16 +2440,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.30650846479346,
+   "pixel_gbs": 2.4037854543141712,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02964270260700739,
+   "compressed_gbs": 0.030217608566750095,
    "data": "silicon",
-   "fps": 130.1092985562669,
+   "fps": 132.6327058227912,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2459,16 +2459,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.1634415111876923,
+   "pixel_gbs": 1.1860058997139853,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.03053722867307346,
+   "compressed_gbs": 0.031276809386902804,
    "data": "silicon",
-   "fps": 134.03559908760377,
+   "fps": 137.28180538592324,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2478,16 +2478,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.1985506161805237,
+   "pixel_gbs": 1.227578296778698,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.030680522164529517,
+   "compressed_gbs": 0.031426343216208304,
    "data": "silicon",
-   "fps": 134.66455036469208,
+   "fps": 137.9381470798406,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2497,16 +2497,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.204174718626688,
+   "pixel_gbs": 1.2334473252086413,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.020957658469002053,
+   "compressed_gbs": 0.02184766929827169,
    "data": "silicon",
-   "fps": 91.98844919555563,
+   "fps": 95.8949312137094,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -2516,16 +2516,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 0.8225636563370328,
+   "pixel_gbs": 0.8574955435507883,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.08738404269815864,
+   "compressed_gbs": 0.09658854225550506,
    "data": "silicon",
-   "fps": 562.7504194232432,
+   "fps": 622.0270999994659,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2533,15 +2533,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 5.032132258496063,
+   "pixel_gbs": 5.562186233062424,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.08731729617850507,
+   "compressed_gbs": 0.0966720649642104,
    "data": "silicon",
-   "fps": 562.3205739872769,
+   "fps": 622.5649835523892,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2549,15 +2549,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 5.028288566852598,
+   "pixel_gbs": 5.566996005004937,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.10900987800535587,
+   "compressed_gbs": 0.11684547534519626,
    "data": "silicon",
-   "fps": 702.0201020075175,
+   "fps": 752.4810964096423,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2565,7 +2565,7 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 6.277486216794486,
+   "pixel_gbs": 6.728710043490106,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
@@ -2584,9 +2584,9 @@
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.06047974716713319,
+   "compressed_gbs": 0.06775599905796025,
    "data": "silicon",
-   "fps": 389.487623071862,
+   "fps": 436.3464508047013,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2594,15 +2594,15 @@
     "mask": "pixel",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.4828107891125284,
+   "pixel_gbs": 3.901823926182065,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.08741866608555174,
+   "compressed_gbs": 0.09671648585591548,
    "data": "silicon",
-   "fps": 562.9733929224737,
+   "fps": 622.851052663709,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2610,7 +2610,7 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 5.034126094661334,
+   "pixel_gbs": 5.5695540441525715,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
@@ -2629,9 +2629,9 @@
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.0762582807113569,
+   "compressed_gbs": 0.08268020292257076,
    "data": "silicon",
-   "fps": 491.1008707052622,
+   "fps": 532.4578428282765,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2639,15 +2639,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx2"
    },
-   "pixel_gbs": 4.391439701074317,
+   "pixel_gbs": 4.761255069221419,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.05563283053357159,
+   "compressed_gbs": 0.06304772850827538,
    "data": "silicon",
-   "fps": 358.2736361215448,
+   "fps": 406.02534016731147,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2655,15 +2655,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-c"
    },
-   "pixel_gbs": 3.20369431895521,
+   "pixel_gbs": 3.6306915845869847,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.05765261610620891,
+   "compressed_gbs": 0.06395421026800639,
    "data": "silicon",
-   "fps": 371.28099013093555,
+   "fps": 411.8630534927319,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2671,15 +2671,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.32000649474251,
+   "pixel_gbs": 3.6828926039497203,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.009581430694875524,
+   "compressed_gbs": 0.011632904227763719,
    "data": "silicon",
-   "fps": 61.704104957020455,
+   "fps": 74.9155284094266,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2687,15 +2687,15 @@
     "mask": "planes",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.5517600810570356,
+   "pixel_gbs": 0.6698970523340018,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.08736546633192811,
+   "compressed_gbs": 0.09673445332234532,
    "data": "silicon",
-   "fps": 562.6307882232575,
+   "fps": 622.9667625685973,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2703,15 +2703,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 5.031062512477591,
+   "pixel_gbs": 5.570588725824799,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.051020930080084674,
+   "compressed_gbs": 0.05564569017923323,
    "data": "silicon",
-   "fps": 328.57314579858223,
+   "fps": 358.35645182526224,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx2cs",
@@ -2719,15 +2719,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.9381115840715877,
+   "pixel_gbs": 3.2044348596279533,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.047070926684484024,
+   "compressed_gbs": 0.052314827372711495,
    "data": "silicon",
-   "fps": 303.1352512017883,
+   "fps": 336.90580267315005,
    "kind": "sparsify",
    "pipeline": {
     "collect": "sse2",
@@ -2735,15 +2735,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.7106451165744296,
+   "pixel_gbs": 3.0126224684889937,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.021666458490466896,
+   "compressed_gbs": 0.029092679287076668,
    "data": "silicon",
-   "fps": 139.53129457563378,
+   "fps": 187.35591722964867,
    "kind": "sparsify",
    "pipeline": {
     "collect": "scalar",
@@ -2751,15 +2751,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.2476933010967435,
+   "pixel_gbs": 1.6753426072568696,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.057613905517009026,
+   "compressed_gbs": 0.06391730742074711,
    "data": "silicon",
-   "fps": 371.0316951837608,
+   "fps": 411.62540034540837,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -2767,15 +2767,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.317777291347435,
+   "pixel_gbs": 3.680767501901453,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.1251555441757915,
+   "compressed_gbs": 0.14330314811292627,
    "data": "silicon",
-   "fps": 1027.9054242075213,
+   "fps": 1176.9521216286876,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2783,15 +2783,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 9.19156319623723,
+   "pixel_gbs": 10.524343534071615,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.1251100294565772,
+   "compressed_gbs": 0.1434094460156092,
    "data": "silicon",
-   "fps": 1027.5316107494777,
+   "fps": 1177.82514880035,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2799,15 +2799,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 9.188220544333374,
+   "pixel_gbs": 10.532150170977491,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.10736028068997165,
+   "compressed_gbs": 0.11478367148270614,
    "data": "silicon",
-   "fps": 881.7525071894479,
+   "fps": 942.720990144915,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2815,7 +2815,7 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 7.884659135368274,
+   "pixel_gbs": 8.429841260947516,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
@@ -2834,9 +2834,9 @@
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.122127872242759,
+   "compressed_gbs": 0.13977149345215933,
    "data": "silicon",
-   "fps": 1003.0390835018015,
+   "fps": 1147.946558941579,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2844,15 +2844,15 @@
     "mask": "pixel",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 8.969207581923783,
+   "pixel_gbs": 10.264974864345486,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.12324824244252282,
+   "compressed_gbs": 0.140865670733643,
    "data": "silicon",
-   "fps": 1012.2407102698505,
+   "fps": 1156.9330626565238,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2860,15 +2860,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 9.051488822935731,
+   "pixel_gbs": 10.345332468132641,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.12503626207224394,
+   "compressed_gbs": 0.14330399633776886,
    "data": "silicon",
-   "fps": 1026.9257574891599,
+   "fps": 1176.9590881192444,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2876,15 +2876,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 9.182802985092309,
+   "pixel_gbs": 10.524405828653103,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.11057394546622808,
+   "compressed_gbs": 0.12544343942333322,
    "data": "silicon",
-   "fps": 908.1464114855198,
+   "fps": 1030.2699146382133,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2892,15 +2892,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx2"
    },
-   "pixel_gbs": 8.120674272188685,
+   "pixel_gbs": 9.212706545332173,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.06239105858353397,
+   "compressed_gbs": 0.07108338283653255,
    "data": "silicon",
-   "fps": 512.419229706555,
+   "fps": 583.8094929782965,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2908,15 +2908,15 @@
     "mask": "none",
     "untranspose": "lowplanes-c"
    },
-   "pixel_gbs": 4.582069149451366,
+   "pixel_gbs": 5.220443168115702,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.05627788855832197,
+   "compressed_gbs": 0.06248703001174924,
    "data": "silicon",
-   "fps": 462.21162069171044,
+   "fps": 513.2074453008466,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2924,15 +2924,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 4.1331111029971375,
+   "pixel_gbs": 4.58911739851842,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.007830890994094054,
+   "compressed_gbs": 0.009467523749755992,
    "data": "silicon",
-   "fps": 64.31529168137389,
+   "fps": 77.75699494797207,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2940,15 +2940,15 @@
     "mask": "none",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.5751093963041792,
+   "pixel_gbs": 0.6953055370486046,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.1250232287124206,
+   "compressed_gbs": 0.1434029210579372,
    "data": "silicon",
-   "fps": 1026.8187141987785,
+   "fps": 1177.7715591697192,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -2956,15 +2956,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 9.18184580056433,
+   "pixel_gbs": 10.531670970785523,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.048391038443453396,
+   "compressed_gbs": 0.0526741730232265,
    "data": "silicon",
-   "fps": 397.436735436941,
+   "fps": 432.6142203510386,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx2cs",
@@ -2972,15 +2972,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.5538920062526604,
+   "pixel_gbs": 3.8684502020340386,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.044118905871089784,
+   "compressed_gbs": 0.04893756190086752,
    "data": "silicon",
-   "fps": 362.34961026813374,
+   "fps": 401.92534543046685,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "sse2",
@@ -2988,15 +2988,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.2401418102051807,
+   "pixel_gbs": 3.5940293004502886,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.0183533551501875,
+   "compressed_gbs": 0.025084719944059714,
    "data": "silicon",
-   "fps": 150.73653696704457,
+   "fps": 206.0213941382314,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "scalar",
@@ -3004,15 +3004,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.3478909371284955,
+   "pixel_gbs": 1.8422498990686778,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.05623966629989028,
+   "compressed_gbs": 0.062436368117177295,
    "data": "silicon",
-   "fps": 461.8977003853738,
+   "fps": 512.7913579706842,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3020,15 +3020,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 4.130304017572425,
+   "pixel_gbs": 4.585396732297314,
    "sparse_ok": true,
    "variant": "lz4 256k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.0391884463245626,
+   "compressed_gbs": 0.04153153092398176,
    "data": "silicon",
-   "fps": 190.32146771673467,
+   "fps": 201.70082417941808,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3036,15 +3036,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.7018606546100083,
+   "pixel_gbs": 1.8036152242387302,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.03371458465225962,
+   "compressed_gbs": 0.0360860223589561,
    "data": "silicon",
-   "fps": 163.73727045300936,
+   "fps": 175.25432579118933,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3052,15 +3052,15 @@
     "mask": "pixel",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.4641439119834643,
+   "pixel_gbs": 1.5671297893632403,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.039230426717932886,
+   "compressed_gbs": 0.04153722814873256,
    "data": "silicon",
-   "fps": 190.52534847320527,
+   "fps": 201.72849315530715,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3068,7 +3068,7 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.7036837628585526,
+   "pixel_gbs": 1.8038626411065375,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
@@ -3087,9 +3087,9 @@
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.037124078798576134,
+   "compressed_gbs": 0.039323424753530074,
    "data": "silicon",
-   "fps": 180.29572047994643,
+   "fps": 190.97700002588593,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3097,15 +3097,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx2"
    },
-   "pixel_gbs": 1.6122101019947361,
+   "pixel_gbs": 1.7077224454954727,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.032653171120834455,
+   "compressed_gbs": 0.035036628609939335,
    "data": "silicon",
-   "fps": 158.58244039207318,
+   "fps": 170.15787065562412,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3113,15 +3113,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-c"
    },
-   "pixel_gbs": 1.418049256624011,
+   "pixel_gbs": 1.5215571244544521,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.033683131504529944,
+   "compressed_gbs": 0.03580883213358755,
    "data": "silicon",
-   "fps": 163.58451601128834,
+   "fps": 173.9081318111588,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3129,15 +3129,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.462777976877453,
+   "pixel_gbs": 1.5550920797155998,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.010321633461685539,
+   "compressed_gbs": 0.012132510555266558,
    "data": "silicon",
-   "fps": 50.1277446263769,
+   "fps": 58.92239760778216,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3145,15 +3145,15 @@
     "mask": "planes",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.44824389653689034,
+   "pixel_gbs": 0.5268859649255115,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.03910898525376643,
+   "compressed_gbs": 0.04155494747027347,
    "data": "silicon",
-   "fps": 189.93555939327072,
+   "fps": 201.81454829652603,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3161,15 +3161,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.6984098500325273,
+   "pixel_gbs": 1.8046321489330812,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.031787735843996835,
+   "compressed_gbs": 0.03368996698230186,
    "data": "silicon",
-   "fps": 154.3793926178026,
+   "fps": 163.6177129936673,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx2cs",
@@ -3177,15 +3177,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.3804654689289546,
+   "pixel_gbs": 1.463074825356189,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.030299643483539866,
+   "compressed_gbs": 0.03235621839980461,
    "data": "silicon",
-   "fps": 147.1523665756215,
+   "fps": 157.14026845086372,
    "kind": "sparsify",
    "pipeline": {
     "collect": "sse2",
@@ -3193,15 +3193,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.3158411707949378,
+   "pixel_gbs": 1.4051533089762136,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.019250345388511104,
+   "compressed_gbs": 0.023528858298453904,
    "data": "silicon",
-   "fps": 93.49066707192048,
+   "fps": 114.26956833075727,
    "kind": "sparsify",
    "pipeline": {
     "collect": "scalar",
@@ -3209,15 +3209,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.8359965366584593,
+   "pixel_gbs": 1.021802136639818,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.033471180593260326,
+   "compressed_gbs": 0.03582408539065536,
    "data": "silicon",
-   "fps": 162.555161385115,
+   "fps": 173.98221033544024,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3225,15 +3225,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.4535734548708628,
+   "pixel_gbs": 1.5557544922502375,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.02701710620883824,
+   "compressed_gbs": 0.027763983498858353,
    "data": "silicon",
-   "fps": 273.23235742092646,
+   "fps": 280.7857586282545,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3241,15 +3241,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.443252483493362,
+   "pixel_gbs": 2.510795238798128,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.026986097480136716,
+   "compressed_gbs": 0.027697199977660496,
    "data": "silicon",
-   "fps": 272.9187565497505,
+   "fps": 280.1103562075544,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3257,15 +3257,15 @@
     "mask": "pixel",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.440448254468079,
+   "pixel_gbs": 2.5047557687393502,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.027036186591208256,
+   "compressed_gbs": 0.027667150302824007,
    "data": "silicon",
-   "fps": 273.4253232335917,
+   "fps": 279.8064545449618,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3273,15 +3273,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.4449779899651207,
+   "pixel_gbs": 2.502038270347594,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.02711807941784524,
+   "compressed_gbs": 0.027756235683784804,
    "data": "silicon",
-   "fps": 274.2535307368278,
+   "fps": 280.7074025763131,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3289,15 +3289,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.452383847961698,
+   "pixel_gbs": 2.510094576474274,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.027771635101687748,
+   "compressed_gbs": 0.02829082153269397,
    "data": "silicon",
-   "fps": 280.8631416559912,
+   "fps": 286.11383473126887,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3305,15 +3305,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx2"
    },
-   "pixel_gbs": 2.5114872003084066,
+   "pixel_gbs": 2.5584390658097176,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.02069841058736198,
+   "compressed_gbs": 0.021745542128760776,
    "data": "silicon",
-   "fps": 209.32943283914966,
+   "fps": 219.9193982253243,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3321,15 +3321,15 @@
     "mask": "none",
     "untranspose": "lowplanes-c"
    },
-   "pixel_gbs": 1.871830486989527,
+   "pixel_gbs": 1.966526296351593,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.021712261547475676,
+   "compressed_gbs": 0.022471672353182162,
    "data": "silicon",
-   "fps": 219.58282140578723,
+   "fps": 227.26297793662354,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3337,15 +3337,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.9635166156608344,
+   "pixel_gbs": 2.032192821124582,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.0053747353707303555,
+   "compressed_gbs": 0.00634641436183974,
    "data": "silicon",
-   "fps": 54.35636239153835,
+   "fps": 64.18325278257336,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3353,15 +3353,15 @@
     "mask": "none",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.4860563319087325,
+   "pixel_gbs": 0.5739287002458601,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.02711108203676402,
+   "compressed_gbs": 0.027766055028530884,
    "data": "silicon",
-   "fps": 274.18276405612505,
+   "fps": 280.80670864901236,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3369,15 +3369,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.45175105003832,
+   "pixel_gbs": 2.5109825745541454,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.0200247052895059,
+   "compressed_gbs": 0.02080218623125523,
    "data": "silicon",
-   "fps": 202.51604263676126,
+   "fps": 210.3789480464649,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx2cs",
@@ -3385,15 +3385,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.8109049337712837,
+   "pixel_gbs": 1.8812152855578266,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.018822416835831735,
+   "compressed_gbs": 0.01975567465362969,
    "data": "silicon",
-   "fps": 190.35692737259996,
+   "fps": 199.79525254582026,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "sse2",
@@ -3401,15 +3401,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.7021777359874646,
+   "pixel_gbs": 1.7865755417128062,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.010872236586182686,
+   "compressed_gbs": 0.013397538001427454,
    "data": "silicon",
-   "fps": 109.95429376921716,
+   "fps": 135.49344861252933,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "scalar",
@@ -3417,15 +3417,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.9832148134217406,
+   "pixel_gbs": 1.2115867532835929,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.021710011304457343,
+   "compressed_gbs": 0.02247633206118949,
    "data": "silicon",
-   "fps": 219.5600640016479,
+   "fps": 227.31010300597382,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3433,15 +3433,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.9633131182247834,
+   "pixel_gbs": 2.032614215002714,
    "sparse_ok": true,
    "variant": "zstd-2 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.03295063635720897,
+   "compressed_gbs": 0.03800510483335045,
    "data": "silicon",
-   "fps": 482.66534458284116,
+   "fps": 556.7038773223219,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3449,15 +3449,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.316008956550792,
+   "pixel_gbs": 4.978063885540276,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.023612856291129514,
+   "compressed_gbs": 0.027075904403024133,
    "data": "silicon",
-   "fps": 345.88428869142814,
+   "fps": 396.6114823065792,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3465,15 +3465,15 @@
     "mask": "pixel",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.0929083777759887,
+   "pixel_gbs": 3.546512566352865,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.03296184475989923,
+   "compressed_gbs": 0.03796191708136714,
    "data": "silicon",
-   "fps": 482.82952677004,
+   "fps": 556.0712573338395,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3481,7 +3481,7 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.317477078922554,
+   "pixel_gbs": 4.9724069773594275,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
@@ -3500,9 +3500,9 @@
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.029086456521955684,
+   "compressed_gbs": 0.03205734768170871,
    "data": "silicon",
-   "fps": 426.06231963687395,
+   "fps": 469.5803321509659,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3510,15 +3510,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx2"
    },
-   "pixel_gbs": 3.8098628961871555,
+   "pixel_gbs": 4.199002356664566,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.022083159196202098,
+   "compressed_gbs": 0.024860271580773616,
    "data": "silicon",
-   "fps": 323.4770803016886,
+   "fps": 364.15659530447635,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3526,15 +3526,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-c"
    },
-   "pixel_gbs": 2.892542403324269,
+   "pixel_gbs": 3.2562999282236778,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.022635906033732858,
+   "compressed_gbs": 0.026254286429839513,
    "data": "silicon",
-   "fps": 331.57379017738384,
+   "fps": 384.57631194314405,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3542,15 +3542,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.9649434421274523,
+   "pixel_gbs": 3.438893687837576,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.004235367958806193,
+   "compressed_gbs": 0.005007212218917521,
    "data": "silicon",
-   "fps": 62.04023840726432,
+   "fps": 73.34631674008585,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3558,15 +3558,15 @@
     "mask": "planes",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.5547657971253867,
+   "pixel_gbs": 0.6558651113719834,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.03292640803366377,
+   "compressed_gbs": 0.038040668915354084,
    "data": "silicon",
-   "fps": 482.31044484719314,
+   "fps": 557.2248247695568,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3574,15 +3574,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.312835431757836,
+   "pixel_gbs": 4.982722214283769,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.020328589005426556,
+   "compressed_gbs": 0.023219215001767112,
    "data": "silicon",
-   "fps": 297.77590061748555,
+   "fps": 340.11817824328904,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx2cs",
@@ -3590,15 +3590,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.662721632150376,
+   "pixel_gbs": 3.041347633633194,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.018693405188274677,
+   "compressed_gbs": 0.02133872826082523,
    "data": "silicon",
-   "fps": 273.8235085602917,
+   "fps": 312.57255602948305,
    "kind": "sparsify",
    "pipeline": {
     "collect": "sse2",
@@ -3606,15 +3606,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.448538575898403,
+   "pixel_gbs": 2.7950337983374305,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.00912767236846322,
+   "compressed_gbs": 0.012259261144793724,
    "data": "silicon",
-   "fps": 133.70337013232566,
+   "fps": 179.57530290574636,
    "kind": "sparsify",
    "pipeline": {
     "collect": "scalar",
@@ -3622,15 +3622,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.1955798142311003,
+   "pixel_gbs": 1.605768104992877,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.02267893433238038,
+   "compressed_gbs": 0.026285383067525276,
    "data": "silicon",
-   "fps": 332.2040744719989,
+   "fps": 385.0318196663107,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -3638,15 +3638,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.970579464458998,
+   "pixel_gbs": 3.44296685247438,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.024371538807246733,
+   "compressed_gbs": 0.027105236924284563,
    "data": "silicon",
-   "fps": 516.1864933144988,
+   "fps": 574.0859167351744,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3654,15 +3654,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.615756141186035,
+   "pixel_gbs": 5.133494638195264,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.024109959810954575,
+   "compressed_gbs": 0.026783609427090915,
    "data": "silicon",
-   "fps": 510.64627913727054,
+   "fps": 567.2738819579306,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3670,15 +3670,15 @@
     "mask": "pixel",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.5662153687264055,
+   "pixel_gbs": 5.072581205232039,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.02419339625213837,
+   "compressed_gbs": 0.026867055824483878,
    "data": "silicon",
-   "fps": 512.4134537227546,
+   "fps": 569.0412674148225,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3686,15 +3686,15 @@
     "mask": "planes",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.582017500419392,
+   "pixel_gbs": 5.0883852225438995,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.024296741997651757,
+   "compressed_gbs": 0.027100766570225643,
    "data": "silicon",
-   "fps": 514.6023051694128,
+   "fps": 573.9912351312018,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3702,15 +3702,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.601590280098654,
+   "pixel_gbs": 5.13264799226273,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.023358423462636228,
+   "compressed_gbs": 0.024802019039613758,
    "data": "silicon",
-   "fps": 494.7288224963513,
+   "fps": 525.3040169696187,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3718,15 +3718,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx2"
    },
-   "pixel_gbs": 4.423880962084693,
+   "pixel_gbs": 4.697285329470873,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.01596144314856287,
+   "compressed_gbs": 0.017605578123131252,
    "data": "silicon",
-   "fps": 338.0615985005246,
+   "fps": 372.8841952093474,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3734,15 +3734,15 @@
     "mask": "none",
     "untranspose": "lowplanes-c"
    },
-   "pixel_gbs": 3.022957631762843,
+   "pixel_gbs": 3.334342405856231,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.016459593421228366,
+   "compressed_gbs": 0.01855654030891499,
    "data": "silicon",
-   "fps": 348.61236611616675,
+   "fps": 393.0254690056675,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3750,15 +3750,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.1173029334064783,
+   "pixel_gbs": 3.514446320663687,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.0029624130100863906,
+   "compressed_gbs": 0.0034889119402320714,
    "data": "silicon",
-   "fps": 62.743579530195966,
+   "fps": 73.89476857226518,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3766,15 +3766,15 @@
     "mask": "none",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.5610550959535573,
+   "pixel_gbs": 0.6607693852057895,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.024368808282812376,
+   "compressed_gbs": 0.02708389620588524,
    "data": "silicon",
-   "fps": 516.1286611093259,
+   "fps": 573.6339226825015,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3782,15 +3782,15 @@
     "mask": "none",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.615239003756748,
+   "pixel_gbs": 5.129452892912455,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.014665733986017932,
+   "compressed_gbs": 0.016416535611385865,
    "data": "silicon",
-   "fps": 310.6186219097045,
+   "fps": 347.7004064714275,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx2cs",
@@ -3798,15 +3798,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.7775616569124786,
+   "pixel_gbs": 3.109148161080512,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.013438978410281566,
+   "compressed_gbs": 0.015075803361785668,
    "data": "silicon",
-   "fps": 284.6360746523653,
+   "fps": 319.30384588211416,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "sse2",
@@ -3814,15 +3814,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.5452248878958397,
+   "pixel_gbs": 2.8552252076009332,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.006435805619543028,
+   "compressed_gbs": 0.008584726961413928,
    "data": "silicon",
-   "fps": 136.30965039506907,
+   "fps": 181.82356646914153,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "scalar",
@@ -3830,15 +3830,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.2188852557415202,
+   "pixel_gbs": 1.6258721497211905,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.016449176331891184,
+   "compressed_gbs": 0.01858846440725124,
    "data": "silicon",
-   "fps": 348.3917333174735,
+   "fps": 393.70161787352293,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -3846,15 +3846,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.1153300278603138,
+   "pixel_gbs": 3.5204924654768144,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.026338773520149447,
+   "compressed_gbs": 0.0279080280753816,
    "data": "silicon",
-   "fps": 385.813890183369,
+   "fps": 408.8005415617607,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -3864,16 +3864,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.4499601520641714,
+   "pixel_gbs": 3.6555075242625943,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.004917536441869214,
+   "compressed_gbs": 0.004936146074917523,
    "data": "silicon",
-   "fps": 72.03273391999913,
+   "fps": 72.30533032300781,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -3883,16 +3883,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 0.6441190117601177,
+   "pixel_gbs": 0.6465565775189062,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.026371114862175995,
+   "compressed_gbs": 0.027904747371901524,
    "data": "silicon",
-   "fps": 386.2876305028059,
+   "fps": 408.7524853767899,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -3902,16 +3902,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.4541963531602664,
+   "pixel_gbs": 3.6550778043187875,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.026405146534281592,
+   "compressed_gbs": 0.027896808882298247,
    "data": "silicon",
-   "fps": 386.7861310041471,
+   "fps": 408.63620131543536,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -3921,16 +3921,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.4586539605952753,
+   "pixel_gbs": 3.654037988521065,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.023688992996174957,
+   "compressed_gbs": 0.024998709261240284,
    "data": "silicon",
-   "fps": 346.9995493673611,
+   "fps": 366.1844490315281,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -3940,16 +3940,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.102881074428523,
+   "pixel_gbs": 3.2744330611422936,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.026189191943565452,
+   "compressed_gbs": 0.02779088966553513,
    "data": "silicon",
-   "fps": 383.62279917005793,
+   "fps": 407.08468240992175,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -3959,16 +3959,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.4303673461082314,
+   "pixel_gbs": 3.6401642568193573,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.026178831346300013,
+   "compressed_gbs": 0.027859057198335133,
    "data": "silicon",
-   "fps": 383.4710357505296,
+   "fps": 408.08320958103894,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -3978,16 +3978,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.42901027275438,
+   "pixel_gbs": 3.649093118736357,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02498392685317369,
+   "compressed_gbs": 0.026484661553874606,
    "data": "silicon",
-   "fps": 365.9679143338101,
+   "fps": 387.95087768507045,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -3997,7 +3997,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.2724968009461883,
+   "pixel_gbs": 3.469069162687986,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
@@ -4048,9 +4048,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02315835417915286,
+   "compressed_gbs": 0.025039525085426662,
    "data": "silicon",
-   "fps": 339.22668074380965,
+   "fps": 366.7823247032385,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -4060,16 +4060,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.03337583446493,
+   "pixel_gbs": 3.2797792845307487,
    "powder_rel": 3.2596686996314593e-13,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.024545600223645925,
+   "compressed_gbs": 0.026344857231828476,
    "data": "silicon",
-   "fps": 359.5472470244648,
+   "fps": 385.9030052087077,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -4079,16 +4079,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.215082988404669,
+   "pixel_gbs": 3.4507570214724312,
    "powder_rel": 3.2596686996314593e-13,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02532731760984476,
+   "compressed_gbs": 0.02682129021774347,
    "data": "silicon",
-   "fps": 370.9979482335633,
+   "fps": 392.88185954172826,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -4098,7 +4098,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.3174755250388666,
+   "pixel_gbs": 3.5131621602416394,
    "powder_rel": 9.086238887101384e-06,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
@@ -4116,9 +4116,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.030812516251277164,
+   "compressed_gbs": 0.033214266588440795,
    "data": "silicon",
-   "fps": 451.3458742545149,
+   "fps": 486.52703559907934,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4128,16 +4128,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.035949250651848,
+   "pixel_gbs": 4.350540321192106,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.008994115956101164,
+   "compressed_gbs": 0.009972999423472259,
    "data": "silicon",
-   "fps": 131.74701787572118,
+   "fps": 146.085834308981,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4147,16 +4147,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.178086049749271,
+   "pixel_gbs": 1.306304205137606,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.03105729124142123,
+   "compressed_gbs": 0.03361010198938249,
    "data": "silicon",
-   "fps": 454.9313711682126,
+   "fps": 492.32528568816485,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4166,16 +4166,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.068010878790035,
+   "pixel_gbs": 4.402388459032712,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.031091374632643536,
+   "compressed_gbs": 0.033534494391528,
    "data": "silicon",
-   "fps": 455.43062925811796,
+   "fps": 491.21777544539117,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4185,16 +4185,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.072475260606227,
+   "pixel_gbs": 4.392485067001502,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.027965786368958166,
+   "compressed_gbs": 0.029780233117158324,
    "data": "silicon",
-   "fps": 409.64659279941907,
+   "fps": 436.2248523344779,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4204,16 +4204,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.6630729415033745,
+   "pixel_gbs": 3.900736588770176,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02864414531208009,
+   "compressed_gbs": 0.030535093293363545,
    "data": "silicon",
-   "fps": 419.58328565971226,
+   "fps": 447.2821455263359,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4223,16 +4223,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.751927167034288,
+   "pixel_gbs": 3.999611258325153,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.028648278213064753,
+   "compressed_gbs": 0.030594462762502054,
    "data": "silicon",
-   "fps": 419.6438249481273,
+   "fps": 448.1517974799065,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4242,16 +4242,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.7524685112885527,
+   "pixel_gbs": 4.007387713922843,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02688118780277444,
+   "compressed_gbs": 0.028475015505453755,
    "data": "silicon",
-   "fps": 393.75924740778476,
+   "fps": 417.1058495486288,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4261,16 +4261,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.5210077906163284,
+   "pixel_gbs": 3.7297738540510244,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.03070135025851191,
+   "compressed_gbs": 0.03292049128168161,
    "data": "silicon",
-   "fps": 449.71749986980603,
+   "fps": 482.22377546990646,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4280,7 +4280,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.021388274795802,
+   "pixel_gbs": 4.312060431412719,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
@@ -4320,9 +4320,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.026167047081333515,
+   "compressed_gbs": 0.02777982002384333,
    "data": "silicon",
-   "fps": 383.2984182554059,
+   "fps": 406.9225328124554,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4332,16 +4332,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.427466721589224,
+   "pixel_gbs": 3.638714309930026,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.027850082709186624,
+   "compressed_gbs": 0.028201723356940857,
    "data": "silicon",
-   "fps": 407.9517500592755,
+   "fps": 413.1026294710626,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4351,16 +4351,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.6479176034860434,
+   "pixel_gbs": 3.6939769320143845,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02750528013198231,
+   "compressed_gbs": 0.02904664542470083,
    "data": "silicon",
-   "fps": 402.9010356228315,
+   "fps": 425.47916134012894,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4370,16 +4370,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.6027539533724995,
+   "pixel_gbs": 3.8046482760365956,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.03204915836478553,
+   "compressed_gbs": 0.03258500356489145,
    "data": "silicon",
-   "fps": 469.4603739373588,
+   "fps": 477.30950635921573,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -4389,16 +4389,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.197929686479829,
+   "pixel_gbs": 4.268116879768311,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.023338316478017117,
+   "compressed_gbs": 0.023132005327685792,
    "data": "silicon",
-   "fps": 341.86279265532465,
+   "fps": 338.84071923050703,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4408,16 +4408,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.056948031533278,
+   "pixel_gbs": 3.029924554262209,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.0035423650085618227,
+   "compressed_gbs": 0.0035992023083660997,
    "data": "silicon",
-   "fps": 51.88903816486157,
+   "fps": 52.72159856211131,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4427,16 +4427,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 0.4639934397194134,
+   "pixel_gbs": 0.47143822143355335,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.023439748747367817,
+   "compressed_gbs": 0.02303912538426375,
    "data": "silicon",
-   "fps": 343.3485861528231,
+   "fps": 337.48020135125745,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4446,16 +4446,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.0702340445333007,
+   "pixel_gbs": 3.017758759849387,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.023444574457782787,
+   "compressed_gbs": 0.022945907407118535,
    "data": "silicon",
-   "fps": 343.4192738067745,
+   "fps": 336.1147319086539,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4465,16 +4465,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.07086613579694,
+   "pixel_gbs": 3.005548688398604,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.024375839161956635,
+   "compressed_gbs": 0.024353184934885978,
    "data": "silicon",
-   "fps": 357.06056420448084,
+   "fps": 356.7287220452952,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4484,16 +4484,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.1928469910545223,
+   "pixel_gbs": 3.1898796478481355,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.023440575956582835,
+   "compressed_gbs": 0.023186985855007537,
    "data": "silicon",
-   "fps": 343.36070322444743,
+   "fps": 339.6460813751835,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4503,16 +4503,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.070342395775512,
+   "pixel_gbs": 3.037126128331495,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.023355300076516938,
+   "compressed_gbs": 0.02308140680992991,
    "data": "silicon",
-   "fps": 342.1115706859917,
+   "fps": 338.09954535018284,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4522,16 +4522,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.0591726126443994,
+   "pixel_gbs": 3.023296953706786,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02184666924778468,
+   "compressed_gbs": 0.021979931942357384,
    "data": "silicon",
-   "fps": 320.012943791369,
+   "fps": 321.96499363036696,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4541,7 +4541,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.8615659837966234,
+   "pixel_gbs": 2.879021275922538,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
@@ -4592,9 +4592,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.019455691769909484,
+   "compressed_gbs": 0.019559252603597418,
    "data": "silicon",
-   "fps": 284.98958473578693,
+   "fps": 286.50655772943105,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4604,16 +4604,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.5483859863741185,
+   "pixel_gbs": 2.56195080742642,
    "powder_rel": 2.8503940301529694e-11,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.022219455559183282,
+   "compressed_gbs": 0.022290402523669605,
    "data": "silicon",
-   "fps": 325.4735677227671,
+   "fps": 326.51280838233043,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4623,16 +4623,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.910395057731151,
+   "pixel_gbs": 2.919687980964667,
    "powder_rel": 2.8503940301529694e-11,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02278419583566227,
+   "compressed_gbs": 0.02285250895247186,
    "data": "silicon",
-   "fps": 333.74595910214947,
+   "fps": 334.746618807382,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -4642,7 +4642,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.984367046162112,
+   "pixel_gbs": 2.9933149772674117,
    "powder_rel": 9.362785421662182e-05,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
@@ -4660,9 +4660,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.02223494446812125,
+   "compressed_gbs": 0.023138564129696403,
    "data": "silicon",
-   "fps": 325.7004513400882,
+   "fps": 338.9367934427979,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -4672,16 +4672,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.9124238582975117,
+   "pixel_gbs": 3.030783652942889,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.0022666780057272605,
+   "compressed_gbs": 0.002573051618979921,
    "data": "silicon",
-   "fps": 33.20260370186565,
+   "fps": 37.69040551572449,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -4691,16 +4691,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 0.2968987447854011,
+   "pixel_gbs": 0.33702881221458497,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.021997128009209145,
+   "compressed_gbs": 0.022968822669194873,
    "data": "silicon",
-   "fps": 322.21688392597457,
+   "fps": 336.4503977436435,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -4710,16 +4710,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.8812736870063502,
+   "pixel_gbs": 3.008550223036388,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.022378359967545225,
+   "compressed_gbs": 0.0231260128956262,
    "data": "silicon",
-   "fps": 327.8012208274383,
+   "fps": 338.75294128128695,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -4729,16 +4729,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.93120900627802,
+   "pixel_gbs": 3.0291396410313887,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.022377572964962275,
+   "compressed_gbs": 0.023180670216579213,
    "data": "silicon",
-   "fps": 327.7896927079577,
+   "fps": 339.5535690556877,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -4748,7 +4748,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.9311059214647246,
+   "pixel_gbs": 3.0362988802101696,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
@@ -4832,9 +4832,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02106537855614006,
+   "compressed_gbs": 0.02339900141426353,
    "data": "silicon",
-   "fps": 308.5684928613792,
+   "fps": 342.75171374767723,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -4844,7 +4844,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.759229337358224,
+   "pixel_gbs": 3.0648967923865693,
    "powder_rel": 2.9706571273444235e-12,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
@@ -4884,9 +4884,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.03229198766314517,
+   "compressed_gbs": 0.032590369686110995,
    "data": "silicon",
-   "fps": 473.01737009661286,
+   "fps": 477.3881100231761,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -4896,16 +4896,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.229736459959755,
+   "pixel_gbs": 4.268819756246762,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.019830656130647915,
+   "compressed_gbs": 0.021074875644636108,
    "data": "silicon",
-   "fps": 290.4821130262916,
+   "fps": 308.707607488538,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -4915,16 +4915,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.597500350108716,
+   "pixel_gbs": 2.760473304805946,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.03251591907876505,
+   "compressed_gbs": 0.03285442201093965,
    "data": "silicon",
-   "fps": 476.2975475326836,
+   "fps": 481.25598392308166,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -4934,16 +4934,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.259067911558778,
+   "pixel_gbs": 4.303406408431681,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.03256727085439847,
+   "compressed_gbs": 0.03236161581225531,
    "data": "silicon",
-   "fps": 477.04975523551377,
+   "fps": 474.0372925715109,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -4953,16 +4953,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.265794176908131,
+   "pixel_gbs": 4.238856639367812,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.03188213361203242,
+   "compressed_gbs": 0.034381624289932806,
    "data": "silicon",
-   "fps": 467.01377293798834,
+   "fps": 503.62664791411754,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -4972,16 +4972,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.176052102052226,
+   "pixel_gbs": 4.503445601700772,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.030336806713255778,
+   "compressed_gbs": 0.03239804333791715,
    "data": "silicon",
-   "fps": 444.37761708335404,
+   "fps": 474.570887857358,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -4991,16 +4991,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.9736388720430984,
+   "pixel_gbs": 4.243628065488907,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.03033881165332599,
+   "compressed_gbs": 0.03241726399622362,
    "data": "silicon",
-   "fps": 444.4069857146413,
+   "fps": 474.852434640371,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -5010,16 +5010,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.9739014872838654,
+   "pixel_gbs": 4.246145665832105,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.03098796132959422,
+   "compressed_gbs": 0.03343641007904901,
    "data": "silicon",
-   "fps": 453.9158173130725,
+   "fps": 489.78102326957213,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -5029,7 +5029,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 4.058929763719648,
+   "pixel_gbs": 4.379637583069258,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
@@ -5080,9 +5080,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.030186833415953136,
+   "compressed_gbs": 0.032126265343089246,
    "data": "silicon",
-   "fps": 442.18078809237255,
+   "fps": 470.5898473062263,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -5092,16 +5092,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.953994756907214,
+   "pixel_gbs": 4.2080294734873895,
    "powder_rel": 2.442965761930939e-13,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.02897009068839901,
+   "compressed_gbs": 0.030618903615123077,
    "data": "silicon",
-   "fps": 424.35777728623697,
+   "fps": 448.50981036998667,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -5111,16 +5111,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.794620823942404,
+   "pixel_gbs": 4.010589076642352,
    "powder_rel": 2.442965761930939e-13,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.029505846285925442,
+   "compressed_gbs": 0.03265505663514,
    "data": "silicon",
-   "fps": 432.2055971974815,
+   "fps": 478.33565313598973,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -5130,7 +5130,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 3.86479628071899,
+   "pixel_gbs": 4.27729271708292,
    "powder_rel": 1.387327031866218e-06,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
@@ -5148,9 +5148,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.019159293581296862,
+   "compressed_gbs": 0.020003695939779506,
    "data": "silicon",
-   "fps": 280.6479042811349,
+   "fps": 293.0168233789423,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5160,16 +5160,16 @@
     "route": "ratio",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.5095625408148456,
+   "pixel_gbs": 2.6201658111928503,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.004516678601899666,
+   "compressed_gbs": 0.004523447649159904,
    "data": "silicon",
-   "fps": 66.16091446983225,
+   "fps": 66.26006838276254,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5179,16 +5179,16 @@
     "route": "dense",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 0.591613014338503,
+   "pixel_gbs": 0.5924996518008508,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.019218857917408152,
+   "compressed_gbs": 0.020022603348085914,
    "data": "silicon",
-   "fps": 281.5204106722813,
+   "fps": 293.29378163390436,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5198,16 +5198,16 @@
     "route": "sparse",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.5173645208846813,
+   "pixel_gbs": 2.6226423807713846,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.0192033624345498,
+   "compressed_gbs": 0.020015622931138222,
    "data": "silicon",
-   "fps": 281.29343075929194,
+   "fps": 293.1915315494184,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5217,16 +5217,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.5153348592393727,
+   "pixel_gbs": 2.621728057243909,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.009501732710580376,
+   "compressed_gbs": 0.009513186306992959,
    "data": "silicon",
-   "fps": 139.18265623671232,
+   "fps": 139.35043005446994,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5236,16 +5236,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2445757659136814,
+   "pixel_gbs": 1.2460760047608321,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.009568537781894232,
+   "compressed_gbs": 0.009594575369559497,
    "data": "silicon",
-   "fps": 140.16122588908652,
+   "fps": 140.54262796843702,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5255,16 +5255,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2533261670594402,
+   "pixel_gbs": 1.256736676657859,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.009569581836815859,
+   "compressed_gbs": 0.009579434016671655,
    "data": "silicon",
-   "fps": 140.1765193457302,
+   "fps": 140.32083539879335,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5274,16 +5274,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2534629216381388,
+   "pixel_gbs": 1.254753400402743,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.009303821950189646,
+   "compressed_gbs": 0.009375513837253604,
    "data": "silicon",
-   "fps": 136.28363285139477,
+   "fps": 137.3337852368721,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5293,16 +5293,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2186526060334235,
+   "pixel_gbs": 1.228043102269238,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.009861724587186848,
+   "compressed_gbs": 0.010044269168821385,
    "data": "silicon",
-   "fps": 144.45586556977798,
+   "fps": 147.12980310595208,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5312,7 +5312,7 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2917289725126528,
+   "pixel_gbs": 1.315639407527123,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
@@ -5341,9 +5341,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.018896169379618338,
+   "compressed_gbs": 0.019291711247902268,
    "data": "silicon",
-   "fps": 276.7936256537219,
+   "fps": 282.5875760370332,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5353,16 +5353,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 2.4750974579916023,
+   "pixel_gbs": 2.5269071477255847,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.009331835855215716,
+   "compressed_gbs": 0.009326803111964703,
    "data": "silicon",
-   "fps": 136.6939842927429,
+   "fps": 136.62026399401745,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5372,16 +5372,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2223219817532043,
+   "pixel_gbs": 1.2216627724829519,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.00943927786072924,
+   "compressed_gbs": 0.009446487203978345,
    "data": "silicon",
-   "fps": 138.2678092122884,
+   "fps": 138.37341263996797,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5391,16 +5391,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2363951745461776,
+   "pixel_gbs": 1.237339483775798,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.009451926628349993,
+   "compressed_gbs": 0.00959728090802996,
    "data": "silicon",
-   "fps": 138.4530900583405,
+   "fps": 140.58225905913804,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5410,16 +5410,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 1.2380519618005625,
+   "pixel_gbs": 1.2570910591391022,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.006437591226524545,
+   "compressed_gbs": 0.006630882604796285,
    "data": "silicon",
-   "fps": 94.29870045451028,
+   "fps": 97.130058510453,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -5429,16 +5429,16 @@
     "route": "bpp",
     "untranspose": "lowplanes-avx512bw"
    },
-   "pixel_gbs": 0.8432219970226454,
+   "pixel_gbs": 0.868540091362343,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.7850799499541539,
+   "compressed_gbs": 0.855812032512131,
    "data": "ceo2",
-   "fps": 195.4598610930688,
+   "fps": 213.06989308078298,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -5446,15 +5446,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.4956166652195524,
+   "pixel_gbs": 3.81055560432988,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.7846908394385864,
+   "compressed_gbs": 0.8583109302468442,
    "data": "ceo2",
-   "fps": 195.36298498850505,
+   "fps": 213.69203889426524,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -5462,15 +5462,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.493884126765464,
+   "pixel_gbs": 3.8216820998755288,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.9774444874117929,
+   "compressed_gbs": 1.0114475436773473,
    "data": "ceo2",
-   "fps": 243.3524939044127,
+   "fps": 251.81817011330486,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -5478,7 +5478,7 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 4.352131575546127,
+   "pixel_gbs": 4.503532270669232,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
@@ -5497,9 +5497,9 @@
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.7850855607569024,
+   "compressed_gbs": 0.8537388485643682,
    "data": "ceo2",
-   "fps": 195.46125800395143,
+   "fps": 212.5537364186828,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -5507,15 +5507,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.49564164766318,
+   "pixel_gbs": 3.8013246255508544,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.7320714561598011,
+   "compressed_gbs": 0.7814452242863306,
    "data": "ceo2",
-   "fps": 182.26243727094464,
+   "fps": 194.55493036061839,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -5523,7 +5523,7 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.25959309294956,
+   "pixel_gbs": 3.4794328260848424,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
@@ -5568,9 +5568,9 @@
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.7835836474723977,
+   "compressed_gbs": 0.8536557309366329,
    "data": "ceo2",
-   "fps": 195.08732951172559,
+   "fps": 212.53304278108263,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -5578,15 +5578,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.4889542865767895,
+   "pixel_gbs": 3.8009545392116197,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.12321633133080727,
+   "compressed_gbs": 0.14918314905265728,
    "data": "ceo2",
-   "fps": 30.676935524494734,
+   "fps": 37.14184471653082,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -5594,7 +5594,7 @@
     "mask": "pixel",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.5486282782439373,
+   "pixel_gbs": 0.664247127988499,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
@@ -5613,9 +5613,9 @@
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.6991380879988117,
+   "compressed_gbs": 0.7444746990785276,
    "data": "ceo2",
-   "fps": 174.06307927377532,
+   "fps": 185.35044905641877,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx2cs",
@@ -5623,15 +5623,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.1129552497692714,
+   "pixel_gbs": 3.3148192933537333,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.5967224250290939,
+   "compressed_gbs": 0.652505359886106,
    "data": "ceo2",
-   "fps": 148.5648465664127,
+   "fps": 162.45301770000492,
    "kind": "sparsify",
    "pipeline": {
     "collect": "sse2",
@@ -5639,15 +5639,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.6569432241439053,
+   "pixel_gbs": 2.905320165540021,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.3574965797273971,
+   "compressed_gbs": 0.5084798703035719,
    "data": "ceo2",
-   "fps": 89.00524312058255,
+   "fps": 126.59526564646278,
    "kind": "sparsify",
    "pipeline": {
     "collect": "scalar",
@@ -5655,15 +5655,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.591775464304058,
+   "pixel_gbs": 2.2640378329183415,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.7834500942179825,
+   "compressed_gbs": 0.8546895971613645,
    "data": "ceo2",
-   "fps": 195.05407901213246,
+   "fps": 212.79044248755415,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -5671,15 +5671,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.4883596325140336,
+   "pixel_gbs": 3.8055578920357376,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.8778213859639689,
+   "compressed_gbs": 0.9441163496113605,
    "data": "ceo2",
-   "fps": 223.34962589822854,
+   "fps": 240.21747118696175,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -5687,15 +5687,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.994399003939977,
+   "pixel_gbs": 4.29606462862578,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.8486091483376283,
+   "compressed_gbs": 0.9215902067129916,
    "data": "ceo2",
-   "fps": 215.9169722287939,
+   "fps": 234.48600272455263,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -5703,15 +5703,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.861472950025973,
+   "pixel_gbs": 4.193562679830074,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 1.0176471098715354,
+   "compressed_gbs": 1.027819070304957,
    "data": "ceo2",
-   "fps": 258.92636579664094,
+   "fps": 261.5144817776174,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -5719,7 +5719,7 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 4.630655697194537,
+   "pixel_gbs": 4.676941729037743,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
@@ -5738,9 +5738,9 @@
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.8709414994307936,
+   "compressed_gbs": 0.9374584702706296,
    "data": "ceo2",
-   "fps": 221.59913302122996,
+   "fps": 238.5234649986814,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -5748,15 +5748,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.9630930772961896,
+   "pixel_gbs": 4.265768913538178,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.8810502557776283,
+   "compressed_gbs": 0.9373791423804958,
    "data": "ceo2",
-   "fps": 224.17116758824213,
+   "fps": 238.50328110379346,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -5764,15 +5764,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 4.009091508102848,
+   "pixel_gbs": 4.265407943470233,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.8705430035152435,
+   "compressed_gbs": 0.943307572460847,
    "data": "ceo2",
-   "fps": 221.49774119473403,
+   "fps": 240.01168892089873,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -5780,7 +5780,7 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.9612797793820596,
+   "pixel_gbs": 4.292384405409444,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
@@ -5812,9 +5812,9 @@
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.8645387455301242,
+   "compressed_gbs": 0.9441954403549384,
    "data": "ceo2",
-   "fps": 219.97004000606887,
+   "fps": 240.23759474315733,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -5822,15 +5822,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.933958273551096,
+   "pixel_gbs": 4.29642451959269,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.12420414786603187,
+   "compressed_gbs": 0.14916315550664985,
    "data": "ceo2",
-   "fps": 31.602043883247493,
+   "fps": 37.95252145016322,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -5838,7 +5838,7 @@
     "mask": "none",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.5651729753388067,
+   "pixel_gbs": 0.6787453225760918,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
@@ -5857,9 +5857,9 @@
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.7629622186635686,
+   "compressed_gbs": 0.8002895948165388,
    "data": "ceo2",
-   "fps": 194.12528429785266,
+   "fps": 203.62272379162064,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx2cs",
@@ -5867,15 +5867,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 3.471749008400992,
+   "pixel_gbs": 3.6416018241436663,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.6273014616872387,
+   "compressed_gbs": 0.696962571494005,
    "data": "ceo2",
-   "fps": 159.60826317690965,
+   "fps": 177.33257824119914,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "sse2",
@@ -5883,15 +5883,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.8544443935846955,
+   "pixel_gbs": 3.171427178550613,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.4288173431378255,
+   "compressed_gbs": 0.5459315006857017,
    "data": "ceo2",
-   "fps": 109.10669835564573,
+   "fps": 138.90479133213427,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "scalar",
@@ -5899,15 +5899,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.951271176221063,
+   "pixel_gbs": 2.484182178090535,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.8875330641712651,
+   "compressed_gbs": 0.9446950434188055,
    "data": "ceo2",
-   "fps": 225.82062937242804,
+   "fps": 240.36471189841984,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -5915,15 +5915,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 4.038590588216783,
+   "pixel_gbs": 4.298697890932902,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.2628170229313547,
+   "compressed_gbs": 0.2704466796070821,
    "data": "ceo2",
-   "fps": 65.43305404507697,
+   "fps": 67.33259514800866,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -5933,16 +5933,16 @@
     "route": "ratio",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.1702089262576156,
+   "pixel_gbs": 1.2041804409130763,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.24879560621576538,
+   "compressed_gbs": 0.2554449959105095,
    "data": "ceo2",
-   "fps": 61.94216860886481,
+   "fps": 63.59765450703896,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -5952,16 +5952,16 @@
     "route": "dense",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.1077777076997293,
+   "pixel_gbs": 1.1373845234537732,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.12942654353173513,
+   "compressed_gbs": 0.13189627897375636,
    "data": "ceo2",
-   "fps": 32.22308023781053,
+   "fps": 32.83796557077857,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -5971,16 +5971,16 @@
     "route": "sparse",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.5762796292501386,
+   "pixel_gbs": 0.5872762778976005,
    "powder_rel": 1.1857230939726466e-16,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.2629763496626723,
+   "compressed_gbs": 0.27049374909182183,
    "data": "ceo2",
-   "fps": 65.47272131816624,
+   "fps": 67.3443139480487,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -5990,16 +5990,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.1709183383082495,
+   "pixel_gbs": 1.2043900206829956,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.17935127032638148,
+   "compressed_gbs": 0.18717874952075905,
    "data": "ceo2",
-   "fps": 44.652744458582994,
+   "fps": 46.60153705751673,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -6009,16 +6009,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.7985725396729436,
+   "pixel_gbs": 0.8334248712350009,
    "powder_rel": 1.1857230939726466e-16,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.16777656509261793,
+   "compressed_gbs": 0.17240923117261664,
    "data": "ceo2",
-   "fps": 41.771012123784786,
+   "fps": 42.92439818152324,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -6028,16 +6028,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.7470354541665432,
+   "pixel_gbs": 0.7676626842398452,
    "powder_rel": 1.1857230939726466e-16,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.26291479267453877,
+   "compressed_gbs": 0.27076118248156256,
    "data": "ceo2",
-   "fps": 65.45739559197672,
+   "fps": 67.41089633015312,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -6047,16 +6047,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.1706442520402296,
+   "pixel_gbs": 1.2055807842658237,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.16749863903072096,
+   "compressed_gbs": 0.18447021595223803,
    "data": "ceo2",
-   "fps": 41.70181740106171,
+   "fps": 45.92719860943899,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -6066,7 +6066,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.7457979713169013,
+   "pixel_gbs": 0.821364959271918,
    "powder_rel": 1.1857230939726466e-16,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -6084,9 +6084,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.18723066919998255,
+   "compressed_gbs": 0.19767766627241665,
    "data": "ceo2",
-   "fps": 46.61446340124722,
+   "fps": 49.21543238120513,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -6096,7 +6096,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.8336560467935629,
+   "pixel_gbs": 0.880171942493145,
    "powder_rel": 1.1857230939726466e-16,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -6125,9 +6125,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.16254961354676428,
+   "compressed_gbs": 0.20233116679021543,
    "data": "ceo2",
-   "fps": 40.46966794456787,
+   "fps": 50.37400554927367,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -6137,16 +6137,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.7237621315794002,
+   "pixel_gbs": 0.9008919391795654,
    "powder_rel": 1.6987728784267373e-07,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.1770089042621889,
+   "compressed_gbs": 0.21711858637142717,
    "data": "ceo2",
-   "fps": 44.06957003722255,
+   "fps": 54.05560126119749,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -6156,16 +6156,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.7881430109981705,
+   "pixel_gbs": 0.9667338325137366,
    "powder_rel": 1.6987728784267373e-07,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.18244147752504317,
+   "compressed_gbs": 0.2134009359384745,
    "data": "ceo2",
-   "fps": 45.42210746401255,
+   "fps": 53.13002490778285,
    "kind": "1D",
    "pipeline": {
     "collect": "avx512f",
@@ -6175,7 +6175,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.8123318769012781,
+   "pixel_gbs": 0.9501807657723825,
    "powder_rel": 5.796489681496928e-07,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -6193,9 +6193,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.432842524428233,
+   "compressed_gbs": 0.4520780560698756,
    "data": "ceo2",
-   "fps": 107.76397958559026,
+   "fps": 112.55301329221638,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6205,16 +6205,16 @@
     "route": "ratio",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.9272579078033898,
+   "pixel_gbs": 2.0129052931108484,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.42290696340515205,
+   "compressed_gbs": 0.4356941417852198,
    "data": "ceo2",
-   "fps": 105.29034186555103,
+   "fps": 108.4739413321866,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6224,16 +6224,16 @@
     "route": "dense",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.883019212505394,
+   "pixel_gbs": 1.9399549091170705,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.31587422244127406,
+   "compressed_gbs": 0.32731547634223856,
    "data": "ceo2",
-   "fps": 78.64260403651629,
+   "fps": 81.49111124695217,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6243,16 +6243,16 @@
     "route": "sparse",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.4064493637157156,
+   "pixel_gbs": 1.4573922489716125,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.4335254710596869,
+   "compressed_gbs": 0.4524954738532036,
    "data": "ceo2",
-   "fps": 107.93401150874122,
+   "fps": 112.6569370033643,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6262,16 +6262,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.9302987695990645,
+   "pixel_gbs": 2.0147638714121356,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.27226468479049654,
+   "compressed_gbs": 0.275048514823749,
    "data": "ceo2",
-   "fps": 67.78522043876717,
+   "fps": 68.47830530437611,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6281,16 +6281,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.21227522058102,
+   "pixel_gbs": 1.2246703946750017,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.228539182810358,
+   "compressed_gbs": 0.27005870081328026,
    "data": "ceo2",
-   "fps": 56.89896542262306,
+   "fps": 67.23600080605918,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6300,16 +6300,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.0175847391519777,
+   "pixel_gbs": 1.202452941519614,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.3233474099877429,
+   "compressed_gbs": 0.3448687830059104,
    "data": "ceo2",
-   "fps": 80.50318931810519,
+   "fps": 85.86132460217249,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6319,16 +6319,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.4397241899691096,
+   "pixel_gbs": 1.5355494243100274,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.25002194536178535,
+   "compressed_gbs": 0.2834786933883711,
    "data": "ceo2",
-   "fps": 62.24748793226372,
+   "fps": 70.57715081855211,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6338,16 +6338,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.113238058019832,
+   "pixel_gbs": 1.2622062821766384,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.32400363186386644,
+   "compressed_gbs": 0.38805766069464537,
    "data": "ceo2",
-   "fps": 80.6665676297801,
+   "fps": 96.61397728970913,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6357,16 +6357,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.4426460581513156,
+   "pixel_gbs": 1.7278505531437047,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.2656309898004288,
+   "compressed_gbs": 0.2768097911677623,
    "data": "ceo2",
-   "fps": 66.13364202134848,
+   "fps": 68.91680692394675,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6376,16 +6376,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.1827382864628857,
+   "pixel_gbs": 1.2325125857035066,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.3281054968681299,
+   "compressed_gbs": 0.33815933724415864,
    "data": "ceo2",
-   "fps": 81.68780115383416,
+   "fps": 84.19088665928518,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6395,7 +6395,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.460909863854444,
+   "pixel_gbs": 1.5056752052314024,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -6413,9 +6413,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.22773050035538936,
+   "compressed_gbs": 0.2993662447320604,
    "data": "ceo2",
-   "fps": 56.697629290773286,
+   "fps": 74.53264424177334,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6425,16 +6425,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.013984030884464,
+   "pixel_gbs": 1.332946579709106,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.24500946159633064,
+   "compressed_gbs": 0.30642980454765795,
    "data": "ceo2",
-   "fps": 60.999539388189646,
+   "fps": 76.2912452867496,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6444,16 +6444,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.0909196663889045,
+   "pixel_gbs": 1.364397513347928,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.2752320124375265,
+   "compressed_gbs": 0.30036309004693434,
    "data": "ceo2",
-   "fps": 68.523990356073,
+   "fps": 74.78082692277025,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6463,16 +6463,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.2254874290633921,
+   "pixel_gbs": 1.337385094659746,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.4322000837824731,
+   "compressed_gbs": 0.45158499460003726,
    "data": "ceo2",
-   "fps": 107.60403236061259,
+   "fps": 112.43025671639175,
    "kind": "1D no-split",
    "pipeline": {
     "collect": "avx512f",
@@ -6482,16 +6482,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.9243974013952667,
+   "pixel_gbs": 2.01070990665238,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.1924803431617652,
+   "compressed_gbs": 0.20122275459358105,
    "data": "ceo2",
-   "fps": 47.92146473711608,
+   "fps": 50.09804627404231,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6501,16 +6501,16 @@
     "route": "ratio",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.8570305423323272,
+   "pixel_gbs": 0.8959566658399343,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.18203782377190814,
+   "compressed_gbs": 0.19176560187382094,
    "data": "ceo2",
-   "fps": 45.321610557268116,
+   "fps": 47.74351695884557,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6520,16 +6520,16 @@
     "route": "dense",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.8105345837892586,
+   "pixel_gbs": 0.8538481128770795,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.0859504875806954,
+   "compressed_gbs": 0.08704783228635994,
    "data": "ceo2",
-   "fps": 21.39892932482267,
+   "fps": 21.672133147889266,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6539,16 +6539,16 @@
     "route": "sparse",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.3826998215766054,
+   "pixel_gbs": 0.3875858162333731,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.1925468463538762,
+   "compressed_gbs": 0.20101849554118034,
    "data": "ceo2",
-   "fps": 47.938021910297,
+   "fps": 50.04719228648146,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6558,16 +6558,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.8573266518771538,
+   "pixel_gbs": 0.8950471898717407,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08848247664762784,
+   "compressed_gbs": 0.09045260677192052,
    "data": "ceo2",
-   "fps": 22.029313824313057,
+   "fps": 22.51981337210052,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6577,16 +6577,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.39397365831009945,
+   "pixel_gbs": 0.4027457836147014,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08510857410280231,
+   "compressed_gbs": 0.10707019001620025,
    "data": "ceo2",
-   "fps": 21.189319728435738,
+   "fps": 26.657061448323965,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6596,16 +6596,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.37895115013980735,
+   "pixel_gbs": 0.4767365929937585,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.19239221273272195,
+   "compressed_gbs": 0.20124455188421672,
    "data": "ceo2",
-   "fps": 47.89952307191386,
+   "fps": 50.10347310401053,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6615,16 +6615,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.8566381361875841,
+   "pixel_gbs": 0.896053719614403,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.0920854568726317,
+   "compressed_gbs": 0.10274324947028886,
    "data": "ceo2",
-   "fps": 22.926340954277908,
+   "fps": 25.57979129499602,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6634,7 +6634,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.4100161489121272,
+   "pixel_gbs": 0.45747062462635174,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -6652,9 +6652,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.07576953321325677,
+   "compressed_gbs": 0.07996536328153148,
    "data": "ceo2",
-   "fps": 18.8641964908347,
+   "fps": 19.90882431805534,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6664,7 +6664,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.3373684973506632,
+   "pixel_gbs": 0.35605068826885805,
    "powder_rel": 5.3227096501963107e-17,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -6693,9 +6693,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08997507012923227,
+   "compressed_gbs": 0.10414923944751647,
    "data": "ceo2",
-   "fps": 22.400921982946908,
+   "fps": 25.929837943956045,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6705,16 +6705,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.4006195224020294,
+   "pixel_gbs": 0.4637308812993383,
    "powder_rel": 2.7547401499361996e-07,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.10354439466610042,
+   "compressed_gbs": 0.11598410128420995,
    "data": "ceo2",
-   "fps": 25.77925088977723,
+   "fps": 28.876340973094486,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6724,16 +6724,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.4610377727848329,
+   "pixel_gbs": 0.516426330048644,
    "powder_rel": 2.7547401499361996e-07,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09738976332170471,
+   "compressed_gbs": 0.1168645617539948,
    "data": "ceo2",
-   "fps": 24.246944036539055,
+   "fps": 29.095547540695826,
    "kind": "1D fine",
    "pipeline": {
     "collect": "avx512f",
@@ -6743,7 +6743,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.4336338989538828,
+   "pixel_gbs": 0.5203466343328468,
    "powder_rel": 1.8867164297251598e-06,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -6761,9 +6761,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.12841619465093557,
+   "compressed_gbs": 0.13571184339477443,
    "data": "ceo2",
-   "fps": 31.971535599703092,
+   "fps": 33.78791938346657,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -6773,16 +6773,16 @@
     "route": "ratio",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.5717809888433684,
+   "pixel_gbs": 0.6042653126807567,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.12763375720683984,
+   "compressed_gbs": 0.13484069193208184,
    "data": "ceo2",
-   "fps": 31.776733638264766,
+   "fps": 33.57103046164547,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -6792,16 +6792,16 @@
     "route": "dense",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.56829713809768,
+   "pixel_gbs": 0.6003864573220171,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.07217070951334882,
+   "compressed_gbs": 0.07245307565586491,
    "data": "ceo2",
-   "fps": 17.968204203012895,
+   "fps": 18.038504364158015,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -6811,16 +6811,16 @@
     "route": "sparse",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.3213445139317516,
+   "pixel_gbs": 0.3226017665128813,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.1281815249028278,
+   "compressed_gbs": 0.13573450648319785,
    "data": "ceo2",
-   "fps": 31.91311031910515,
+   "fps": 33.79356176946233,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -6830,16 +6830,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.5707361073859368,
+   "pixel_gbs": 0.6043662214730176,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.12845984849343364,
+   "compressed_gbs": 0.1357695302406897,
    "data": "ceo2",
-   "fps": 31.98240401379436,
+   "fps": 33.802281567713095,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -6849,7 +6849,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.5719753602565552,
+   "pixel_gbs": 0.6045221669030013,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -6900,9 +6900,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.11926623983712184,
+   "compressed_gbs": 0.12038856747158144,
    "data": "ceo2",
-   "fps": 29.693488762536603,
+   "fps": 29.97291253784152,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -6912,7 +6912,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.5310402534124854,
+   "pixel_gbs": 0.5360374860931602,
    "powder_rel": 3.443533303972824e-17,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -6941,9 +6941,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.1287455814575846,
+   "compressed_gbs": 0.13620830985493929,
    "data": "ceo2",
-   "fps": 32.05354240611468,
+   "fps": 33.91152369325292,
    "kind": "2D",
    "pipeline": {
     "collect": "avx512f",
@@ -6953,7 +6953,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.573247603817669,
+   "pixel_gbs": 0.6064758600676515,
    "powder_rel": 8.748179884672486e-08,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -6993,9 +6993,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.6375893856225682,
+   "compressed_gbs": 0.7033060462021016,
    "data": "ceo2",
-   "fps": 158.73941597346848,
+   "fps": 175.10076789581225,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7005,16 +7005,16 @@
     "route": "ratio",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.8389058745921325,
+   "pixel_gbs": 3.131513339497852,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.6383641375941821,
+   "compressed_gbs": 0.7033431945582874,
    "data": "ceo2",
-   "fps": 158.93230449744885,
+   "fps": 175.11001665135663,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7024,16 +7024,16 @@
     "route": "dense",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.8423555052998632,
+   "pixel_gbs": 3.131678744833928,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.24080708668473164,
+   "compressed_gbs": 0.25160550144685867,
    "data": "ceo2",
-   "fps": 59.95328210378172,
+   "fps": 62.64174287717677,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7043,16 +7043,16 @@
     "route": "sparse",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.072208334154087,
+   "pixel_gbs": 1.1202889386869734,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.6380136478113505,
+   "compressed_gbs": 0.7046849524736286,
    "data": "ceo2",
-   "fps": 158.84504372321712,
+   "fps": 175.4440715661057,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7062,16 +7062,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.840794928028813,
+   "pixel_gbs": 3.1376530043088144,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.42895881075681225,
+   "compressed_gbs": 0.4514580135121665,
    "data": "ceo2",
-   "fps": 106.797058783721,
+   "fps": 112.39864247659602,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7081,16 +7081,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.9099654342998285,
+   "pixel_gbs": 2.0101445155645616,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.606201318141399,
+   "compressed_gbs": 0.6694008762924363,
    "data": "ceo2",
-   "fps": 150.92478854576837,
+   "fps": 166.65946226666318,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7100,16 +7100,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.6991485775389883,
+   "pixel_gbs": 2.9805484893825893,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.6359095702154485,
+   "compressed_gbs": 0.7026346554715401,
    "data": "ceo2",
-   "fps": 158.32119552833194,
+   "fps": 174.93361302331502,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7119,16 +7119,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.8314263933852017,
+   "pixel_gbs": 3.128523931060199,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.29831580078591713,
+   "compressed_gbs": 0.39286546880821754,
    "data": "ceo2",
-   "fps": 74.27111721155022,
+   "fps": 97.81096812624219,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7138,7 +7138,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.3282694135628657,
+   "pixel_gbs": 1.7492576138716753,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -7156,9 +7156,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.6360148073324045,
+   "compressed_gbs": 0.6932163687655756,
    "data": "ceo2",
-   "fps": 158.3473962130689,
+   "fps": 172.58876010560897,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7168,7 +7168,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.8318949681078815,
+   "pixel_gbs": 3.0865884314093575,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -7197,9 +7197,9 @@
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.3684905799436366,
+   "compressed_gbs": 0.45990387513317477,
    "data": "ceo2",
-   "fps": 91.74239843227892,
+   "fps": 114.50139257147485,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7209,16 +7209,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.6407269250763759,
+   "pixel_gbs": 2.0477502328373807,
    "powder_rel": 2.090910348516611e-08,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.37224633595848916,
+   "compressed_gbs": 0.43458507656263745,
    "data": "ceo2",
-   "fps": 92.67746185990232,
+   "fps": 108.19781947432773,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7228,16 +7228,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.6574496592600523,
+   "pixel_gbs": 1.9350167281393236,
    "powder_rel": 2.090910348516611e-08,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.30017139368311707,
+   "compressed_gbs": 0.4007015387170567,
    "data": "ceo2",
-   "fps": 74.73310064387857,
+   "fps": 99.76189953900686,
    "kind": "2D+rings",
    "pipeline": {
     "collect": "avx512f",
@@ -7247,7 +7247,7 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.3365315548335654,
+   "pixel_gbs": 1.7841481961171692,
    "powder_rel": 3.420442132761032e-07,
    "sparse_ok": true,
    "variant": "lz4 8k"
@@ -7265,9 +7265,9 @@
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.15041871057323783,
+   "compressed_gbs": 0.1527394176368945,
    "data": "ceo2",
-   "fps": 37.44946011697344,
+   "fps": 38.027242138188626,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7277,16 +7277,16 @@
     "route": "ratio",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.6697485414974004,
+   "pixel_gbs": 0.6800816321428623,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.14797838522341764,
+   "compressed_gbs": 0.15153975123596453,
    "data": "ceo2",
-   "fps": 36.841896958691784,
+   "fps": 37.72856347737519,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7296,16 +7296,16 @@
     "route": "dense",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.6588828430906493,
+   "pixel_gbs": 0.6747400438574405,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.1370237689768669,
+   "compressed_gbs": 0.1407208697049723,
    "data": "ceo2",
-   "fps": 34.114546998979115,
+   "fps": 35.03500713148507,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7315,16 +7315,16 @@
     "route": "sparse",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.6101067418607504,
+   "pixel_gbs": 0.6265683097799354,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "route",
-   "compressed_gbs": 0.15030924790071762,
+   "compressed_gbs": 0.15344196088406736,
    "data": "ceo2",
-   "fps": 37.4222074037091,
+   "fps": 38.20215299346178,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7334,16 +7334,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.6692611522292073,
+   "pixel_gbs": 0.683209749072862,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09673924144484299,
+   "compressed_gbs": 0.094806757072245,
    "data": "ceo2",
-   "fps": 24.084984842832956,
+   "fps": 23.60385788620314,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7353,16 +7353,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.4307374103682545,
+   "pixel_gbs": 0.42213290508376167,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09783595326645787,
+   "compressed_gbs": 0.09609319385611735,
    "data": "ceo2",
-   "fps": 24.358031097962122,
+   "fps": 23.924139604129312,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7372,16 +7372,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.43562058706994483,
+   "pixel_gbs": 0.42786084382518325,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.11508828921299957,
+   "compressed_gbs": 0.11543678275863298,
    "data": "ceo2",
-   "fps": 28.653312346501103,
+   "fps": 28.740076121356534,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7391,16 +7391,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.5124376718168159,
+   "pixel_gbs": 0.5139893607192121,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09933482266346502,
+   "compressed_gbs": 0.09940456306151178,
    "data": "ceo2",
-   "fps": 24.731201759310405,
+   "fps": 24.74856489349259,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7410,16 +7410,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.4422943950604199,
+   "pixel_gbs": 0.44260491846337463,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.13551643078002196,
+   "compressed_gbs": 0.13779019454119296,
    "data": "ceo2",
-   "fps": 33.73926787665177,
+   "fps": 34.3053625131826,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7429,16 +7429,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.6033952260191845,
+   "pixel_gbs": 0.6135192987289585,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08053362808482206,
+   "compressed_gbs": 0.0752506989829325,
    "data": "ceo2",
-   "fps": 20.050304124693813,
+   "fps": 18.73502331987876,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7448,16 +7448,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.35858092218548815,
+   "pixel_gbs": 0.33505835609420426,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.08577945289062311,
+   "compressed_gbs": 0.08658159982187005,
    "data": "ceo2",
-   "fps": 21.356347143523074,
+   "fps": 21.556056138469277,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7467,16 +7467,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.38193827912098377,
+   "pixel_gbs": 0.38550988756797744,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.15046503816017442,
+   "compressed_gbs": 0.15335879244473516,
    "data": "ceo2",
-   "fps": 37.46099420812929,
+   "fps": 38.181446705395004,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7486,16 +7486,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.6699548179218134,
+   "pixel_gbs": 0.6828394364918734,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.09338413151761854,
+   "compressed_gbs": 0.0946515550754895,
    "data": "ceo2",
-   "fps": 23.24966950919648,
+   "fps": 23.56521754042821,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7505,16 +7505,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.41579857748131843,
+   "pixel_gbs": 0.4214418586669407,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.0997457437130747,
+   "compressed_gbs": 0.1013403573518565,
    "data": "ceo2",
-   "fps": 24.8335079910281,
+   "fps": 25.230515914044865,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7524,16 +7524,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.444124046256058,
+   "pixel_gbs": 0.4512241613597968,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.1000795307326048,
+   "compressed_gbs": 0.10132157251673385,
    "data": "ceo2",
-   "fps": 24.916610310066858,
+   "fps": 25.225839089392878,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7543,16 +7543,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.4456102534482955,
+   "pixel_gbs": 0.45114052072840394,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "dot",
-   "compressed_gbs": 0.12017965041975999,
+   "compressed_gbs": 0.12307921279720099,
    "data": "ceo2",
-   "fps": 29.92089885702929,
+   "fps": 30.64279738412631,
    "kind": "FAZIT",
    "pipeline": {
     "collect": "avx512f",
@@ -7562,16 +7562,16 @@
     "route": "bpp",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 0.5351072700966387,
+   "pixel_gbs": 0.5480177495567475,
    "powder_rel": 0.0,
    "sparse_ok": true,
    "variant": "lz4 8k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.49266446947582543,
+   "compressed_gbs": 0.5050726016049408,
    "data": "ceo2",
-   "fps": 133.64085555342876,
+   "fps": 137.00670289232713,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -7579,15 +7579,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.3900416137322753,
+   "pixel_gbs": 2.4502366429553635,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.4924437241775957,
+   "compressed_gbs": 0.5048359522273642,
    "data": "ceo2",
-   "fps": 133.58097587396617,
+   "fps": 136.942509049976,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -7595,15 +7595,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.388970721712467,
+   "pixel_gbs": 2.44908859617035,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.47597015253341446,
+   "compressed_gbs": 0.48070261368722617,
    "data": "ceo2",
-   "fps": 129.11233170546865,
+   "fps": 130.39606576110626,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -7611,7 +7611,7 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.309053203409831,
+   "pixel_gbs": 2.332011585419833,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
@@ -7656,9 +7656,9 @@
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.49252855433921283,
+   "compressed_gbs": 0.5049258311956136,
    "data": "ceo2",
-   "fps": 133.60398702268432,
+   "fps": 136.96688974506833,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -7666,15 +7666,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.3893822545688557,
+   "pixel_gbs": 2.4495246220817455,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.10924806267957145,
+   "compressed_gbs": 0.12667917436498508,
    "data": "ceo2",
-   "fps": 29.634782836250277,
+   "fps": 34.363170660451495,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -7682,7 +7682,7 @@
     "mask": "pixel",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.5299903528696015,
+   "pixel_gbs": 0.6145531433344369,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
@@ -7701,9 +7701,9 @@
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.45356354251384845,
+   "compressed_gbs": 0.4619660092744322,
    "data": "ceo2",
-   "fps": 123.0342832189342,
+   "fps": 125.31354814712842,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx2cs",
@@ -7711,15 +7711,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.2003529952815453,
+   "pixel_gbs": 2.241115515130326,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.40406063975354906,
+   "compressed_gbs": 0.4248700088016427,
    "data": "ceo2",
-   "fps": 109.60605632791578,
+   "fps": 115.25083498644808,
    "kind": "sparsify",
    "pipeline": {
     "collect": "sse2",
@@ -7727,15 +7727,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.9602017261560507,
+   "pixel_gbs": 2.0611533089510767,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.2709025814541478,
+   "compressed_gbs": 0.3560210027003642,
    "data": "ceo2",
-   "fps": 73.48541451686971,
+   "fps": 96.57475694662593,
    "kind": "sparsify",
    "pipeline": {
     "collect": "scalar",
@@ -7743,15 +7743,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.314217856286227,
+   "pixel_gbs": 1.7271491340179026,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.49278443741865186,
+   "compressed_gbs": 0.5047256863747841,
    "data": "ceo2",
-   "fps": 133.67339822600138,
+   "fps": 136.91259818002263,
    "kind": "sparsify",
    "pipeline": {
     "collect": "avx512f",
@@ -7759,15 +7759,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.390623608971295,
+   "pixel_gbs": 2.448553668257808,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "decode",
-   "compressed_gbs": 0.4832436917558602,
+   "compressed_gbs": 0.5013142922359204,
    "data": "ceo2",
-   "fps": 132.15583822858082,
+   "fps": 137.0977244745427,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -7775,15 +7775,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.3634834688535857,
+   "pixel_gbs": 2.4518644787570882,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.47937442987172213,
+   "compressed_gbs": 0.4956671593428946,
    "data": "ceo2",
-   "fps": 131.09768567253562,
+   "fps": 135.55336581286144,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -7791,15 +7791,15 @@
     "mask": "pixel",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.34455940081951,
+   "pixel_gbs": 2.424245069612626,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.4866951738301298,
+   "compressed_gbs": 0.49990244724180205,
    "data": "ceo2",
-   "fps": 133.0997377857559,
+   "fps": 136.71161791623757,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -7807,15 +7807,15 @@
     "mask": "planes",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.380364228943677,
+   "pixel_gbs": 2.4449593243575394,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "mask",
-   "compressed_gbs": 0.4879303798956078,
+   "compressed_gbs": 0.5008939578975915,
    "data": "ceo2",
-   "fps": 133.43753773173168,
+   "fps": 136.98277287193355,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -7823,7 +7823,7 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.386405464796704,
+   "pixel_gbs": 2.4498086769391234,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
@@ -7855,9 +7855,9 @@
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.4877772158679916,
+   "compressed_gbs": 0.5011831172547562,
    "data": "ceo2",
-   "fps": 133.3956509553466,
+   "fps": 137.0618511876564,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -7865,15 +7865,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.38565635900708,
+   "pixel_gbs": 2.451222918598523,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "untranspose",
-   "compressed_gbs": 0.10827161072802438,
+   "compressed_gbs": 0.12574855241621125,
    "data": "ceo2",
-   "fps": 29.609751179844853,
+   "fps": 34.3892856422238,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -7881,7 +7881,7 @@
     "mask": "none",
     "untranspose": "scalar"
    },
-   "pixel_gbs": 0.5295426851244208,
+   "pixel_gbs": 0.6150201853398115,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
@@ -7900,9 +7900,9 @@
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.443820849798033,
+   "compressed_gbs": 0.4568222668312945,
    "data": "ceo2",
-   "fps": 121.3746137383879,
+   "fps": 124.93019696793179,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx2cs",
@@ -7910,15 +7910,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.1706713600726086,
+   "pixel_gbs": 2.234259638107098,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.39178406607188004,
+   "compressed_gbs": 0.4198996875154993,
    "data": "ceo2",
-   "fps": 107.14377143383189,
+   "fps": 114.83273578574762,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "sse2",
@@ -7926,15 +7926,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.9161660655240211,
+   "pixel_gbs": 2.0536759960874007,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.3005784184287432,
+   "compressed_gbs": 0.35691645807157035,
    "data": "ceo2",
-   "fps": 82.20116168829419,
+   "fps": 97.60829680494736,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "scalar",
@@ -7942,15 +7942,15 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 1.4700908365078014,
+   "pixel_gbs": 1.745633026990674,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   },
   {
    "axis": "collect",
-   "compressed_gbs": 0.4877065159172559,
+   "compressed_gbs": 0.5007701152318,
    "data": "ceo2",
-   "fps": 133.37631617372068,
+   "fps": 136.9489048016714,
    "kind": "sparsify, no mask",
    "pipeline": {
     "collect": "avx512f",
@@ -7958,7 +7958,7 @@
     "mask": "none",
     "untranspose": "kcb"
    },
-   "pixel_gbs": 2.385310574535056,
+   "pixel_gbs": 2.4492029782029987,
    "sparse_ok": true,
    "variant": "zstd-2 256k"
   }
