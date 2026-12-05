@@ -22,6 +22,15 @@ collect, and for matrix objects route and dot), chosen automatically for the
 CPU, data and matrix unless given; `bslz4_to_sparse.describe()` lists the
 values and which ones this machine can run.
 
+From PyPI, `python3 -m pip install bslz4_to_sparse` (it needs numpy). To add it to a Python you
+do not manage (a `module load` environment), install it alone into a directory and put that
+directory on `PYTHONPATH`:
+
+    python3 -m pip install --no-deps --target <dir> bslz4_to_sparse
+
+Without `--no-deps`, `--target` ignores what is already installed and puts the newest numpy in
+`<dir>` too, where it shadows the environment's own.
+
 After `git clone`:
 
     git submodule update --init

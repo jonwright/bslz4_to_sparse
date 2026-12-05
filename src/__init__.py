@@ -34,9 +34,6 @@ Threads: the GIL is released while decoding, and on free-threaded Python
 Sharing an object between threads, or breaking these rules, gives wrong
 results or a crash rather than an error.
 """
-
-from __future__ import absolute_import, division, print_function
-
 import json
 import math
 import os
