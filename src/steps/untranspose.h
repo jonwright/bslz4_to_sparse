@@ -55,7 +55,7 @@
  *                      or AVX-512 itself; the full bit and byte transpose
  *                      into the pixel block, collect separate.  kcb has no
  *                      NEON or VSX code: on AArch64 this value runs our
- *                      own NEON bit transpose for 1-, 2- and 4-byte pixels
+ *                      own NEON bit transpose for 1-, 2-, 4- and 8-byte pixels
  *                      (untranspose_u8_neon.h: bitshuffle's does the 1-byte
  *                      bit step in scalar code, and is slower than kcb's
  *                      portable C for u16 and u32),
@@ -125,8 +125,8 @@ static inline int64_t bslz4_untranspose_bshuf_sse(void *BSLZ4_RESTRICT out, cons
 #endif
 
 /* kcb, and the fallback of the low-planes values.  kcb has SIMD only on x86; elsewhere it runs its
- * portable C.  AArch64: our own NEON bit transpose (untranspose_u8_neon.h) for 1-, 2- and
- * 4-byte pixels (Pinebook, one core, 8 kB blocks, GB/s new vs kcb: A53 u8 1.71 vs 0.30, u16
+ * portable C.  AArch64: our own NEON bit transpose (untranspose_u8_neon.h) for 1-, 2-, 4- and
+ * 8-byte pixels (Pinebook, one core, 8 kB blocks, GB/s new vs kcb: A53 u8 1.71 vs 0.30, u16
  * 1.27 vs 0.29, u32 1.33 vs 0.29; A72 u8 3.25 vs 0.75, u16 2.15 vs 0.67, u32 2.04 vs 0.65;
  * bitshuffle's NEON is slower than kcb's portable C), kcb for other widths.  POWER: bitshuffle's SSE2 kernels
  * (emulated on VSX) for 2- and 4-byte pixels, 1.4 to 1.45x kcb on POWER9 (one core: u32 ceo2
@@ -135,7 +135,7 @@ static inline int64_t bslz4_untranspose_kcb(void *BSLZ4_RESTRICT out, const void
                                              size_t size, size_t elem_size) {
 #if BSLZ4_HAVE_BACKEND_NEON
     if (elem_size == 1) return bslz4_untrans_u8_neon((uint8_t *) out, (const uint8_t *) in, size);
-    if (elem_size == 2 || elem_size == 4)
+    if (elem_size == 2 || elem_size == 4 || elem_size == 8)
         return bslz4_untrans_wide_neon((uint8_t *) out, (const uint8_t *) in, (uint8_t *) scratch, size, elem_size);
     return bitshuf_decode_block((char *) out, (const char *) in, (char *) scratch, size, elem_size);
 #elif BSLZ4_HAVE_BACKEND_SSE_EMU
