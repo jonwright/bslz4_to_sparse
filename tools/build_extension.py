@@ -287,6 +287,49 @@ def _write_build_info_c(builddir, info):
 _CXX_FLAGS = ["-std=c++11", "-fno-threadsafe-statics", "-fno-exceptions", "-fno-rtti"]
 
 
+# Code layout.  Unpinned, the speed of a hot loop moved with whatever was compiled or linked
+# before it: one constant changed in the driver made LZ4_decompress_safe ~25 % slower
+# (2026-10-04), and the mask change of 0.0.23 made the int64-to-float64 pass of csc-nosplit-int
+# ~25 % slower (FAZIT, silicon; same instructions, another address).  So every function and loop
+# starts on 64 bytes.  On x86 the branches also stay clear of 32-byte boundaries: Intel CPUs
+# with the JCC erratum microcode (Skylake to Cascade Lake) lose the decoded copy of a jump that
+# touches one.  Measured on one pinned core, two interleaved rounds, against plain -O2
+# (2026-12-05): Xeon Gold 6248 real_data x1.07, kernels x1.08 (206 of 364 rows faster, 1 slower);
+# EPYC 9654 x1.00 and x1.01.  Aligning without the branch rule cost the Xeon 2 to 5 %.
+# BSLZ4_LAYOUT_CFLAGS replaces the probed flags (empty: none).
+_ALIGN_FLAGS = ["-falign-functions=64", "-falign-loops=64"]
+_BRANCH_FLAGS = (["-Wa,-mbranches-within-32B-boundaries"],   # gcc, binutils >= 2.34
+                 ["-mbranches-within-32B-boundaries"])       # clang's integrated assembler
+
+
+def _accepted(cc, flags, builddir):
+    """True when cc compiles a one-line C file with these flags (an older assembler, or
+    another target, refuses some)."""
+    src = os.path.join(builddir, "layout_probe.c")
+    with open(src, "w") as f:
+        f.write("int bslz4_layout_probe(int x) { return x + 1; }\n")
+    try:
+        subprocess.check_output([cc] + flags + ["-c", src, "-o", src + ".o"],
+                                stderr=subprocess.STDOUT)
+        return True
+    except (subprocess.CalledProcessError, OSError):
+        return False
+
+
+def _layout_flags(cc, plat, builddir):
+    if "BSLZ4_LAYOUT_CFLAGS" in os.environ:
+        return os.environ["BSLZ4_LAYOUT_CFLAGS"].split()
+    if plat.startswith("darwin"):
+        return []
+    flags = list(_ALIGN_FLAGS) if _accepted(cc, _ALIGN_FLAGS, builddir) else []
+    if re.search(r"(x86_64|amd64|i[3-6]86|x86)$", plat):
+        for b in _BRANCH_FLAGS:
+            if _accepted(cc, b, builddir):
+                flags += b
+                break
+    return flags
+
+
 def _build_gcc(srcs, incs, outpath, plat, builddir):
     """gcc- or clang-style driver (CC/CXX from the environment)."""
     cc = os.environ.get("CC") or "gcc"
@@ -299,6 +342,8 @@ def _build_gcc(srcs, incs, outpath, plat, builddir):
         # emit the unaligned moves instead (binutils >= 2.38).  clang (and
         # zig) realign the stack themselves.
         arch_flags = ["-Wa,-muse-unaligned-vector-move"]
+    layout = _layout_flags(cc, plat, builddir)
+    print("code layout flags: %s" % (" ".join(layout) or "none"))
     objs = []
     for s in srcs:
         obj = os.path.join(builddir, os.path.basename(s) + ".o")
@@ -306,14 +351,8 @@ def _build_gcc(srcs, incs, outpath, plat, builddir):
         cmd += ["-I%s" % i for i in incs]
         cmd += _CXX_FLAGS if s.endswith(".cpp") else []
         cmd += arch_flags
+        cmd += layout
         cmd += os.environ.get("BSLZ4_EXTRA_CFLAGS", "").split()     # e.g. PGO
-        if os.path.basename(s) == "lz4.c" and not plat.startswith("darwin"):
-            # Pin the decoder's code alignment.  Unaligned, its speed moved
-            # with whatever was linked before it: one constant changed in the
-            # driver made LZ4_decompress_safe ~25 % slower on real Eiger blocks
-            # (start at 0x30 vs 0x10 mod 64; EPYC 9454, 2026-10-04).
-            cmd += os.environ.get("BSLZ4_LZ4_CFLAGS",
-                                  "-falign-functions=64 -falign-loops=64").split()
         cmd += ["-c", s, "-o", obj]
         subprocess.check_call(cmd)
         objs.append(obj)
