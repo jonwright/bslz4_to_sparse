@@ -5,9 +5,9 @@ the files in large pieces, keep every core busy, and write the results.  The ste
 
 1. find where every frame's compressed chunk lies in each file.  `harvest` reads that from HDF5 (it
    returns an Index: the byte offset and length of every chunk, and the shape and dtype of the
-   frames) and `write_index` keeps it in a small file beside the data (12 bytes per frame), so that
-   nothing afterwards needs HDF5.  This is the only step that does, it is done once per file, and it
-   could be done as the file is written;
+   frames) and `write_index` keeps it in a small text file beside the data (a line per frame), so that
+   nothing afterwards needs HDF5.  This is the only step that does, and it is done once per file;
+   SideCarShim (an LD_PRELOAD shim for the detector writer) writes the same file as the data is written;
 2. cut the work into work units (nothing to do with pyFAI's radial units): consecutive frames of
    one file, a whole file unless it is larger than max_unit_bytes (the sparse file writer needs
    whole files), each read with large reads and decoded by one worker;
@@ -40,7 +40,7 @@ h5filenames = sorted(glob.glob(h5pattern))
 # 1. the chunk index of every file
 for name in h5filenames:
     index = conveyor.harvest(name, h5dataset)  # an Index
-    conveyor.write_index(index, name)  # name + ".bslz4idx"
+    conveyor.write_index(index, name)  # name + ".chunks"
 print(
     "%d files; frames of %s %s, %d in the first"
     % (len(h5filenames), index.shape[1:], index.dtype, index.shape[0])

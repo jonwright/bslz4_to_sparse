@@ -281,23 +281,18 @@ def test_the_chunk_routes_agree(tmpdir, monkeypatch):
     assert chunks() == want  # read through HDF5
 
 
-@pytest.mark.parametrize("damage", ["truncated", "no nframes"])
+@pytest.mark.parametrize("damage", ["truncated", "no shape"])
 def test_a_damaged_sidecar_falls_back_to_hdf5(tmpdir, damage):
     """A sidecar that cannot be read is passed over, whatever read_index raises for it."""
-    import json
-    import struct
-
-    from bslz4_to_sparse.conveyor import _diffmapio, _index, diffmap_integrate as di
+    from bslz4_to_sparse.conveyor import _diffmapio, diffmap_integrate as di
 
     master, poni, frames, row, col = bliss_scan(tmpdir)
     sources = _diffmapio.bliss_geometry(master, "1.1")["source"]
     for f, ds, v0, s0, n in sources:
-        with open(bslz4_cv.sidecar_path(f), "wb") as out:
-            if damage == "truncated":
-                out.write(_index.MAGIC + b"\0\0")
-            else:
-                head = json.dumps({"version": _index.VERSION, "dataset": ds}).encode("utf-8")
-                out.write(_index.MAGIC + struct.pack("<I", len(head)) + head)
+        with open(bslz4_cv.sidecar_path(f), "w") as out:
+            out.write("#F %s\n#S 1 %s\n" % (f, ds))
+            if damage == "no shape":
+                out.write("#UH5 dtype=<u2\n#N 3\n#L position  nbytes  offset0\n0 10 0\n")
     chunk, close = di.open_frames(sources, len(row))
     try:
         got = [bytes(chunk(i)) for i in range(len(row))]

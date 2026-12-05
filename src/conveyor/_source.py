@@ -9,7 +9,7 @@ from __future__ import absolute_import, division, print_function
 import errno
 
 from ._files import not_found
-from ._index import read_index, harvest as harvest_index
+from ._index import read_index, harvest as harvest_index, StaleIndex
 
 
 class WorkUnit(object):
@@ -26,14 +26,22 @@ def make_work_units(paths, dset, max_unit_bytes=256 << 20, index_dir=None, harve
     A unit is as many consecutive frames of one file as fit in max_unit_bytes (bytes of the
     compressed file, the input, not of any output), the whole file when it fits: a read is one large
     contiguous request, and a unit is seconds of work, so workers synchronise with the rest about
-    once a second.  Where the chunks lie is read from each file's sidecar index (see write_index).
+    once a second.  Where the chunks lie is read from each file's sidecar index (see read_index: written
+    by write_index, or by the shim while the file is being written).
 
     index_dir  where the sidecar indexes are kept (None: beside each file)
-    harvest    when a file has no sidecar, read its index from HDF5 instead of raising"""
+    harvest    when a file has no sidecar, or one that cannot be used (not stale: that raises), read
+               its index from HDF5 instead of raising"""
     idx = []
     for p in paths:
         try:
             ix = read_index(p, index_dir)
+        except StaleIndex:
+            raise
+        except ValueError:  # a list that cannot be used (the shim's first format, 4-D, ...)
+            if not harvest:
+                raise
+            ix = harvest_index(p, dset)
         except (IOError, OSError) as e:
             if not not_found(e):
                 raise

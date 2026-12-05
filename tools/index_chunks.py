@@ -13,7 +13,9 @@ other exit (1 for an uncaught exception, say a failed import) is a crash, and al
 as failed.  The parent also checks that every sidecar is on disk.  Each file
 costs a few hundred ms cold (dozens of small reads of the B-tree nodes spread through it, not the
 data).  --index-dir keeps the sidecars away from read-only data directories.  --check verifies
-existing sidecars against a fresh harvest."""
+existing sidecars against a fresh harvest.  A list the LD_PRELOAD shim wrote beside the file counts as a
+sidecar and is kept (it belongs to the writer: never written here); for one that is incomplete, --force
+--index-dir DIR writes an index from HDF5 under DIR, which read_index looks in first."""
 from __future__ import absolute_import, division, print_function
 
 import argparse
