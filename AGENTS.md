@@ -119,7 +119,7 @@ Python 3.
 
 ## 7. Build and test
 
-- Submodules (`bitshuffle`, `kcb`, `lz4`, `zstd`) must be checked out:
+- Submodules (`lz4`, `neoshuf`, `zstd`) must be checked out:
   `git submodule update --init`.
 - Build: `python3 tools/build_extension.py` (puts the `.so` in `src/`, which is
   ignored). Change the c2py spec in `src/bslz4_to_sparse.c`, then regenerate the

@@ -49,9 +49,9 @@ VALUES = {
         ("lowplanes-avx2", "u8/u16/i16 pixels; AVX2"),
         ("lowplanes-vsx", "u8/u16/i16 pixels; POWER8 VSX"),
         ("lowplanes-c", "u8/u16/i16 pixels; portable C"),
-        ("kcb", "kcb's bit transpose (SSE2/AVX2/AVX-512 dispatched inside); bitshuffle's NEON on aarch64, its SSE2 (emulated) on POWER for 2-4 byte pixels"),
-        ("neon", "bitshuffle's NEON kernels; aarch64"),
-        ("scalar", "bitshuffle's scalar kernels"),
+        ("neoshuf", "neoshuf's bit transpose (SSE2/AVX2/AVX-512, NEON, VSX dispatched inside)"),
+        ("neon", "neoshuf's NEON tier; aarch64"),
+        ("scalar", "neoshuf's portable C tier"),
         ("lowplanes-avx512bw", "u8/u16/i16 pixels; AVX-512 F/BW, for CPUs without VBMI and GFNI"),
     ),
     "collect": (
@@ -100,7 +100,7 @@ _SUFFIX = {("u", 1): "u8", ("u", 2): "u16", ("u", 4): "u32", ("u", 8): "u64",
 
 # the pixel dtypes of the SIMD collects (signed and float ones compare as such)
 SIMD_COLLECT_DTYPES = ("u8", "u16", "u32", "i8", "i16", "i32", "f32")
-# the pixel dtypes of the low-planes untransposes (i16: a block with a negative pixel takes kcb)
+# the pixel dtypes of the low-planes untransposes (i16: a block with a negative pixel takes neoshuf)
 LOWPLANES_DTYPES = ("u8", "u16", "i16")
 
 
@@ -124,12 +124,17 @@ def _usable(step):
     return [n for i, n in enumerate(NAMES[step]) if i and available(step, i) == 1]
 
 
+# old names still accepted: {step: {old: current}}
+ALIASES = {"untranspose": {"kcb": "neoshuf"}}
+
+
 def _value(step, v):
     """A step value given as a name or an int -> its int (0 = auto)."""
     names = NAMES[step]
     if v is None:
         return 0
     if isinstance(v, str):
+        v = ALIASES.get(step, {}).get(v, v)
         if v not in names:
             raise ValueError("pipeline[%r]=%r is unknown (values: %s)"
                              % (step, v, ", ".join(names[1:])))
@@ -188,7 +193,7 @@ def auto_step(step, suffix, codec, mask_all_valid):
                       "lowplanes-c"):
                 if available(step, NAMES[step].index(n)) == 1:
                     return NAMES[step].index(n)
-        return NAMES[step].index("kcb")
+        return NAMES[step].index("neoshuf")
     if step == "collect":
         if suffix in SIMD_COLLECT_DTYPES:
             for n in ("avx512cs", "avx512f", "avx2cs", "vsx", "neon", "sse2"):
@@ -238,7 +243,7 @@ def resolve(pipeline, dtype, codec, mask, dot_auto=None, matrix=False):
                          % int((np.asarray(mask) == 0).sum()))
     uname = NAMES["untranspose"][vals[UNTRANSPOSE]]
     if uname.startswith("lowplanes") and suffix not in LOWPLANES_DTYPES:
-        raise ValueError("pipeline['untranspose']=%r is for u8/u16/i16 pixels, not %s (use kcb)"
+        raise ValueError("pipeline['untranspose']=%r is for u8/u16/i16 pixels, not %s (use neoshuf)"
                          % (uname, np.dtype(dtype)))
     cname = NAMES["collect"][vals[COLLECT]]
     if cname != "scalar" and suffix not in SIMD_COLLECT_DTYPES:

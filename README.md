@@ -6,8 +6,8 @@ index/value arrays.
 Documentation, with runnable examples and speed on real data:
 https://jonwright.github.io/bslz4_to_sparse/
 
-This repository brings together upstream code from bitshuffle [1],
-the DECTRIS bitshuffle SIMD kernels [2], LZ4 [3] and
+This repository reads the bitshuffle format [1] with upstream code from
+neoshuf [9] and the DECTRIS bitshuffle SIMD kernels [2] it builds on, LZ4 [3] and
 Zstandard [4] to process detector data as a
 stream (in cache), rather than writing whole images to RAM and reading them
 back again. Versions before 0.0.16 were mostly written by @jonwright; later
@@ -84,7 +84,7 @@ This package is mostly a regrouping of other people's work, put together
 so that detector frames can be decoded and reduced in one pass. The
 bitshuffle format and its reference implementation come from K. Masui and
 co-authors [1]; the fast SIMD bit-transpose kernels from K. Conley
-at DECTRIS [2]; the LZ4 and Zstandard decompressors from Y. Collet
+at DECTRIS [2], carried on for x86, ARM and POWER by neoshuf [9]; the LZ4 and Zstandard decompressors from Y. Collet
 and the Zstandard contributors [3], [4]. The integration matrices are
 pyFAI's [6], and the sparse output serves ImageD11 [5].
 The optional GPU decoder uses an edited extract of the LZ4 device kernels of NVIDIA's nvcomp [8].
@@ -120,3 +120,6 @@ to all of these projects; please cite them as well as this one.
 [7] c2py23, https://github.com/jonwright/c2py23
 
 [8] nvcomp, NVIDIA, https://github.com/NVIDIA/nvcomp (BSD 3-Clause; src/cuda/nvcomp_lz4.cuh)
+
+[9] neoshuf, portable SIMD bitshuffle (x86, ARM64 NEON, POWER VSX),
+   https://github.com/jonwright/neoshuf

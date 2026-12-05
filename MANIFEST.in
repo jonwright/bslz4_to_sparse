@@ -1,13 +1,8 @@
 include lz4/lib/lz4.h
 include lz4/lib/lz4.c
-include bitshuffle/src/bitshuffle.h
-include bitshuffle/src/bitshuffle_internals.h
-include bitshuffle/src/bitshuffle_core.h
-include bitshuffle/src/bitshuffle_core.c
-include bitshuffle/src/iochain.h
-include bitshuffle/src/iochain.c
-include kcb/src/bitshuffle.h
-include kcb/src/bitshuffle.c
+include neoshuf/include/neoshuf.h
+include neoshuf/src/*.c
+include neoshuf/src/*.h
 
 # The C core and its generated c2py23 wrapper: without these the sdist
 # cannot compile the extension.  (An older setup.py had a setuptools.Extension,
@@ -33,10 +28,6 @@ recursive-include zstd/lib *.c *.h
 # inside the source tarball (CI builds from a clean checkout either way).
 global-exclude *.py[cod]
 global-exclude *.so *.pyd
-
-# Patches to the submodules, applied by tools/build_extension.py at build time;
-# without them an sdist build silently compiles the unpatched upstream sources.
-graft patches
 
 # Third-party licences (also declared as license_files in setup.cfg).
 graft licenses

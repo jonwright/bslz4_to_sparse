@@ -479,7 +479,7 @@ def _decompress(pointers, lengths, cmp, dtype, unshuffle, out, codec):
         workspace,
         dtype.itemsize,
         decode,
-        names["untranspose"].index("kcb"),
+        names["untranspose"].index("neoshuf"),
         1 if unshuffle else 0,
     )
     if ret < 0:

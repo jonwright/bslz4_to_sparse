@@ -4,7 +4,7 @@ Time each untranspose value this machine can run (describe()), against scalar.
 The backends differ only in the bit/byte de-shuffle kernel, so this is the
 measurement that says whether a SIMD one is worth having on this machine:
 the values are b._pipeline.NAMES["untranspose"]: lowplanes-vbmi, -avx2, -vsx
-and -c (the low-planes kernels), kcb (x86-only internally), neon (aarch64)
+and -c (the low-planes kernels), neoshuf (x86-only internally), neon (aarch64)
 and scalar.
 
 Run directly: python3 bench_backends.py

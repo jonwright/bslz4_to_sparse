@@ -35,7 +35,7 @@ jobs:
   # Each target is built inside the pypa manylinux_2_28 image for its arch:
   # natively on an x86_64 and an arm64 runner, under qemu only for ppc64le
   # (no native runner).  The image's gcc-toolset gives good code (gcc 7 was
-  # measured ~1.8x slower on the kcb kernel, gcc 10 ~5-15% behind gcc 13)
+  # measured ~1.8x slower on kcb's bit transpose, gcc 10 ~5-15% behind gcc 13)
   # and glibc 2.28 keeps the wheel loadable on every current distro.  The
   # extension links only libc/libm, so the floor is set by the image;
   # elf_check.py reads it back from the binary (and fails if
@@ -92,11 +92,11 @@ jobs:
 
   # --- Windows x64: cross-compiled on Linux with mingw-w64 gcc ---
   #
-  # MSVC gets none of the SIMD paths (they are written for gcc/clang, and kcb
-  # has no MSVC dispatch): the gcc build was 2.1x faster on an i7-8700.
-  # build_extension.py adds what gcc needs for Win64
-  # (-Wa,-muse-unaligned-vector-move, binutils >= 2.38) and patches/kcb gives
-  # kcb its runtime dispatch without ifunc.  The .pyd imports only KERNEL32
+  # MSVC gets none of the SIMD paths (they are written for gcc/clang; neoshuf
+  # needs a three-file build for AVX2/AVX-512 under MSVC): the gcc build was
+  # 2.1x faster on an i7-8700.  build_extension.py adds what gcc needs for Win64
+  # (-Wa,-muse-unaligned-vector-move, binutils >= 2.38); neoshuf dispatches at
+  # run time without ifunc.  The .pyd imports only KERNEL32
   # and msvcrt; c2py23 finds Python at runtime as on the other platforms.
   build-windows:
     runs-on: ubuntu-24.04

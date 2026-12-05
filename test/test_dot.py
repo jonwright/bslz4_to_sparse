@@ -214,7 +214,7 @@ def test_every_available_untranspose_matches():
     silently running upstream bitshuffle's absent-ISA stub, and that the
     removed "sse" backend is an unknown name."""
     usable = _usable("untranspose")
-    assert "kcb" in usable and "scalar" in usable, usable
+    assert "neoshuf" in usable and "scalar" in usable, usable
     reference = {}
     for uname in usable:
         for dsname in chunks:
@@ -400,13 +400,13 @@ SIMD_COLLECTS = [n for n in _pipeline.NAMES["collect"][1:] if n != "scalar"]
 
 
 @pytest.mark.parametrize("collect", SIMD_COLLECTS)
-@pytest.mark.parametrize("untranspose", [None, "kcb"])
+@pytest.mark.parametrize("untranspose", [None, "neoshuf"])
 def test_simd_collect_matches_scalar(collect, untranspose):
     """A SIMD collect value must give byte-identical results to the scalar
     collect it replaces -- same values, same indices, same order (both visit
     pixels in ascending index order): the plain threshold-collect, and the
     CSC dense and sparse routes, with the powder also checked against pyFAI.
-    untranspose None (auto: lowplanes for u16, collect fused) and kcb (the
+    untranspose None (auto: lowplanes for u16, collect fused) and neoshuf (the
     collect kernel runs on its own)."""
     if _pipeline.available("collect", _pipeline.NAMES["collect"].index(collect)) != 1:
         pytest.skip("%s not available on this build/CPU" % collect)

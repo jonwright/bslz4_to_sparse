@@ -150,6 +150,12 @@ def test_pipeline_forces_collect_value():
         assert set(col) == {name}, (name, col)
 
 
+def test_untranspose_kcb_is_an_alias_of_neoshuf():
+    for p in ({"untranspose": "kcb"}, [0, 0, "kcb", 0, 0, 0]):
+        c = b.chunk2sparse(np.ones((1, NPIX), np.uint8), dtype=np.uint16, pipeline=p)
+        assert b.describe(c.pipeline)["untranspose"] == "neoshuf"
+
+
 # ---- per-block counters: every route and the tail, scalar not used -----------
 
 @pytest.mark.parametrize("route", ["sparse", "dense"])

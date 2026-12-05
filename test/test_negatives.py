@@ -75,7 +75,7 @@ def test_list_holds_negatives(tmpdir, dt):
     chunks = chunks_of(frames, os.path.join(str(tmpdir), "n.h5"))
     mask = mask_of(rng)
     big = int(np.iinfo(dt).max) + 10
-    unt = ["kcb"] + (LOWPLANES if dt == np.int16 else [])
+    unt = ["neoshuf"] + (LOWPLANES if dt == np.int16 else [])
     for collect in (COLLECTS if np.dtype(dt).itemsize < 8 else ["scalar"]):    # i64: scalar only
         for u in unt:
             o = b.chunk2sparse(mask, dtype=dt, codec=b.CODEC_LZ4, negatives="list",
