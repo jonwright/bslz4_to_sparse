@@ -103,7 +103,9 @@ there.
 pyFAI's API differs between versions (0.17 and 0.18 have no CSC, and their `sum_signal` is
 another sum): take its matrix through `pyfai_matrix` in `src/conveyor/_integrator.py`, the one
 place that knows.
-`from __future__ import absolute_import, division, print_function` in every module; no infix
+A `from __future__` import only where it changes what the module does (`division` where it divides
+integers, `print_function` where it prints, `absolute_import` where a bare import names a sibling
+module); Python 2 is checked by running the tests on 2.7, not by boilerplate. No infix
 `@` (`np.dot`, `.dot`), f-strings, `yield from`, keyword-only arguments, `nonlocal`, bare
 `super()`, `np.random.default_rng` (`RandomState`, with `dtype=np.int64` past 2**31), pathlib,
 `os.pread`/`preadv`, `threading.Barrier`. Test data Python 2 cannot write (zstd: hdf5plugin
