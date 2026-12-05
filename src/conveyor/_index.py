@@ -219,7 +219,7 @@ def read_index(path, index_dir=None, check=True):
     if sc is None:
         return _read_bslz4idx(path, index_dir, check)
     with open(sc, "rb") as f:
-        raw = f.read()
+        raw = f.read().replace(b"\r\n", b"\n")  # a list written in text mode on Windows
     raw = raw[: raw.rfind(b"\n") + 1]
     at = raw.find(b"\n#L ")
     if not raw.startswith(b"#F ") or at < 0 or raw.find(b"\n", at + 1) < 0:
