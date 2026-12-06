@@ -1027,7 +1027,7 @@ def kernels_page():
                         rows,
                         auto[kind],
                         (
-                            " (the collect table holds untranspose `kcb`: the "
+                            " (the collect table holds untranspose `neoshuf`: the "
                             "low-planes values fuse the collect)"
                             if sp
                             else ""

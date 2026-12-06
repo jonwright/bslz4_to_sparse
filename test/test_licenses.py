@@ -12,14 +12,13 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COPIES = {
     "LZ4-LICENSE": "lz4/lib/LICENSE",
     "ZSTD-LICENSE": "zstd/LICENSE",
-    "BITSHUFFLE-LICENSE": "bitshuffle/LICENSE",
-    "KCB-LICENSE-MIT": "kcb/LICENSE-MIT",
-    "KCB-LICENSE-APACHE": "kcb/LICENSE-APACHE",
+    "NEOSHUF-LICENSE": "neoshuf/LICENSE",
 }
+KEPT = ["C2PY23-LICENSE", "KCB-LICENSE-MIT", "KCB-LICENSE-APACHE"]   # no submodule to compare with
 
 
 def test_every_licence_present():
-    for name in list(COPIES) + ["C2PY23-LICENSE", "README.md"]:
+    for name in list(COPIES) + KEPT + ["README.md"]:
         assert os.path.getsize(os.path.join(REPO, "licenses", name)) > 100, name
 
 

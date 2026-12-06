@@ -5,7 +5,7 @@
  *   decode       src/steps/decode.h       compressed block -> bit-planes (raw)
  *   mask         src/steps/mask.h         (BSLZ4_MASK_PLANES: ANDed into raw)
  *   untranspose  src/steps/lowplanes.h    u16 < 256, and u8: raw -> pixel list (fused); u16 < 256: block
- *                src/steps/untranspose.h  raw -> pixel block (kcb, bitshuffle)
+ *                src/steps/untranspose.h  raw -> pixel block (neoshuf)
  *   collect      src/steps/collect.hpp    block -> pixel list    } src/steps/kernels.cpp,
  *   dot          src/steps/dot_*.hpp      block or list -> powder } one call per block
  *
@@ -94,7 +94,7 @@ static inline int bslz4_untranspose_full(const bslz4_pipe *BSLZ4_RESTRICT p, uin
                                          size_t ne, size_t nz_end) {
     const int u = p->step[BSLZ4_STEP_UNTRANSPOSE];
     const size_t NB = p->elem_size;
-    if (BSLZ4_IS_LOWPLANES(u) && NB == 2) {           /* the u16 block; u8 blocks take kcb */
+    if (BSLZ4_IS_LOWPLANES(u) && NB == 2) {           /* the u16 block; u8 blocks take neoshuf */
         if (bslz4_lowplanes_block(u, (uint16_t *) (void *) block, raw, scratch, ne, nz_end)) return 0;
     } else if (nz_end < ne * NB) {
         memset(raw + nz_end, 0, ne * NB - nz_end);
@@ -408,7 +408,7 @@ free_maskbits:
      * like the others) and any remainder stored raw right after the last
      * block.  Bytes after that are ignored, as by the HDF5 filter. */
     const int tail_decode = decode == BSLZ4_DECODE_ZSTD ? BSLZ4_DECODE_ZSTD : BSLZ4_DECODE_LZ4_STOCK;
-    const int tail_untranspose = lowplanes ? BSLZ4_UNTRANSPOSE_KCB : untranspose;
+    const int tail_untranspose = lowplanes ? BSLZ4_UNTRANSPOSE_NEOSHUF : untranspose;
     size_t tail_block =
         pixels
             ? 0

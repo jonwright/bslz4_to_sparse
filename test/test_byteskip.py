@@ -1,5 +1,5 @@
 """Untranspose values: the low-planes untransposes (u16 blocks whose high
-byte-planes are all zero untranspose only the low byte's planes), kcb and
+byte-planes are all zero untranspose only the low byte's planes), neoshuf and
 scalar must all be byte-exact, so every frame is reconstructed from the
 sparse output with every untranspose value usable for its dtype, and a CSC
 powder must be identical for each.  Shapes leave a partial tail block.
@@ -103,7 +103,7 @@ def test_frames_identical_for_every_untranspose(tmpdir, kind):
     cut = 0 if dt.kind in "uf" else np.iinfo(dt).min   # every pixel above the cut
     got = {}
     names = untransposes(dt)
-    assert "kcb" in names
+    assert "neoshuf" in names
     for skip in names:
         integ = b.chunk2sparse(mask, dtype=dt, codec=codec, pipeline={"untranspose": skip})
         npx, (vals, adr) = integ.multi(chunks, max(int(cut), 0))
@@ -116,7 +116,7 @@ def test_frames_identical_for_every_untranspose(tmpdir, kind):
     if dt.kind in "ui":
         keep[keep <= 0] = 0     # the sparse output holds values > cut (0)
     for skip in names:
-        assert (got[skip] == got["kcb"]).all(), (kind, skip)
+        assert (got[skip] == got["neoshuf"]).all(), (kind, skip)
         assert (got[skip] == keep).all(), (kind, skip)
 
 
@@ -137,5 +137,5 @@ def test_powder_identical_for_every_untranspose(tmpdir, kind, route):
         out[skip] = integ.multi(chunks, 0)[2].copy()
     ref = np.array([M.dot(f.ravel().astype(np.float64) * mask.ravel()) for f in frames])
     for skip in names:
-        assert (out[skip] == out["kcb"]).all(), skip
+        assert (out[skip] == out["neoshuf"]).all(), skip
         assert np.allclose(out[skip], ref, rtol=1e-9, atol=1e-9), skip
