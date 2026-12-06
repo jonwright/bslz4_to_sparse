@@ -50,8 +50,6 @@ VALUES = {
         ("lowplanes-vsx", "u8/u16/i16 pixels; POWER8 VSX"),
         ("lowplanes-c", "u8/u16/i16 pixels; portable C"),
         ("neoshuf", "neoshuf's bit transpose (SSE2/AVX2/AVX-512, NEON, VSX dispatched inside)"),
-        ("neon", "neoshuf's NEON tier; aarch64"),
-        ("scalar", "neoshuf's portable C tier"),
         ("lowplanes-avx512bw", "u8/u16/i16 pixels; AVX-512 F/BW, for CPUs without VBMI and GFNI"),
     ),
     "collect": (
@@ -125,7 +123,7 @@ def _usable(step):
 
 
 # old names still accepted: {step: {old: current}}
-ALIASES = {"untranspose": {"kcb": "neoshuf"}}
+ALIASES = {"untranspose": {"kcb": "neoshuf", "neon": "neoshuf", "scalar": "neoshuf"}}
 
 
 def _value(step, v):

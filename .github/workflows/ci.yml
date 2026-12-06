@@ -35,7 +35,7 @@ jobs:
   # Each target is built inside the pypa manylinux_2_28 image for its arch:
   # natively on an x86_64 and an arm64 runner, under qemu only for ppc64le
   # (no native runner).  The image's gcc-toolset gives good code (gcc 7 was
-  # measured ~1.8x slower on kcb's bit transpose, gcc 10 ~5-15% behind gcc 13)
+  # measured ~1.8x slower on kcb's bit transpose, before neoshuf; gcc 10 ~5-15% behind gcc 13)
   # and glibc 2.28 keeps the wheel loadable on every current distro.  The
   # extension links only libc/libm, so the floor is set by the image;
   # elf_check.py reads it back from the binary (and fails if
@@ -536,9 +536,9 @@ jobs:
           for /f %%f in ('dir /b /s dist\*.whl') do python -m pip install --quiet "%%f"
           python -m pip install --quiet --only-binary :all: numpy pytest
       - name: SIMD paths active
-        # the runners have AVX2: a 'scalar' collect or untranspose value means the wheel
+        # the runners have AVX2: a 'scalar' collect or 'lowplanes-c' untranspose means the wheel
         # lost its SIMD code (e.g. an MSVC build slipped back in)
-        run: python -c "import numpy as np, bslz4_to_sparse as b; d = b.describe(b.chunk2sparse(np.ones((8, 8), np.uint8)).pipeline); print(b.build_info()['compiler'], d); assert d['collect'] != 'scalar' and d['untranspose'] != 'scalar'"
+        run: python -c "import numpy as np, bslz4_to_sparse as b; d = b.describe(b.chunk2sparse(np.ones((8, 8), np.uint8)).pipeline); print(b.build_info()['compiler'], d); assert d['collect'] != 'scalar' and d['untranspose'] != 'lowplanes-c'"
       - name: Run decode matrix
         run: python -m pytest test\test_decode_matrix.py test\test_corrupt_chunk.py -q
       - name: Conveyor (threads; its test files are made here with h5py)

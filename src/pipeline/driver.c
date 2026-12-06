@@ -99,7 +99,7 @@ static inline int bslz4_untranspose_full(const bslz4_pipe *BSLZ4_RESTRICT p, uin
     } else if (nz_end < ne * NB) {
         memset(raw + nz_end, 0, ne * NB - nz_end);
     }
-    return bslz4_untranspose_backend(u, block, raw, scratch, ne, NB) < 0 ? -1 : 0;
+    return bslz4_untranspose_backend(block, raw, scratch, ne, NB) < 0 ? -1 : 0;
 }
 
 /* top_pixels (see bslz4_top in pipeline.h): a frame's current threshold, and the move to the next
@@ -408,7 +408,6 @@ free_maskbits:
      * like the others) and any remainder stored raw right after the last
      * block.  Bytes after that are ignored, as by the HDF5 filter. */
     const int tail_decode = decode == BSLZ4_DECODE_ZSTD ? BSLZ4_DECODE_ZSTD : BSLZ4_DECODE_LZ4_STOCK;
-    const int tail_untranspose = lowplanes ? BSLZ4_UNTRANSPOSE_NEOSHUF : untranspose;
     size_t tail_block =
         pixels
             ? 0
@@ -426,8 +425,7 @@ free_maskbits:
                                          (int) tail_block);
             cursors[f] = pos + (int64_t) tail_nbytes + 4;
             if (BSLZ4_UNLIKELY(ret != (int) tail_block)) return BSLZ4_ERR_DECOMPRESS;
-            if (BSLZ4_UNLIKELY(bslz4_untranspose_backend(tail_untranspose, block, raw, scratch,
-                                                         tail_block / NB, NB) < 0))
+            if (BSLZ4_UNLIKELY(bslz4_untranspose_backend(block, raw, scratch, tail_block / NB, NB) < 0))
                 return BSLZ4_ERR_UNTRANSPOSE;
             bslz4_counters_bump(BSLZ4_STEP_DECODE, decode);
             bslz4_counters_bump(BSLZ4_STEP_UNTRANSPOSE, untranspose);
@@ -489,6 +487,7 @@ int bslz4_driver_decompress(const int64_t *BSLZ4_RESTRICT compressed_ptrs,
                             uint8_t *BSLZ4_RESTRICT workspace, size_t workspace_len, int elem_size,
                             int decode, int untranspose, int unshuffle) {
     const size_t NB = (size_t) elem_size;
+    (void) untranspose; /* kept in the signature: every value's full transpose is neoshuf */
     if (NB != 1 && NB != 2 && NB != 4 && NB != 8) return BSLZ4_ERR_DTYPE;
     if (decode != BSLZ4_DECODE_LZ4_STOCK && decode != BSLZ4_DECODE_ZSTD)
         return BSLZ4_ERR_BAD_PIPELINE;
@@ -542,8 +541,7 @@ int bslz4_driver_decompress(const int64_t *BSLZ4_RESTRICT compressed_ptrs,
                 break;
             }
             if (unshuffle) {
-                if (BSLZ4_UNLIKELY(bslz4_untranspose_backend(untranspose, block, raw, scratch,
-                                                             size / NB, NB) < 0)) {
+                if (BSLZ4_UNLIKELY(bslz4_untranspose_backend(block, raw, scratch, size / NB, NB) < 0)) {
                     rc = BSLZ4_ERR_UNTRANSPOSE;
                     break;
                 }

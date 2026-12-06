@@ -132,8 +132,6 @@ int bslz4_step_available(int step, int value) {
         case BSLZ4_UNTRANSPOSE_LOWPLANES_C:
         case BSLZ4_UNTRANSPOSE_LOWPLANES_AVX512BW: return bslz4_lowplanes_available(value) ? 1 : 0;
         case BSLZ4_UNTRANSPOSE_NEOSHUF:      return 1;
-        case BSLZ4_UNTRANSPOSE_NEON:         return BSLZ4_HAVE_BACKEND_NEON ? 1 : 0;
-        case BSLZ4_UNTRANSPOSE_SCALAR:       return 1;
         default:                             return -1;
         }
     case BSLZ4_STEP_COLLECT:

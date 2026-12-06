@@ -210,11 +210,10 @@ def _usable(step):
 def test_every_available_untranspose_matches():
     """Each untranspose value usable here must decode identically -- they
     differ only in the bit/byte de-shuffle kernel (the lowplanes-* values are
-    u8 and u16 only). Also checks a value this CPU lacks is refused rather than
-    silently running upstream bitshuffle's absent-ISA stub, and that the
-    removed "sse" backend is an unknown name."""
+    u8, u16 and i16 only). Also checks a value this CPU lacks is refused, and
+    that the removed "sse" backend is an unknown name."""
     usable = _usable("untranspose")
-    assert "neoshuf" in usable and "scalar" in usable, usable
+    assert "neoshuf" in usable, usable
     reference = {}
     for uname in usable:
         for dsname in chunks:

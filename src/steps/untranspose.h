@@ -10,9 +10,9 @@
  * is the byte width of one element.  "scratch" must point at size*elem_size
  * writable bytes; it is a slice of the caller-owned workspace buffer.
  *
- * The value "neoshuf" ("kcb" is an alias, for the library it used before) calls neoshuf, which
- * does its own CPU dispatch (SSE2/AVX2/AVX-512 on x86, NEON on AArch64, VSX on POWER).  The
- * values "neon" and "scalar" call one of neoshuf's tiers directly.
+ * The value "neoshuf" calls neoshuf, which does its own CPU dispatch (SSE2/AVX2/AVX-512 on x86,
+ * NEON on AArch64, VSX on POWER, else portable C).  "kcb", "neon" and "scalar" are accepted as
+ * aliases of it (the libraries and forced tiers it replaced).
  *
  * The values (the low-planes ones: src/steps/lowplanes.h, lowplanes_avx2.hpp).
  * Each low-planes value handles u8 blocks (eight bit-planes are all there is)
@@ -51,10 +51,6 @@
  *   BSLZ4_UNTRANSPOSE_NEOSHUF  neoshuf, any dtype and block: dispatches SSE2,
  *                      AVX2, AVX-512, NEON or VSX itself; the full bit and
  *                      byte transpose into the pixel block, collect separate.
- *   BSLZ4_UNTRANSPOSE_NEON  neoshuf's NEON tier; AArch64 only, any dtype, into
- *                      the pixel block (what "neoshuf" picks there).
- *   BSLZ4_UNTRANSPOSE_SCALAR  neoshuf's portable C tier; any CPU, any dtype,
- *                      into the pixel block.
  */
 
 #include "../pipeline/common.h"
@@ -62,57 +58,16 @@
 
 #include <stdint.h>
 #include <stddef.h>
-#include <string.h>
 
 #include "neoshuf.h"   /* neoshuf_decode_block: one entry point, its own CPU dispatch */
 
-/* neoshuf's per-tier entry points: defined in neoshuf.c, declared only in its
- * src/neoshuf_internal.h. */
-int neoshuf_tier_count(void);
-const char *neoshuf_tier_name(int tier);
-int neoshuf_decode_block_tier(int tier, char *out, const char *in, char *scratch,
-                              size_t size, size_t elem_size);
-
-/* neoshuf's tier `name` ("scalar", "neon"); -1 when this build has none.  Looked up per call: a
- * few short strcmp beside a block's transpose, and only for these forced values. */
-static inline int64_t bslz4_untranspose_tier(const char *name, void *BSLZ4_RESTRICT out,
-                                             const void *BSLZ4_RESTRICT in, void *BSLZ4_RESTRICT scratch,
-                                             size_t size, size_t elem_size) {
-    int t, n = neoshuf_tier_count();
-    for (t = 0; t < n; t++)
-        if (strcmp(neoshuf_tier_name(t), name) == 0)
-            return neoshuf_decode_block_tier(t, (char *) out, (const char *) in, (char *) scratch,
-                                             size, elem_size);
-    return -1;
-}
-
-#if defined(__ARM_NEON) && defined(__aarch64__)
-#define BSLZ4_HAVE_BACKEND_NEON  1
-#else
-#define BSLZ4_HAVE_BACKEND_NEON  0
-#endif
-
-/* The value "neoshuf", and the fallback of the low-planes values: neoshuf, which
- * dispatches SSE2/AVX2/AVX-512 (GFNI, VBMI) on x86, NEON on AArch64, VSX on POWER, else portable C.
- * Its VSX beats bitshuffle's SSE2 emulated on VSX, which this took for 2- and 4-byte pixels before
- * (POWER9, one core, bench_kernels: ceo2 u32 lz4 8k 85.6 vs 56.0 fps, zstd 256k 68.1 vs 49.3). */
-static inline int64_t bslz4_untranspose_neoshuf(void *BSLZ4_RESTRICT out, const void *BSLZ4_RESTRICT in, void *BSLZ4_RESTRICT scratch,
-                                             size_t size, size_t elem_size) {
+/* Every untranspose value's full transpose: the value "neoshuf", and the low-planes values for
+ * the blocks they do not take.  neoshuf's VSX beats bitshuffle's SSE2 emulated on VSX, which this
+ * took for 2- and 4-byte pixels before (POWER9, one core, bench_kernels: ceo2 u32 lz4 8k 85.6 vs
+ * 56.0 fps, zstd 256k 68.1 vs 49.3). */
+static inline int64_t bslz4_untranspose_backend(void *BSLZ4_RESTRICT out, const void *BSLZ4_RESTRICT in,
+                                                void *BSLZ4_RESTRICT scratch, size_t size, size_t elem_size) {
     return neoshuf_decode_block((char *) out, (const char *) in, (char *) scratch, size, elem_size);
-}
-
-/* The backend for an untranspose value: neoshuf also for the low-planes values
- * (their blocks >= 256, and every block of another dtype). */
-static inline int64_t bslz4_untranspose_backend(int value, void *BSLZ4_RESTRICT out,
-                                                const void *BSLZ4_RESTRICT in, void *BSLZ4_RESTRICT scratch,
-                                                size_t size, size_t elem_size) {
-    switch (value) {
-#if BSLZ4_HAVE_BACKEND_NEON
-    case BSLZ4_UNTRANSPOSE_NEON:   return bslz4_untranspose_tier("neon", out, in, scratch, size, elem_size);
-#endif
-    case BSLZ4_UNTRANSPOSE_SCALAR: return bslz4_untranspose_tier("scalar", out, in, scratch, size, elem_size);
-    default:                       return bslz4_untranspose_neoshuf(out, in, scratch, size, elem_size);
-    }
 }
 
 #endif /* BSLZ4_STEP_UNTRANSPOSE_H */

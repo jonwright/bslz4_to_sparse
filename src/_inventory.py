@@ -155,9 +155,6 @@ KERNELS = [
          source="src/steps/lowplanes.h"),
     _row("untranspose", "neoshuf", scales_with=("bit-planes",),
          source="neoshuf/ (SSE2/AVX2/AVX-512, NEON, VSX dispatched inside)"),
-    _row("untranspose", "neon", cpu="aarch64 neon", scales_with=("bit-planes",),
-         source="neoshuf/ NEON tier"),
-    _row("untranspose", "scalar", scales_with=("bit-planes",), source="neoshuf/ portable C tier"),
     _row("untranspose", "lowplanes-avx512bw", cpu="avx512bw", dtypes=("u8", "u16", "i16"),
          scales_with=("bit-planes in use",), source="src/steps/lowplanes.h"),
     # ---- collect: pixels -> (index, value) above the cut -------------------------------------

@@ -1,11 +1,10 @@
 """
-Time each untranspose value this machine can run (describe()), against scalar.
+Time each untranspose value this machine can run (describe()), against neoshuf.
 
 The backends differ only in the bit/byte de-shuffle kernel, so this is the
 measurement that says whether a SIMD one is worth having on this machine:
 the values are b._pipeline.NAMES["untranspose"]: lowplanes-vbmi, -avx2, -vsx
-and -c (the low-planes kernels), neoshuf (x86-only internally), neon (aarch64)
-and scalar.
+-c and -avx512bw (the low-planes kernels), and neoshuf.
 
 Run directly: python3 bench_backends.py
 """
@@ -75,8 +74,8 @@ results = {name: time_backend(name)
            for _i, name, ok, _need in bslz4.describe()["untranspose"]
            if ok and (DTYPE == np.uint16 or not name.startswith("lowplanes"))}
 
-base = results.get("scalar")
-print("\n%-8s %10s %9s" % ("backend", "ms/frame", "vs scalar"))
+base = results.get("neoshuf")
+print("\n%-8s %10s %9s" % ("backend", "ms/frame", "vs neoshuf"))
 for name, ms in sorted(results.items(), key=lambda kv: kv[1]):
     speedup = "%.2fx" % (base / ms) if base else "-"
     print("%-8s %10.4f %9s" % (name, ms, speedup))
