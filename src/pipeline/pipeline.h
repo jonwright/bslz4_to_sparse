@@ -65,13 +65,11 @@ enum {
     BSLZ4_UNTRANSPOSE_LOWPLANES_AVX2 = 2,
     BSLZ4_UNTRANSPOSE_LOWPLANES_VSX = 3,    /* POWER8+ */
     BSLZ4_UNTRANSPOSE_LOWPLANES_C = 4,      /* portable C over neoshuf */
-    BSLZ4_UNTRANSPOSE_NEOSHUF = 5,          /* neoshuf (dispatches itself); "kcb" is an alias */
-    BSLZ4_UNTRANSPOSE_NEON = 6,             /* neoshuf's NEON tier */
-    BSLZ4_UNTRANSPOSE_SCALAR = 7,           /* neoshuf's portable C tier */
-    BSLZ4_UNTRANSPOSE_LOWPLANES_AVX512BW = 8,   /* AVX-512 F/BW only (no VBMI, GFNI) */
-    BSLZ4_UNTRANSPOSE_N = 9
+    BSLZ4_UNTRANSPOSE_NEOSHUF = 5,          /* neoshuf (dispatches itself); "kcb", "neon", "scalar" are aliases */
+    BSLZ4_UNTRANSPOSE_LOWPLANES_AVX512BW = 6,   /* AVX-512 F/BW only (no VBMI, GFNI) */
+    BSLZ4_UNTRANSPOSE_N = 7
 };
-/* the low-planes values (values 1-4 and 8: appended, so the numbers of the others are kept) */
+/* the low-planes values (values 1-4 and 6) */
 #define BSLZ4_IS_LOWPLANES(u) (((u) >= BSLZ4_UNTRANSPOSE_LOWPLANES_VBMI && (u) <= BSLZ4_UNTRANSPOSE_LOWPLANES_C) || \
                                (u) == BSLZ4_UNTRANSPOSE_LOWPLANES_AVX512BW)
 

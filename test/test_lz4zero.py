@@ -1,5 +1,5 @@
 """The zero-aware lz4 block decoder (pipeline decode lz4-band / lz4-zero vs
-lz4-stock), the u16 low-planes untranspose (lowplanes-* vs neoshuf / scalar) and
+lz4-stock), the u16 low-planes untranspose (lowplanes-* vs neoshuf) and
 the mask applied in the bitshuffled domain (mask planes vs pixel) must change
 nothing but speed: sparse output and CSC powder identical to numpy for every
 dtype and every combination -- including masked pixels that
