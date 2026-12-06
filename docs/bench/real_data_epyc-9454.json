@@ -35,18 +35,18 @@
    ]
   }
  ],
- "date_utc": "2026-12-05 19:31",
+ "date_utc": "2026-12-06 06:48",
  "machine": {
   "compiler": "gcc (conda-forge gcc 13.3.0-2) 13.3.0",
   "cores_usable": 1,
   "cpu": "AMD EPYC 9454 48-Core Processor",
-  "git": "v0.0.22-36-gcd39339",
+  "git": "v0.0.22-49-g81a4925",
   "numpy": "1.26.4",
   "platform": "linux_x86_64",
   "pyFAI": "2025.3.0",
-  "py_sha256": "62c766a5bcb5dc571f6a556dcc863cf0975b4eea37ed8a713bb22ab630c42c88",
+  "py_sha256": "ebc81d3922a11a6b16e583b71c02d04ae35d03152fb70157d332591d653a91c5",
   "python": "3.12.9",
-  "src_sha256": "baa0d2917c838814c19d302f2ab79af826b165824fc24e6620f35bce65bda724",
+  "src_sha256": "6261980492e1cee49805b879e55e30526bbb04c175e90bdc638c69a23ff35649",
   "version": "0.0.23"
  },
  "method": {
@@ -83,8 +83,8 @@
  "results": [
   {
    "case": "silicon",
-   "compressed_gbs": 0.2517616929007433,
-   "fps": 1683.977167338442,
+   "compressed_gbs": 0.25936388758965084,
+   "fps": 1734.8265325865107,
    "matrix": null,
    "op": "sparsify",
    "pipeline": {
@@ -93,13 +93,13 @@
     "mask": "pixel",
     "untranspose": "lowplanes-vbmi"
    },
-   "pixel_gbs": 15.058177717609706,
-   "seconds": 0.059383227955549955
+   "pixel_gbs": 15.512874368837622,
+   "seconds": 0.05764265079051256
   },
   {
    "case": "silicon",
-   "compressed_gbs": 0.15324224885500562,
-   "fps": 1025.0028317261254,
+   "compressed_gbs": 0.15673522668020273,
+   "fps": 1048.3665723964361,
    "matrix": {
     "bins": 1542,
     "bins_per_pixel_max": 3,
@@ -119,13 +119,13 @@
     "route": "bpp",
     "untranspose": "lowplanes-vbmi"
    },
-   "pixel_gbs": 9.165608121385628,
-   "seconds": 0.09756070608273149
+   "pixel_gbs": 9.374527438099248,
+   "seconds": 0.09538648277521133
   },
   {
    "case": "silicon",
-   "compressed_gbs": 0.2163374567594234,
-   "fps": 1447.032443361287,
+   "compressed_gbs": 0.21628861017126177,
+   "fps": 1446.7057195526775,
    "matrix": {
     "bins": 1542,
     "bins_per_pixel_max": 1,
@@ -145,13 +145,13 @@
     "route": "bpp",
     "untranspose": "lowplanes-vbmi"
    },
-   "pixel_gbs": 12.939410413574816,
-   "seconds": 0.06910695089027286
+   "pixel_gbs": 12.936488838823069,
+   "seconds": 0.06912255799397826
   },
   {
    "case": "silicon",
-   "compressed_gbs": 0.11766173126933703,
-   "fps": 787.0127764242175,
+   "compressed_gbs": 0.1194320492400616,
+   "fps": 798.8540339534335,
    "matrix": {
     "bins": 6000,
     "bins_per_pixel_max": 7,
@@ -171,13 +171,13 @@
     "route": "bpp",
     "untranspose": "lowplanes-vbmi"
    },
-   "pixel_gbs": 7.037493431194199,
-   "seconds": 0.12706274027004838
+   "pixel_gbs": 7.143378334940689,
+   "seconds": 0.12517931405454874
   },
   {
    "case": "silicon",
-   "compressed_gbs": 0.11706050527369886,
-   "fps": 782.9913113736781,
+   "compressed_gbs": 0.11663560610845591,
+   "fps": 780.1492567129939,
    "matrix": {
     "bins": 111024,
     "bins_per_pixel_max": 88,
@@ -198,13 +198,13 @@
     "route": "bpp",
     "untranspose": "lowplanes-vbmi"
    },
-   "pixel_gbs": 7.001533362025392,
-   "seconds": 0.1277153380215168
+   "pixel_gbs": 6.976119618303806,
+   "seconds": 0.12818060023710132
   },
   {
    "case": "silicon",
-   "compressed_gbs": 0.20062597504427415,
-   "fps": 1341.9418866188134,
+   "compressed_gbs": 0.20421780810131723,
+   "fps": 1365.96684763358,
    "matrix": {
     "bins": 576,
     "bins_per_pixel_max": 2,
@@ -225,13 +225,13 @@
     "route": "bpp",
     "untranspose": "lowplanes-vbmi"
    },
-   "pixel_gbs": 11.999687292285802,
-   "seconds": 0.07451887521892786
+   "pixel_gbs": 12.214519262478598,
+   "seconds": 0.07320821890607476
   },
   {
    "case": "silicon",
-   "compressed_gbs": 0.1352535196351911,
-   "fps": 904.6802801632697,
+   "compressed_gbs": 0.13261133066184722,
+   "fps": 887.0072741882954,
    "matrix": {
     "bins": 4202182,
     "bins_per_pixel_max": 1,
@@ -251,28 +251,28 @@
     "route": "bpp",
     "untranspose": "lowplanes-vbmi"
    },
-   "pixel_gbs": 8.089680014988923,
-   "seconds": 0.11053628800436854
+   "pixel_gbs": 7.93164743002451,
+   "seconds": 0.11273864703252912
   },
   {
    "case": "ceo2",
-   "compressed_gbs": 1.6610200405773112,
-   "fps": 422.6391291442133,
+   "compressed_gbs": 1.8647741040194377,
+   "fps": 474.4834403680831,
    "matrix": null,
    "op": "sparsify",
    "pipeline": {
     "collect": "avx512cs",
     "decode": "lz4-band",
     "mask": "pixel",
-    "untranspose": "kcb"
+    "untranspose": "neoshuf"
    },
-   "pixel_gbs": 7.558505234519376,
-   "seconds": 0.1703581023029983
+   "pixel_gbs": 8.485692214482983,
+   "seconds": 0.1517439680173993
   },
   {
    "case": "ceo2",
-   "compressed_gbs": 0.4735809219325794,
-   "fps": 120.500549984534,
+   "compressed_gbs": 0.49024358453018674,
+   "fps": 124.74029004632698,
    "matrix": {
     "bins": 1542,
     "bins_per_pixel_max": 3,
@@ -290,15 +290,15 @@
     "dot": "padded-avx2",
     "mask": "pixel",
     "route": "bpp",
-    "untranspose": "kcb"
+    "untranspose": "neoshuf"
    },
-   "pixel_gbs": 2.155039547958605,
-   "seconds": 0.5975076463073492
+   "pixel_gbs": 2.230863330567075,
+   "seconds": 0.5771992350928485
   },
   {
    "case": "ceo2",
-   "compressed_gbs": 0.9152637204231687,
-   "fps": 232.88476495593258,
+   "compressed_gbs": 0.9573854017170432,
+   "fps": 243.6024385933595,
    "matrix": {
     "bins": 1542,
     "bins_per_pixel_max": 1,
@@ -316,15 +316,15 @@
     "dot": "csc-nosplit-int",
     "mask": "pixel",
     "route": "bpp",
-    "untranspose": "kcb"
+    "untranspose": "neoshuf"
    },
-   "pixel_gbs": 4.164926041096856,
-   "seconds": 0.309165779966861
+   "pixel_gbs": 4.356601602359711,
+   "seconds": 0.2955635436810553
   },
   {
    "case": "ceo2",
-   "compressed_gbs": 0.3746243863901382,
-   "fps": 95.32150157868237,
+   "compressed_gbs": 0.37978890813041954,
+   "fps": 96.63559106432173,
    "matrix": {
     "bins": 6000,
     "bins_per_pixel_max": 7,
@@ -342,15 +342,15 @@
     "dot": "padded-avx2",
     "mask": "pixel",
     "route": "bpp",
-    "untranspose": "kcb"
+    "untranspose": "neoshuf"
    },
-   "pixel_gbs": 1.7047358348092567,
-   "seconds": 0.7553384997881949
+   "pixel_gbs": 1.728237095272158,
+   "seconds": 0.7450671042315662
   },
   {
    "case": "ceo2",
-   "compressed_gbs": 0.2964960160022803,
-   "fps": 75.4420867519328,
+   "compressed_gbs": 0.3025970086261592,
+   "fps": 76.99445707046023,
    "matrix": {
     "bins": 111024,
     "bins_per_pixel_max": 88,
@@ -369,15 +369,15 @@
     "dot": "csc",
     "mask": "pixel",
     "route": "bpp",
-    "untranspose": "kcb"
+    "untranspose": "neoshuf"
    },
-   "pixel_gbs": 1.3492111077651183,
-   "seconds": 0.9543744493275881
+   "pixel_gbs": 1.3769737978933632,
+   "seconds": 0.935132251586765
   },
   {
    "case": "ceo2",
-   "compressed_gbs": 1.3319552529322445,
-   "fps": 338.9100639404011,
+   "compressed_gbs": 1.4235785634782971,
+   "fps": 362.22320600522204,
    "matrix": {
     "bins": 576,
     "bins_per_pixel_max": 2,
@@ -396,15 +396,15 @@
     "dot": "padded-avx2",
     "mask": "pixel",
     "route": "bpp",
-    "untranspose": "kcb"
+    "untranspose": "neoshuf"
    },
-   "pixel_gbs": 6.061089273754225,
-   "seconds": 0.21244574198499322
+   "pixel_gbs": 6.478022998482574,
+   "seconds": 0.198772466275841
   },
   {
    "case": "ceo2",
-   "compressed_gbs": 0.4230626191404322,
-   "fps": 107.64639351662292,
+   "compressed_gbs": 0.42509792587142775,
+   "fps": 108.16426822211436,
    "matrix": {
     "bins": 4202182,
     "bins_per_pixel_max": 1,
@@ -422,10 +422,10 @@
     "dot": "csc-permute",
     "mask": "pixel",
     "route": "bpp",
-    "untranspose": "kcb"
+    "untranspose": "neoshuf"
    },
-   "pixel_gbs": 1.9251549910204695,
-   "seconds": 0.668856592848897
+   "pixel_gbs": 1.9344166953974595,
+   "seconds": 0.6656542052514851
   }
  ],
  "schema": 1,
