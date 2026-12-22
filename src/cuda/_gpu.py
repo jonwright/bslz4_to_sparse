@@ -75,6 +75,7 @@ from .. import _matrix, _toppix
 from .._pipeline import CODEC_LZ4, CODEC_ZSTD
 
 BLOCK = 8192
+SLACK = 64  # bytes behind the chunks that slabitz may read (zstd)
 HERE = os.path.dirname(os.path.abspath(__file__))
 CTYPE = {
     "u1": "unsigned char",
@@ -344,9 +345,10 @@ class chunk2sparse(object):
         B = min(self.batch, G)
         # the capacities are set once their buffers are made: a failed allocation (out of memory)
         # leaves them describing the buffers the object still has
-        if self._gcap < G or self._slab_cap < slab_bytes:  # one group: chunks and block starts
+        # one group: chunks (slabitz reads up to SLACK bytes past them) and block starts
+        if self._gcap < G or self._slab_cap < slab_bytes + SLACK:
             g = max(self._gcap, G)
-            slab_cap = max(self._slab_cap, int(slab_bytes * 1.25) + 64)
+            slab_cap = max(self._slab_cap, int(slab_bytes * 1.25) + SLACK)
             self.h_slab = cu.pinned(slab_cap)
             self.d_slab = cu.empty(slab_cap, np.uint8)
             self.d_off = cu.empty(g, np.int64)
@@ -501,6 +503,10 @@ class chunk2sparse(object):
                 err=self.d_err[s0 : s0 + n],
                 stream=self.stream,
             )
+            try:  # here slabitz decodes again what it skipped for want of scratch memory
+                dec.wait()
+            except (sbz.CorruptChunk, sbz.LimitError, sbz.Unsupported):
+                pass  # d_err says which chunks: _raise_bad_chunks reports them
             return
         self.k_decompress(
             (n, (self.ntot + 1) // 2),
@@ -775,6 +781,14 @@ class chunk2sparse(object):
                         self._codec = CODEC_ZSTD
                     else:
                         self._codec = CODEC_LZ4
+            end = int((offs + lens).max())
+            if self._codec == CODEC_ZSTD and end + SLACK > slab.size:
+                padded = cu.empty(end + SLACK, np.uint8)
+                self.stream.use()
+                for o in range(0, end, 1 << 30):  # CUDA's 2D copies take rows below 2 GiB
+                    n = min(1 << 30, end - o)
+                    cu.copy_rows(padded[o : o + n], n, slab[o : o + n], n, n, 1)
+                slab = padded
             return (
                 len(offs),
                 lambda G: 0,

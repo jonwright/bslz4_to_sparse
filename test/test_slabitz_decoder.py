@@ -319,3 +319,35 @@ def test_non_default_lz4_block_size_and_env_override(tmpdir, monkeypatch):
     assert c_env.decoder == "slabitz" and c_env._use_slabitz
     c_explicit = g.chunk2sparse(mask, np.uint16, b.CODEC_LZ4, decoder="builtin")
     assert c_explicit.decoder == "builtin" and not c_explicit._use_slabitz
+
+
+def _zstd_frames(tmpdir, name):
+    if not zstd_writer_available():
+        pytest.skip("hdf5plugin cannot write zstd")
+    frames = np.random.RandomState(29).poisson(2.5, (6, 93, 217)).astype(np.uint16)
+    return frames, _make_chunks(frames, "zstd", tmpdir=tmpdir, name=name)
+
+
+def test_zstd_when_slabitz_decodes_again(tmpdir, monkeypatch):
+    """A call whose scratch memory was too small is decoded in Codec.wait(), not on the stream."""
+    frames, chunks = _zstd_frames(tmpdir, "again.h5")
+    mask = np.ones(frames.shape[1:], np.uint8)
+    monkeypatch.setenv("SLABITZ_FORCE_OVERFLOW", "2")  # every zstd call; read with the first one
+    c = g.chunk2sparse(mask, np.uint16, b.CODEC_ZSTD)
+    assert np.array_equal(c.decompress(chunks).get(), frames)
+    ng, (vg, ig) = c.multi(chunks, 2.0)
+    nc, (vc, ic) = b.chunk2sparse(mask, np.uint16, b.CODEC_ZSTD).multi(chunks, 2.0)
+    assert np.array_equal(ng, nc) and nc.sum() > 0
+    for f in range(len(chunks)):
+        assert np.array_equal(vg[f, : nc[f]], vc[f, : nc[f]])
+        assert np.array_equal(ig[f, : nc[f]], ic[f, : nc[f]])
+
+
+def test_zstd_from_device_to_the_end_of_the_buffer(tmpdir):
+    """slabitz reads 64 bytes past the last zstd chunk; the caller's buffer may end there."""
+    frames, chunks = _zstd_frames(tmpdir, "end.h5")
+    lens = np.array([len(x) for x in chunks], np.int64)
+    offs = np.cumsum(lens) - lens
+    buf = _to_device(np.frombuffer(b"".join(chunks), np.uint8))
+    c = g.chunk2sparse(np.ones(frames.shape[1:], np.uint8), np.uint16, b.CODEC_ZSTD)
+    assert np.array_equal(c.decompress_from_device(buf, offs, lens).get(), frames)

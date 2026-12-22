@@ -132,7 +132,7 @@ setup(
     install_requires=["numpy"],
     extras_require={
         "diffmap": ["h5py", "pyFAI", "scipy"],
-        "slabitz": ["slabitz"],
+        "slabitz": ["slabitz>=0.0.2rc1"],
     },
     entry_points={"console_scripts": [
         "bs_diffmap_integrate = bslz4_to_sparse.conveyor.diffmap_integrate:main",
