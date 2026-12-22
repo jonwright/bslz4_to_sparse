@@ -1,6 +1,6 @@
 """The low-planes untranspose's fused transpose + collect (u8 blocks, and u16 or i16
 blocks with the high byte-planes empty; i16 frames also hold -1 pixels, as a Pilatus writes
-gaps, whose blocks take kcb): the plain sparse output and the sparse-route CSC
+gaps, whose blocks take neoshuf): the plain sparse output and the sparse-route CSC
 powder must equal numpy at every cut -- including cuts at and above 255, where
 nothing in such a block passes -- for every usable lowplanes-* value, with the
 mask applied per pixel and in the planes (and 'none' for an all-ones mask),
@@ -53,7 +53,7 @@ def make(kind, rng):
 
 
 def as_dtype(frames, dtype):
-    """The frames in dtype; i16: some pixels -1 (the blocks holding them fall back to kcb)."""
+    """The frames in dtype; i16: some pixels -1 (the blocks holding them fall back to neoshuf)."""
     out = frames.astype(dtype)
     if np.dtype(dtype).kind == "i":
         out[:, ::17, 150] = -1
@@ -115,7 +115,7 @@ def test_csc_sparse_route(tmpdir, kind, mname, dtype):
     npix = SHAPE[0] * SHAPE[1]
     M = sp.random(120, npix, density=0.02, format="csc", random_state=9, dtype=np.float32)
     ref = np.array([M.dot(f.ravel().astype(np.float64) * mask.ravel()) for f in frames])
-    for skip in LOWPLANES + ["kcb"]:
+    for skip in LOWPLANES + ["neoshuf"]:
         # every block takes the sparse route
         integ = b.chunk2sparseCSC(mask, M, dtype=dtype, codec=codec,
                                   pipeline={"untranspose": skip, "route": "sparse"})
@@ -141,7 +141,7 @@ def test_u8_auto_takes_lowplanes():
 @pytest.mark.parametrize("dtype", DTYPES)
 @pytest.mark.parametrize("kind", ["clustered", "dense <256", "max 255"])
 def test_csc_dense_route(tmpdir, kind, dtype):
-    """The dense route builds the pixel block from the low planes (u16; u8 blocks take kcb): the
+    """The dense route builds the pixel block from the low planes (u16; u8 blocks take neoshuf): the
     powder and the sparse output of every low-planes value equal numpy's."""
     frames = as_dtype(make(kind, np.random.RandomState(19)), dtype)
     chunks, codec = chunks_of(frames, os.path.join(str(tmpdir), "d.h5"))
@@ -149,7 +149,7 @@ def test_csc_dense_route(tmpdir, kind, dtype):
     npix = SHAPE[0] * SHAPE[1]
     M = sp.random(120, npix, density=0.02, format="csc", random_state=11, dtype=np.float32)
     ref = np.array([M.dot(f.ravel().astype(np.float64) * mask.ravel()) for f in frames])
-    for lp in LOWPLANES + ["kcb"]:
+    for lp in LOWPLANES + ["neoshuf"]:
         integ = b.chunk2sparseCSC(mask, M, dtype=dtype, codec=codec,
                                   pipeline={"untranspose": lp, "route": "dense"})
         for cut in (0, 9):

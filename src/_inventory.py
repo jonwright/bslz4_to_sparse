@@ -33,8 +33,6 @@ loops are in the source, and what each is paid per, is tools/kernel_loops.py (fo
 model; docs/perf_model.md).
 """
 
-from __future__ import absolute_import, division, print_function
-
 # what a matrix must be for a dot (checked against _matrix.analyse(), and the matrix type)
 MATRIX = {
     "any": "any CSC matrix with float weights",
@@ -155,11 +153,8 @@ KERNELS = [
          scales_with=("bit-planes in use",), source="src/steps/lowplanes.h"),
     _row("untranspose", "lowplanes-c", dtypes=("u8", "u16", "i16"), scales_with=("bit-planes in use",),
          source="src/steps/lowplanes.h"),
-    _row("untranspose", "kcb", scales_with=("bit-planes",),
-         source="kcb/ (SSE2/AVX2/AVX-512 dispatched inside)"),
-    _row("untranspose", "neon", cpu="aarch64 neon", scales_with=("bit-planes",),
-         source="bitshuffle/ NEON kernels"),
-    _row("untranspose", "scalar", scales_with=("bit-planes",), source="bitshuffle/ scalar"),
+    _row("untranspose", "neoshuf", scales_with=("bit-planes",),
+         source="neoshuf/ (SSE2/AVX2/AVX-512, NEON, VSX dispatched inside)"),
     _row("untranspose", "lowplanes-avx512bw", cpu="avx512bw", dtypes=("u8", "u16", "i16"),
          scales_with=("bit-planes in use",), source="src/steps/lowplanes.h"),
     # ---- collect: pixels -> (index, value) above the cut -------------------------------------

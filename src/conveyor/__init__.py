@@ -17,7 +17,8 @@ of steps one decoder runs on every block.  The conveyor moves work to the decode
 
 Workers are threads or forked processes (run(mode=...)) around the same code; the decoders release
 the GIL, so threads are the default.  Pure Python 3: reading and decoding need numpy only, the chunk index of each file is read from a
-sidecar file (tools/index_chunks.py builds them, with h5py, once), so reading touches no HDF5.  The
+sidecar file (tools/index_chunks.py builds them, with h5py, once; or the LD_PRELOAD shim sidecarshim.so
+writes it while Lima writes the file), so reading touches no HDF5.  The
 parts that name them need scipy and pyFAI (Integrator), h5py and hdf5plugin (the writers),
 ImageD11 (min_pixels) or cupy (the GPU backend).  The writers refuse, before the run starts, a powder
 of more than a tenth of the uncompressed frame (check_powder_size): the point is to reduce data.

@@ -75,7 +75,8 @@ gpu2 = cuda.chunk2sparseCSC(mask, engine2, dtype)
 d_frames = gpu1.decompress(chunks)  # (n, ni, nj) uint16
 d_powder = gpu1.integrate(chunks)  # (n, nq) float64: sum of weight x pixel per bin
 d_cake = gpu2.integrate(chunks)  # (n, nq * nazim) float64, q-major as pyFAI's matrix
-print("GPU:", cuda.device_name(0))
+dev = d_frames.__dlpack_device__()[1]  # the current device, which pyFAI may have changed
+print("GPU:", cuda.device_name(dev))
 print("GPU arrays:", d_frames.shape, d_frames.dtype, d_powder.shape, d_cake.shape)
 ptr = d_frames.__cuda_array_interface__["data"][0]
 assert (d_frames.get() == frames).all()  # .get(): a host copy, without any library
@@ -179,7 +180,7 @@ def with_pycuda():
     import pycuda.gpuarray as gpuarray
 
     drv.init()
-    ctx = drv.Device(0).retain_primary_context()  # the context the arrays live in
+    ctx = drv.Device(dev).retain_primary_context()  # the context the arrays live in
     ctx.push()
     try:
         x = gpuarray.GPUArray(d_frames.shape, d_frames.dtype, gpudata=ptr)  # no copy

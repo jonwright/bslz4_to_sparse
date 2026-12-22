@@ -90,7 +90,7 @@ def test_ids_and_c_agree():
         assert _pipeline.available(step, -1) == -1, step
     # the scalar fallbacks are always usable
     assert "scalar" in _usable("collect")
-    assert "scalar" in _usable("untranspose")
+    assert "neoshuf" in _usable("untranspose")
     assert "csc" in _usable("dot")
 
 
@@ -148,6 +148,13 @@ def test_pipeline_forces_collect_value():
         # the SIMD value ran, and nothing else did
         assert col.get(name, 0) > 0, (name, col)
         assert set(col) == {name}, (name, col)
+
+
+def test_untranspose_old_names_are_aliases_of_neoshuf():
+    for old in ("kcb", "neon", "scalar"):
+        for p in ({"untranspose": old}, [0, 0, old, 0, 0, 0]):
+            c = b.chunk2sparse(np.ones((1, NPIX), np.uint8), dtype=np.uint16, pipeline=p)
+            assert b.describe(c.pipeline)["untranspose"] == "neoshuf"
 
 
 # ---- per-block counters: every route and the tail, scalar not used -----------

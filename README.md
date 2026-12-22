@@ -6,8 +6,8 @@ index/value arrays.
 Documentation, with runnable examples and speed on real data:
 https://jonwright.github.io/bslz4_to_sparse/
 
-This repository brings together upstream code from bitshuffle [1],
-the DECTRIS bitshuffle SIMD kernels [2], LZ4 [3] and
+This repository reads the bitshuffle format [1] with upstream code from
+neoshuf [9] and the DECTRIS bitshuffle SIMD kernels [2] it builds on, LZ4 [3] and
 Zstandard [4] to process detector data as a
 stream (in cache), rather than writing whole images to RAM and reading them
 back again. Versions before 0.0.16 were mostly written by @jonwright; later
@@ -21,6 +21,15 @@ is a Python extension through c2py23 [7]. Each decoder object has a
 collect, and for matrix objects route and dot), chosen automatically for the
 CPU, data and matrix unless given; `bslz4_to_sparse.describe()` lists the
 values and which ones this machine can run.
+
+From PyPI, `python3 -m pip install bslz4_to_sparse` (it needs numpy). To add it to a Python you
+do not manage (a `module load` environment), install it alone into a directory and put that
+directory on `PYTHONPATH`:
+
+    python3 -m pip install --no-deps --target <dir> bslz4_to_sparse
+
+Without `--no-deps`, `--target` ignores what is already installed and puts the newest numpy in
+`<dir>` too, where it shadows the environment's own.
 
 After `git clone`:
 
@@ -85,7 +94,7 @@ This package is mostly a regrouping of other people's work, put together
 so that detector frames can be decoded and reduced in one pass. The
 bitshuffle format and its reference implementation come from K. Masui and
 co-authors [1]; the fast SIMD bit-transpose kernels from K. Conley
-at DECTRIS [2]; the LZ4 and Zstandard decompressors from Y. Collet
+at DECTRIS [2], carried on for x86, ARM and POWER by neoshuf [9]; the LZ4 and Zstandard decompressors from Y. Collet
 and the Zstandard contributors [3], [4]. The integration matrices are
 pyFAI's [6], and the sparse output serves ImageD11 [5].
 The optional GPU decoder uses an edited extract of the LZ4 device kernels of NVIDIA's nvcomp [8].
@@ -121,3 +130,6 @@ to all of these projects; please cite them as well as this one.
 [7] c2py23, https://github.com/jonwright/c2py23
 
 [8] nvcomp, NVIDIA, https://github.com/NVIDIA/nvcomp (BSD 3-Clause; src/cuda/nvcomp_lz4.cuh)
+
+[9] neoshuf, portable SIMD bitshuffle (x86, ARM64 NEON, POWER VSX),
+   https://github.com/jonwright/neoshuf

@@ -34,7 +34,26 @@ CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "conveyor_files
 SETS = [(3, 37), (1, 20), (1, 37), (2, 25), (1, 5), (4, 60), (2, 11)]  # (nfiles, nframes) used
 
 
-GENERATOR = 1  # bump when cached_files makes different files: the cache is keyed on it and SHAPE
+GENERATOR = 3  # bump when cached_files makes different files: the cache is keyed on it and SHAPE
+
+
+def write_bslz4idx(index, path):
+    """The binary sidecar <file>.bslz4idx of versions up to 0.0.23 (their write_index, unchanged but for
+    the version key), which read_index still reads: the test files get one beside their .chunks."""
+    import json
+    import struct
+
+    from bslz4_to_sparse.conveyor import _index
+
+    meta = dict(index.meta, version=_index.OLD_VERSION)
+    head = json.dumps(meta, sort_keys=True).encode("utf-8")
+    pad = -(len(_index.OLD_MAGIC) + 4 + len(head)) % 8
+    out = path + _index.OLD_SUFFIX
+    with open(out, "wb") as f:
+        f.write(_index.OLD_MAGIC + struct.pack("<I", len(head)) + head + b"\0" * pad)
+        f.write(np.ascontiguousarray(index.offsets, "<i8").tobytes())
+        f.write(np.ascontiguousarray(index.lengths, "<i4").tobytes())
+    return out
 
 
 def cached_files(nfiles=3, nframes=37):
@@ -65,7 +84,9 @@ def cached_files(nfiles=3, nframes=37):
             )
         # the sidecar: reading never needs HDF5 after this; its path is beside the file, so it
         # moves with the directory, and make_files writes fresh ones for the copies anyway
-        cv.write_index(cv.harvest(p, DSET), p)
+        ix = cv.harvest(p, DSET)
+        cv.write_index(ix, p)
+        write_bslz4idx(ix, p)  # the sidecar of earlier versions, for test_an_old_binary_sidecar_is_still_read
     try:
         os.rename(tmp, d)
     except OSError:  # another run made it meanwhile
@@ -289,9 +310,8 @@ def test_sidecar_equals_what_hdf5_reports(tmpdir):
             for i in range(ds.shape[0]):
                 info = ds.id.get_chunk_info(i)
                 assert (ix.offsets[i], ix.lengths[i]) == (info.byte_offset, info.size)
-        assert (
-            os.path.getsize(cv.sidecar_path(p)) < 12 * 25 + 400
-        )  # 12 bytes a frame and a small header
+        assert cv.sidecar_path(p) == os.path.abspath(p) + ".chunks"
+        assert os.path.getsize(cv.sidecar_path(p)) < 30 * 25 + 1000  # a short line a frame and a small header
 
 
 @needs_chunk_info
@@ -334,22 +354,141 @@ def test_corrupt_and_missing_sidecars(tmpdir):
     paths = make_files(tmpdir, nfiles=1, nframes=5)
     sc = cv.sidecar_path(paths[0])
     raw = open(sc, "rb").read()
-    open(sc, "wb").write(raw[:-5])
-    with pytest.raises(ValueError, match="truncated"):
-        cv.read_index(paths[0])
     open(sc, "wb").write(b"NOTANINDEX" + raw[10:])
-    with pytest.raises(ValueError, match="not a bslz4"):
+    with pytest.raises(ValueError, match="not a chunk list"):
         cv.read_index(paths[0])
     os.remove(sc)
     with pytest.raises(EnvironmentError, match="index_chunks"):
         cv.make_work_units(paths, DSET)
 
 
+SHIM_FILTERS = "32008:0,4,2,0,2"  # bitshuffle with lz4, as HDF5 reports it for these files
+
+
+def shim_list(path, lines, shape0=1):
+    """Write path.chunks as the LD_PRELOAD shim does: its header (shape is the extent when the first
+    chunk was written), then the given lines, as they are (no "indexed" line)."""
+    with open(path + ".chunks", "w") as f:
+        f.write("#F %s\n#S 1 %s\n#D Sat Dec  5 10:00:00 2026\n" % (os.path.abspath(path), DSET))
+        f.write("#UH5 dtype=<u2 shape=%d,%d,%d chunks=1,%d,%d filters=%s\n" % ((shape0,) + SHAPE + SHAPE + (SHIM_FILTERS,)))
+        f.write("#N 3\n#L position  nbytes  offset0\n")
+        f.write(lines)
+
+
+def chunk_lines(ix, frames):
+    return "".join("%d %d %d\n" % (ix.offsets[i], ix.lengths[i], i) for i in frames)
+
+
+def test_a_shim_list_is_read_as_the_lines_say(tmpdir):
+    """Lines out of order (two writer threads), a frame written twice (the later line wins), a half
+    written last line, and a gap: the index is frames 0..n-1 before the gap."""
+    p = make_files(tmpdir, nfiles=1, nframes=11)[0]
+    ix = cv.read_index(p)
+    lines = chunk_lines(ix, [1, 0, 2, 4, 3]) + "7 7 5\n" + chunk_lines(ix, [5, 6]) + chunk_lines(ix, [8])
+    shim_list(p, lines + "%d %d" % (ix.offsets[9], ix.lengths[9]))
+    got = cv.read_index(p)
+    assert got.shape == (7,) + SHAPE and got.dtype == np.uint16 and got.codec == b.CODEC_LZ4
+    assert got.dataset == DSET and got.meta["declared_nframes"] == 1 and got.meta["file_size"] is None
+    assert np.array_equal(got.offsets, ix.offsets[:7]) and np.array_equal(got.lengths, ix.lengths[:7])
+    assert got.offsets.dtype == np.int64 and got.lengths.dtype == np.int32
+    shim_list(p, chunk_lines(ix, range(11)))
+    assert np.array_equal(cv.read_index(p).offsets, ix.offsets)
+    units, shape, dtype = cv.make_work_units([p], DSET)
+    assert sum(u.n for u in units) == 11 and shape == SHAPE
+
+
+def test_a_shim_list_stops_at_a_chunk_past_the_end_of_the_file(tmpdir):
+    """On NFS a line can be seen before its chunk's bytes: the frames stop before such a chunk."""
+    p = make_files(tmpdir, nfiles=1, nframes=5)[0]
+    ix = cv.read_index(p)
+    size = os.path.getsize(p)
+    shim_list(p, chunk_lines(ix, [0, 1]) + "%d 100 2\n" % (size - 50) + chunk_lines(ix, [3, 4]))
+    assert cv.read_index(p).shape[0] == 2
+    shim_list(p, "")  # a header only: no frames yet
+    assert cv.read_index(p).shape == (0,) + SHAPE
+
+
+def test_chunk_lists_that_cannot_be_used(tmpdir):
+    p = make_files(tmpdir, nfiles=1, nframes=5)[0]
+    shim_list(p, "1 2 3 4\n")
+    with pytest.raises(ValueError, match="three integers"):
+        cv.read_index(p)
+    for old, new, why in (
+        ("position  nbytes  offset0", "position  nbytes  offset0  offset1", "columns"),
+        (SHIM_FILTERS, "2:2;" + SHIM_FILTERS, "bitshuffle"),
+        (SHIM_FILTERS, "32008:0,4,2,0,0", "lz4 or zstd"),
+        ("chunks=1,", "chunks=2,", "one frame per chunk"),
+        ("#F ", "# file=", "not a chunk list"),  # the shim's first format
+    ):
+        shim_list(p, "")
+        text = open(p + ".chunks").read()
+        with open(p + ".chunks", "w") as f:
+            f.write(text.replace(old, new, 1))
+        with pytest.raises(ValueError, match=why):
+            cv.read_index(p)
+    os.remove(p + ".chunks")
+    with pytest.raises(EnvironmentError):
+        cv.read_index(p)
+
+
+def test_written_index_is_text_and_an_index_dir_falls_back_to_the_shim_list(tmpdir):
+    p = make_files(tmpdir, nfiles=1, nframes=5)[0]
+    text = open(cv.sidecar_path(p)).read().split("\n")
+    assert text[0] == "#F " + os.path.abspath(p) and text[1] == "#S 1 " + DSET
+    assert text[5] == "#L position  nbytes  offset0" and text[-2].startswith("#C indexed size=")
+    ix = cv.read_index(p)
+    shim_list(p, chunk_lines(ix, [0, 1]))  # the shim's list replaces it: never stale
+    with open(p, "ab") as f:
+        f.write(b"x")
+    assert cv.read_index(p).shape[0] == 2
+    where = os.path.join(str(tmpdir), "idx")  # nothing there: the list beside the file
+    assert cv.read_index(p, where).shape[0] == 2
+
+
+def test_a_list_that_cannot_be_used_is_harvested_when_asked(tmpdir):
+    """A .chunks in the shim's first format (or 4-D): an error, or with harvest=True read from HDF5."""
+    p = make_files(tmpdir, nfiles=1, nframes=5)[0]
+    with open(p + ".chunks", "w") as f:
+        f.write("# file=%s\tdataset=%s\n1 2 0\n" % (p, DSET))
+    with pytest.raises(ValueError, match="not a chunk list"):
+        cv.make_work_units([p], DSET)
+    if chunk_info_available():
+        units, shape, dtype = cv.make_work_units([p], DSET, harvest=True)
+        assert sum(u.n for u in units) == 5
+
+
+def test_an_old_binary_sidecar_is_still_read(tmpdir):
+    """A .bslz4idx of an earlier version: the one made with the test files (under Python 3, for 2.7
+    too) reads as their .chunks does; a file with only a .bslz4idx uses it, and it goes stale when the
+    file changes; a .chunks wins over it."""
+    from bslz4_to_sparse.conveyor import _index
+
+    src = cached_files(nfiles=1, nframes=5)[0]
+    old, ix = _index._read_bslz4idx(src), cv.read_index(src)
+    assert old.shape == ix.shape and old.codec == ix.codec and old.dataset == DSET
+    assert np.array_equal(old.offsets, ix.offsets) and np.array_equal(old.lengths, ix.lengths)
+    p = make_files(tmpdir, nfiles=1, nframes=5)[0]
+    st = os.stat(p)
+    old.meta.update(file_size=st.st_size, file_mtime_ns=mtime_ns(st))
+    write_bslz4idx(old, p)
+    os.remove(cv.sidecar_path(p))
+    assert np.array_equal(cv.read_index(p).offsets, ix.offsets)
+    assert sum(u.n for u in cv.make_work_units([p], DSET)[0]) == 5
+    shim_list(p, chunk_lines(ix, [0, 1]))
+    assert cv.read_index(p).shape[0] == 2
+    os.remove(cv.sidecar_path(p))
+    with open(p, "ab") as f:
+        f.write(b"x")
+    with pytest.raises(cv.StaleIndex):
+        cv.read_index(p)
+
+
 def test_index_chunks_keeps_fresh_sidecars_and_makes_missing_ones(tmpdir):
-    """tools/index_chunks.py under this Python: a fresh sidecar is kept, a missing one is made
-    (or, with an h5py that has no chunk index, the file is reported as failed)."""
-    paths = make_files(tmpdir, nfiles=2, nframes=5)
+    """tools/index_chunks.py under this Python: a fresh sidecar and a shim list are kept, a missing one
+    is made (or, with an h5py that has no chunk index, the file is reported as failed)."""
+    paths = make_files(tmpdir, nfiles=3, nframes=37)
     os.remove(cv.sidecar_path(paths[1]))
+    shim_list(paths[2], chunk_lines(cv.read_index(paths[2]), range(37)))
     script = os.path.join(os.path.dirname(CACHE), "..", "tools", "index_chunks.py")
     env = dict(os.environ, BSLZ4_TO_SPARSE_PATH=os.path.dirname(os.path.dirname(b.__file__)))
     p = subprocess.Popen(
@@ -357,10 +496,11 @@ def test_index_chunks_keeps_fresh_sidecars_and_makes_missing_ones(tmpdir):
          "--procs", "2"],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, universal_newlines=True)
     out, err = p.communicate()
-    assert "'kept': 1" in out, out + err
+    assert "'kept': 2" in out, out + err
+    assert cv.read_index(paths[2]).meta["file_size"] is None  # the shim's list, as it was
     if chunk_info_available():
         assert p.returncode == 0 and "'written': 1" in out, out + err
-        assert cv.read_index(paths[1]).shape[0] == 5
+        assert cv.read_index(paths[1]).shape[0] == 37
     else:
         assert p.returncode == 1 and "'failed': 1" in out and "get_chunk_info" in err, out + err
 

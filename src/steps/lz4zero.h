@@ -28,7 +28,7 @@
  * end-of-block rules are enforced as LZ4_decompress_safe does (a match ends
  * at least 5 bytes before the end; literals reaching the last 12 bytes end
  * the block), so a block it rejects is rejected here too; and an offset of
- * 0 is rejected (lz4 1.10.0 accepts it, lz4 issue #1631).
+ * 0 is rejected (lz4 1.10.0 and 1.11.1 accept it, lz4 issue #1631).
  */
 
 #include <stddef.h>

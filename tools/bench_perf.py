@@ -222,7 +222,7 @@ def cmd_sweep(a):
 
 
 GROUPS = (("lz4", ("LZ4_",)),
-          ("untranspose", ("bitshuf", "bshuf", "kcb", "untranspose")),
+          ("untranspose", ("neoshuf", "nshuf", "untranspose")),
           ("collect", ("collect_nz", "collect_gt", "bslz4_sparse_block")),
           ("dot", ("bslz4_sparse_dot_", "bslz4v::", "padded", "bsbcsr", "nosplit_", "run_dense",
                    "run_sparse")),

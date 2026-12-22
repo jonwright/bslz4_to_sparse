@@ -13,21 +13,20 @@
  *
  *   planes -> block  bslz4_lowplanes_block: for the dense dot route, which
  *                    needs the pixel block (VBMI: straight into u16; AVX2:
- *                    kcb's u8 transpose, widened).
+ *                    neoshuf's u8 transpose, widened).
  *   planes -> list   bslz4_lowplanes_list: the transpose fused with the
  *                    collect, for plain sparsify and the sparse route, which
  *                    need only the selected pixels; the block is never
  *                    written (VBMI, AVX2 in kernels.cpp, VSX, portable C).
  *
  * Blocks that do not qualify (a value >= 256, or a block size a kernel does
- * not take) return "not handled" and the caller untransposes them with kcb.
+ * not take) return "not handled" and the caller untransposes them with neoshuf.
  * Included by src/pipeline/driver.c only.
  */
 
 #include "../pipeline/common.h"
 #include "../pipeline/pipeline.h"
 #include "caps.h"            /* bslz4_lowplanes_collect_avx2 (kernels.cpp) */
-#include "untranspose_u8_neon.h" /* bslz4_untrans_u8_neon (AArch64) */
 
 #include <stddef.h>
 #include <stdint.h>
@@ -38,8 +37,8 @@
 #include "c2py_amd64.h"
 #endif
 
-/* kcb (bitshuffle.c): untransposes `size` elements of elem_size bytes */
-int bitshuf_decode_block(char *out, const char *in, char *scratch, size_t size, size_t elem_size);
+/* neoshuf_decode_block: untransposes `size` elements of elem_size bytes */
+#include "neoshuf.h"
 
 #ifndef BSLZ4_LOWPLANES_SKIP_RATIO
 /* The AVX-512 fused collect transposes only the 64-pixel groups holding
@@ -498,7 +497,7 @@ static int bslz4_high_planes_zero(uint8_t *BSLZ4_RESTRICT raw, size_t ne, size_t
 
 #if BSLZ4_X86_SIMD
 /* The byte skip without VBMI + GFNI (AVX2, or AVX-512BW without VBMI): the 8
- * low bit-planes are untransposed as one-byte elements -- kcb picks its
+ * low bit-planes are untransposed as one-byte elements -- neoshuf picks its
  * AVX-512BW / AVX2 / SSE2 kernel -- into scratch, then widened to u16.  Half
  * the bit transpose of the full path and no byte transpose (the bit transpose is a
  * large part of sparsify without AVX-512). */
@@ -640,7 +639,7 @@ static BSLZ4_ALWAYS_INLINE int bslz4_lowplanes_collect_vsx(uint8_t *BSLZ4_RESTRI
 #endif
 
 /* As bslz4_high_planes_zero, without AVX-512 (any architecture); also zero
- * fills raw[nz_end..ne) for kcb, which reads the whole low half. */
+ * fills raw[nz_end..ne) for neoshuf, which reads the whole low half. */
 static inline int bslz4_high_planes_zero_c(uint8_t *BSLZ4_RESTRICT raw, size_t ne, size_t nz_end) {
     if (nz_end <= ne) {
         memset(raw + nz_end, 0, ne - nz_end);
@@ -700,7 +699,7 @@ static inline int bslz4_lowplanes_capable(int value) {
  * there is; the values are written as bytes), n its compressed size of
  * blocksize; scratch: ne bytes.  Writes the pixels > cut (unmasked) and
  * returns their count, or -1 if the block does not qualify (raw is then still
- * valid for kcb up to nz_end).  out_vals: uint16_t, or uint8_t with out8. */
+ * valid for neoshuf up to nz_end).  out_vals: uint16_t, or uint8_t with out8. */
 static inline int bslz4_lowplanes_list(int value, uint8_t *BSLZ4_RESTRICT raw, size_t ne, size_t nz_end,
                                        size_t n, size_t blocksize, uint8_t *BSLZ4_RESTRICT scratch,
                                        const uint8_t *BSLZ4_RESTRICT mask, size_t i0, unsigned cut,
@@ -752,11 +751,7 @@ static inline int bslz4_lowplanes_list(int value, uint8_t *BSLZ4_RESTRICT raw, s
     case BSLZ4_UNTRANSPOSE_LOWPLANES_C:
         if (ne % 8 || !bslz4_high_planes_zero_c(raw, ne, nz_end)) return -1;
         if (cut >= 255) return 0;
-#if defined(__ARM_NEON) && defined(__aarch64__)
-        bslz4_untrans_u8_neon(scratch, raw, ne);  /* kcb has no NEON: 128 pixels a step */
-#else
-        if (bitshuf_decode_block((char *) scratch, (const char *) raw, NULL, ne, 1) < 0) return -1;
-#endif
+        if (neoshuf_decode_block((char *) scratch, (const char *) raw, NULL, ne, 1) < 0) return -1;
         return out8 ? bslz4_collect_u8_swar(scratch, mask, i0, ne, cut, out_vals, out_adr, 1)
                     : bslz4_collect_u8_swar(scratch, mask, i0, ne, cut, out_vals, out_adr, 0);
     default:
@@ -766,7 +761,7 @@ static inline int bslz4_lowplanes_list(int value, uint8_t *BSLZ4_RESTRICT raw, s
 
 /* planes -> block, for the dense route.  Returns 1 if the u16 block was
  * written from its low planes, 0 if not; either way raw is then zero filled
- * to the block's end (ready for kcb). */
+ * to the block's end (ready for neoshuf). */
 static inline int bslz4_lowplanes_block(int value, uint16_t *BSLZ4_RESTRICT block, uint8_t *BSLZ4_RESTRICT raw,
                                         uint8_t *BSLZ4_RESTRICT scratch, size_t ne, size_t nz_end) {
     (void) block; (void) scratch;
@@ -782,11 +777,11 @@ static inline int bslz4_lowplanes_block(int value, uint16_t *BSLZ4_RESTRICT bloc
                 bslz4_untrans_lowplanes_u16_bw(block, raw, ne);
                 return 1;
             case BSLZ4_UNTRANSPOSE_LOWPLANES_AVX2:
-                if (bitshuf_decode_block((char *) scratch, (const char *) raw, NULL, ne, 1) < 0) break;
+                if (neoshuf_decode_block((char *) scratch, (const char *) raw, NULL, ne, 1) < 0) break;
                 bslz4_widen_u8_u16_avx2(block, scratch, ne);
                 return 1;
 #endif
-            default:                            /* VSX, C: the dense route takes kcb */
+            default:                            /* VSX, C: the dense route takes neoshuf */
                 break;
             }
         }
@@ -807,7 +802,7 @@ static inline int bslz4_lowplanes_block(int value, uint16_t *BSLZ4_RESTRICT bloc
         return 1;
     case BSLZ4_UNTRANSPOSE_LOWPLANES_AVX2:
         if (!bslz4_all_zero_c(raw + ne, ne)) return 0;
-        if (bitshuf_decode_block((char *) scratch, (const char *) raw, NULL, ne, 1) < 0) return 0;
+        if (neoshuf_decode_block((char *) scratch, (const char *) raw, NULL, ne, 1) < 0) return 0;
         bslz4_widen_u8_u16_avx2(block, scratch, ne);
         return 1;
 #endif

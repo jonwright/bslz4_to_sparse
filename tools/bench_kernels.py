@@ -16,7 +16,7 @@ timed with the other steps held there.
              pixels at -1 in the pixel type, with the mask) and on the same
              frames not masked (the lz4 variant, masked pixels 0, no mask:
              where the mask step 'none' applies).  The collect axis
-             holds untranspose at kcb: the low-planes values fuse the
+             holds untranspose at neoshuf: the low-planes values fuse the
              collect, so beside them the collect value is not used.
   matrices   the dot axis (route automatic) and the route axis (dot
              automatic) on the matrices of tools/bench_docs.py: 1D, 1D
@@ -208,7 +208,7 @@ def main():
                 auto_here[kind] = dict(base)
                 del auto
                 for axis in SPARSIFY_STEPS:
-                    held = dict(base, untranspose="kcb") if axis == "collect" else base
+                    held = dict(base, untranspose="neoshuf") if axis == "collect" else base
                     for val in (decodes if axis == "decode" else usable(axis)):
                         p = dict(held, **{axis: val})
                         try:

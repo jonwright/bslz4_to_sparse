@@ -5,7 +5,7 @@
  *   decode       src/steps/decode.h       compressed block -> bit-planes (raw)
  *   mask         src/steps/mask.h         (BSLZ4_MASK_PLANES: ANDed into raw)
  *   untranspose  src/steps/lowplanes.h    u16 < 256, and u8: raw -> pixel list (fused); u16 < 256: block
- *                src/steps/untranspose.h  raw -> pixel block (kcb, bitshuffle)
+ *                src/steps/untranspose.h  raw -> pixel block (neoshuf)
  *   collect      src/steps/collect.hpp    block -> pixel list    } src/steps/kernels.cpp,
  *   dot          src/steps/dot_*.hpp      block or list -> powder } one call per block
  *
@@ -38,6 +38,7 @@
 #include "../steps/untranspose.h"
 #include "../steps/lowplanes.h"
 
+#include <stdlib.h>
 #include <string.h>
 
 int bslz4_lowplanes_available(int value) { return bslz4_lowplanes_capable(value); }
@@ -93,12 +94,12 @@ static inline int bslz4_untranspose_full(const bslz4_pipe *BSLZ4_RESTRICT p, uin
                                          size_t ne, size_t nz_end) {
     const int u = p->step[BSLZ4_STEP_UNTRANSPOSE];
     const size_t NB = p->elem_size;
-    if (BSLZ4_IS_LOWPLANES(u) && NB == 2) {           /* the u16 block; u8 blocks take kcb */
+    if (BSLZ4_IS_LOWPLANES(u) && NB == 2) {           /* the u16 block; u8 blocks take neoshuf */
         if (bslz4_lowplanes_block(u, (uint16_t *) (void *) block, raw, scratch, ne, nz_end)) return 0;
     } else if (nz_end < ne * NB) {
         memset(raw + nz_end, 0, ne * NB - nz_end);
     }
-    return bslz4_untranspose_backend(u, block, raw, scratch, ne, NB) < 0 ? -1 : 0;
+    return bslz4_untranspose_backend(block, raw, scratch, ne, NB) < 0 ? -1 : 0;
 }
 
 /* top_pixels (see bslz4_top in pipeline.h): a frame's current threshold, and the move to the next
@@ -205,11 +206,12 @@ int bslz4_driver_run(const int64_t *BSLZ4_RESTRICT compressed_ptrs,
 
     const size_t block_elems = blocksize / NB;
     const uint8_t *BSLZ4_RESTRICT emask = p->step[BSLZ4_STEP_MASK] == BSLZ4_MASK_NONE ? NULL : mask;
-    /* mask in the bit-plane domain: needs blocks of <= 8192 pixels */
-    const int maskplanes = !pixels && p->step[BSLZ4_STEP_MASK] == BSLZ4_MASK_PLANES &&
-                           emask != NULL && block_elems <= BSLZ4_MASKPLANE_MAX_ELEMS &&
-                           block_elems % 64 == 0;
-    uint64_t maskbits[BSLZ4_MASKPLANE_MAX_ELEMS / 64];
+    /* mask in the bit-plane domain: needs blocks of a multiple of 64 pixels */
+    int maskplanes = !pixels && p->step[BSLZ4_STEP_MASK] == BSLZ4_MASK_PLANES &&
+                     emask != NULL && block_elems > 0 && block_elems % 64 == 0;
+    uint64_t maskbits_stack[BSLZ4_MASKPLANE_STACK_ELEMS / 64];
+    uint64_t *maskbits = maskbits_stack;
+    uint64_t *maskbits_heap = NULL;
     const int lowplanes = BSLZ4_IS_LOWPLANES(untranspose);
 
     if (is_dot) {
@@ -230,6 +232,15 @@ int bslz4_driver_run(const int64_t *BSLZ4_RESTRICT compressed_ptrs,
     }
     if (workspace_len < 3 * blocksize + (is_dot ? block_elems * (sizeof(uint32_t) + NB) : 0))
         return BSLZ4_ERR_WORKSPACE_TOO_SMALL;
+
+    if (maskplanes && block_elems > BSLZ4_MASKPLANE_STACK_ELEMS) {
+        maskbits_heap = (uint64_t *) malloc(block_elems / 8);
+        if (maskbits_heap) {
+            maskbits = maskbits_heap;
+        } else {
+            maskplanes = 0; /* fall back to per-pixel masking on OOM */
+        }
+    }
 
     /* raw: the decoded planes (scratch follows it: the zero-aware decoder's
      * slack); scratch: the untranspose's; block: the pixels */
@@ -285,17 +296,24 @@ int bslz4_driver_run(const int64_t *BSLZ4_RESTRICT compressed_ptrs,
             size_t nz_end = blocksize;
             if (!pixels) {
                 int64_t pos = cursors[f];
-                if (BSLZ4_UNLIKELY(clen - pos < 4)) return BSLZ4_ERR_CORRUPT_CHUNK;
+                if (BSLZ4_UNLIKELY(clen - pos < 4)) {
+                    rc = BSLZ4_ERR_CORRUPT_CHUNK;
+                    goto free_maskbits;
+                }
                 nbytes = bslz4_read_be32((const uint8_t *) cf + pos);
-                if (BSLZ4_UNLIKELY((int64_t) nbytes > clen - pos - 4))
-                    return BSLZ4_ERR_CORRUPT_CHUNK;
+                if (BSLZ4_UNLIKELY((int64_t) nbytes > clen - pos - 4)) {
+                    rc = BSLZ4_ERR_CORRUPT_CHUNK;
+                    goto free_maskbits;
+                }
                 cursors[f] = pos + (int64_t) nbytes + 4;
 
                 /* decode: raw[nz_end..blocksize) is zero, maybe unwritten */
                 if (BSLZ4_UNLIKELY(bslz4_decode_block(decode, (const uint8_t *) cf + pos + 4,
                                                       nbytes, raw, blocksize,
-                                                      &nz_end) != (int) blocksize))
-                    return BSLZ4_ERR_DECOMPRESS;
+                                                      &nz_end) != (int) blocksize)) {
+                    rc = BSLZ4_ERR_DECOMPRESS;
+                    goto free_maskbits;
+                }
                 bslz4_counters_bump(BSLZ4_STEP_DECODE, decode);
             }
 
@@ -364,8 +382,10 @@ int bslz4_driver_run(const int64_t *BSLZ4_RESTRICT compressed_ptrs,
             /* untranspose to the block, then collect (and dot) over it */
             if (!pixels) {
                 if (BSLZ4_UNLIKELY(
-                        bslz4_untranspose_full(p, block, raw, scratch, block_elems, nz_end) < 0))
-                    return BSLZ4_ERR_UNTRANSPOSE;
+                        bslz4_untranspose_full(p, block, raw, scratch, block_elems, nz_end) < 0)) {
+                    rc = BSLZ4_ERR_UNTRANSPOSE;
+                    goto free_maskbits;
+                }
                 bslz4_counters_bump(BSLZ4_STEP_UNTRANSPOSE, untranspose);
             }
             bslz4_counters_bump(BSLZ4_STEP_COLLECT, collect);
@@ -380,11 +400,14 @@ int bslz4_driver_run(const int64_t *BSLZ4_RESTRICT compressed_ptrs,
         i0 += (int) block_elems;
     }
 
+free_maskbits:
+    free(maskbits_heap);
+    if (rc) return rc;
+
     /* The tail: the last partial block (a multiple of 8 elements, compressed
      * like the others) and any remainder stored raw right after the last
      * block.  Bytes after that are ignored, as by the HDF5 filter. */
     const int tail_decode = decode == BSLZ4_DECODE_ZSTD ? BSLZ4_DECODE_ZSTD : BSLZ4_DECODE_LZ4_STOCK;
-    const int tail_untranspose = lowplanes ? BSLZ4_UNTRANSPOSE_KCB : untranspose;
     size_t tail_block =
         pixels
             ? 0
@@ -402,8 +425,7 @@ int bslz4_driver_run(const int64_t *BSLZ4_RESTRICT compressed_ptrs,
                                          (int) tail_block);
             cursors[f] = pos + (int64_t) tail_nbytes + 4;
             if (BSLZ4_UNLIKELY(ret != (int) tail_block)) return BSLZ4_ERR_DECOMPRESS;
-            if (BSLZ4_UNLIKELY(bslz4_untranspose_backend(tail_untranspose, block, raw, scratch,
-                                                         tail_block / NB, NB) < 0))
+            if (BSLZ4_UNLIKELY(bslz4_untranspose_backend(block, raw, scratch, tail_block / NB, NB) < 0))
                 return BSLZ4_ERR_UNTRANSPOSE;
             bslz4_counters_bump(BSLZ4_STEP_DECODE, decode);
             bslz4_counters_bump(BSLZ4_STEP_UNTRANSPOSE, untranspose);
@@ -465,6 +487,7 @@ int bslz4_driver_decompress(const int64_t *BSLZ4_RESTRICT compressed_ptrs,
                             uint8_t *BSLZ4_RESTRICT workspace, size_t workspace_len, int elem_size,
                             int decode, int untranspose, int unshuffle) {
     const size_t NB = (size_t) elem_size;
+    (void) untranspose; /* kept in the signature: every value's full transpose is neoshuf */
     if (NB != 1 && NB != 2 && NB != 4 && NB != 8) return BSLZ4_ERR_DTYPE;
     if (decode != BSLZ4_DECODE_LZ4_STOCK && decode != BSLZ4_DECODE_ZSTD)
         return BSLZ4_ERR_BAD_PIPELINE;
@@ -518,8 +541,7 @@ int bslz4_driver_decompress(const int64_t *BSLZ4_RESTRICT compressed_ptrs,
                 break;
             }
             if (unshuffle) {
-                if (BSLZ4_UNLIKELY(bslz4_untranspose_backend(untranspose, block, raw, scratch,
-                                                             size / NB, NB) < 0)) {
+                if (BSLZ4_UNLIKELY(bslz4_untranspose_backend(block, raw, scratch, size / NB, NB) < 0)) {
                     rc = BSLZ4_ERR_UNTRANSPOSE;
                     break;
                 }

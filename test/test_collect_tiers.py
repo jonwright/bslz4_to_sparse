@@ -6,7 +6,7 @@ medium, dense and all-maximum data, several cuts, with a mask and with an
 all-ones mask (mask step 'none'), on a shape that leaves a tail; and the CSC
 powder must agree across collect values on both routes.
 
-The untranspose is pinned to kcb so that the collect value under test runs
+The untranspose is pinned to neoshuf so that the collect value under test runs
 on every block (the low-planes untranspose fuses its own collect for u8
 blocks and u16 blocks below 256: test_lowplanes_fused.py covers that).
 """
@@ -107,7 +107,7 @@ def test_every_tier_matches_numpy(tmpdir, dt, kind, masked):
         cuts = sorted(set(min(c, top) for c in (0, 3, 600, top)))
     for cut in cuts:
         for tier in TIERS:
-            p = {"collect": tier, "untranspose": "kcb",
+            p = {"collect": tier, "untranspose": "neoshuf",
                  "mask": "pixel" if masked else "none"}
             integ = b.chunk2sparse(mask, dtype=dt, codec=codec, pipeline=p)
             npx, (vals, adr) = integ.multi(chunks, cut)
@@ -132,7 +132,7 @@ def test_powder_same_for_every_tier(tmpdir, dt, route):
     res = {}
     for tier in TIERS:
         integ = b.chunk2sparseCSC(mask, M, dtype=dt, codec=codec,
-                                  pipeline={"collect": tier, "untranspose": "kcb",
+                                  pipeline={"collect": tier, "untranspose": "neoshuf",
                                             "route": route})
         npx, (vals, adr), p = integ.multi(chunks, 0)
         res[tier] = (p.copy(), npx.copy())

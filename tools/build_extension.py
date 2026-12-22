@@ -30,7 +30,6 @@ from __future__ import absolute_import, division, print_function
 import argparse
 import glob
 import hashlib
-import io
 import json
 import os
 import re
@@ -59,9 +58,7 @@ def _sources():
         "src/pipeline/driver.c",
         "src/pipeline/registry.c",
         "src/steps/kernels.cpp",
-        "kcb/src/bitshuffle.c",
-        "bitshuffle/src/bitshuffle_core.c",
-        "bitshuffle/src/iochain.c",
+        "neoshuf/src/neoshuf.c",
         "lz4/lib/lz4.c",
     ]
     s = [os.path.join(REPO, x) for x in s]
@@ -74,8 +71,8 @@ def _include_dirs():
     return [
         C2PY_RUNTIME,
         os.path.join(REPO, "lz4", "lib"),
-        os.path.join(REPO, "kcb", "src"),
-        os.path.join(REPO, "bitshuffle", "src"),
+        os.path.join(REPO, "neoshuf", "include"),
+        os.path.join(REPO, "neoshuf", "src"),
         os.path.join(REPO, "zstd", "lib"),
     ]
 
@@ -84,74 +81,9 @@ def _rel(path):
     return os.path.relpath(path, REPO).replace(os.sep, "/")
 
 
-# (submodule, the one source its patches/<lib>/*.patch apply to)
-_PATCHED = (("lz4", "lz4/lib/lz4.c"),
-            # kcb: function-pointer dispatch on Windows, which has no ifunc
-            ("kcb", "kcb/src/bitshuffle.c"))
-
-
-def _patch_files(lib):
-    """patches/<lib>/*.patch, in order: applied to the submodule's sources at
-    build time (the submodule itself stays at the upstream commit)."""
-    return sorted(glob.glob(os.path.join(REPO, "patches", lib, "*.patch")))
-
-
-def _apply_patches(src, patches, out):
-    """Write `src` with the unified-diff hunks for its basename from `patches`
-    applied to `out`.  Strict: every hunk's context must match exactly (near
-    its stated line), or the build stops -- a submodule bump that no longer
-    takes the patch must be noticed."""
-    # Universal newlines: a CRLF checkout (core.autocrlf on Windows) of the
-    # patch or the source must still match.
-    # latin-1: any byte reads and writes back unchanged, whatever the locale.
-    with io.open(src, "r", encoding="latin-1") as f:
-        lines = f.read().split("\n")
-    name = os.path.basename(src)
-    for pf in patches:
-        with io.open(pf, "r", encoding="latin-1") as f:
-            plines = f.read().split("\n")
-        i, active = 0, False
-        while i < len(plines):
-            l = plines[i]
-            if l.startswith("+++ "):
-                active = l[4:].strip().split("/")[-1] == name
-            elif l.startswith("@@") and active:
-                start = int(re.match(r"@@ -(\d+)", l).group(1)) - 1
-                old, new = [], []
-                i += 1
-                while i < len(plines) and not plines[i].startswith(("@@", "diff ", "--- ")) \
-                        and plines[i] != "-- ":                     # format-patch signature
-
-                    h = plines[i]
-                    if h.startswith(" ") or h == "":
-                        old.append(h[1:]); new.append(h[1:])
-                    elif h.startswith("-"):
-                        old.append(h[1:])
-                    elif h.startswith("+"):
-                        new.append(h[1:])
-                    i += 1
-                while old and new and old[-1] == "" and new[-1] == "":     # trailing blank of the patch file
-                    old.pop(); new.pop()
-                hits = [k for k in range(max(0, start - 200), min(len(lines), start + 200))
-                        if lines[k:k + len(old)] == old]
-                if len(hits) != 1:
-                    raise SystemExit("patch %s does not apply to %s (hunk at line %d: %d matches)"
-                                     % (os.path.basename(pf), src, start + 1, len(hits)))
-                k = hits[0]
-                lines[k:k + len(old)] = new
-                continue
-            i += 1
-    with io.open(out, "w", encoding="latin-1", newline="") as f:
-        f.write("\n".join(lines))
-    return out
-
-
 def _digest_files():
-    """Every compiled source and every header next to one, sorted (and the
-    patches applied at build time)."""
+    """Every compiled source and every header next to one, sorted."""
     files = set(_sources())
-    for lib, _ in _PATCHED:
-        files.update(_patch_files(lib))
     src = os.path.join(REPO, "src")
     for d in [src, os.path.join(src, "pipeline"), os.path.join(src, "steps")] + _include_dirs():
         for pat in ("*.h", "*.hpp"):
@@ -288,11 +220,54 @@ def _write_build_info_c(builddir, info):
 _CXX_FLAGS = ["-std=c++11", "-fno-threadsafe-statics", "-fno-exceptions", "-fno-rtti"]
 
 
+# Code layout.  Unpinned, the speed of a hot loop moved with whatever was compiled or linked
+# before it: one constant changed in the driver made LZ4_decompress_safe ~25 % slower
+# (2026-10-04), and the mask change of 0.0.23 made the int64-to-float64 pass of csc-nosplit-int
+# ~25 % slower (FAZIT, silicon; same instructions, another address).  So every function and loop
+# starts on 64 bytes.  On x86 the branches also stay clear of 32-byte boundaries: Intel CPUs
+# with the JCC erratum microcode (Skylake to Cascade Lake) lose the decoded copy of a jump that
+# touches one.  Measured on one pinned core, two interleaved rounds, against plain -O2
+# (2026-12-05): Xeon Gold 6248 real_data x1.07, kernels x1.08 (206 of 364 rows faster, 1 slower);
+# EPYC 9654 x1.00 and x1.01.  Aligning without the branch rule cost the Xeon 2 to 5 %.
+# BSLZ4_LAYOUT_CFLAGS replaces the probed flags (empty: none).
+_ALIGN_FLAGS = ["-falign-functions=64", "-falign-loops=64"]
+_BRANCH_FLAGS = (["-Wa,-mbranches-within-32B-boundaries"],   # gcc, binutils >= 2.34
+                 ["-mbranches-within-32B-boundaries"])       # clang's integrated assembler
+
+
+def _accepted(cc, flags, builddir):
+    """True when cc compiles a one-line C file with these flags (an older assembler, or
+    another target, refuses some)."""
+    src = os.path.join(builddir, "layout_probe.c")
+    with open(src, "w") as f:
+        f.write("int bslz4_layout_probe(int x) { return x + 1; }\n")
+    try:
+        subprocess.check_output([cc] + flags + ["-c", src, "-o", src + ".o"],
+                                stderr=subprocess.STDOUT)
+        return True
+    except (subprocess.CalledProcessError, OSError):
+        return False
+
+
+def _layout_flags(cc, plat, builddir):
+    if "BSLZ4_LAYOUT_CFLAGS" in os.environ:
+        return os.environ["BSLZ4_LAYOUT_CFLAGS"].split()
+    if plat.startswith("darwin"):
+        return []
+    flags = list(_ALIGN_FLAGS) if _accepted(cc, _ALIGN_FLAGS, builddir) else []
+    if re.search(r"(x86_64|amd64|i[3-6]86|x86)$", plat):
+        for b in _BRANCH_FLAGS:
+            if _accepted(cc, b, builddir):
+                flags += b
+                break
+    return flags
+
+
 def _build_gcc(srcs, incs, outpath, plat, builddir):
     """gcc- or clang-style driver (CC/CXX from the environment)."""
     cc = os.environ.get("CC") or "gcc"
     cxx = os.environ.get("CXX") or "g++"
-    arch_flags = ["-maltivec", "-mvsx", "-DNO_WARN_X86_INTRINSICS"] if plat == "linux_ppc64le" else []
+    arch_flags = ["-maltivec", "-mvsx"] if plat == "linux_ppc64le" else []
     win = plat.startswith("win")
     if win and "clang" not in _compiler_id(cc).lower():
         # gcc on Win64 assumes 32/64-byte stack alignment it never sets up
@@ -300,6 +275,8 @@ def _build_gcc(srcs, incs, outpath, plat, builddir):
         # emit the unaligned moves instead (binutils >= 2.38).  clang (and
         # zig) realign the stack themselves.
         arch_flags = ["-Wa,-muse-unaligned-vector-move"]
+    layout = _layout_flags(cc, plat, builddir)
+    print("code layout flags: %s" % (" ".join(layout) or "none"))
     objs = []
     for s in srcs:
         obj = os.path.join(builddir, os.path.basename(s) + ".o")
@@ -307,14 +284,8 @@ def _build_gcc(srcs, incs, outpath, plat, builddir):
         cmd += ["-I%s" % i for i in incs]
         cmd += _CXX_FLAGS if s.endswith(".cpp") else []
         cmd += arch_flags
+        cmd += layout
         cmd += os.environ.get("BSLZ4_EXTRA_CFLAGS", "").split()     # e.g. PGO
-        if os.path.basename(s) == "lz4.c" and not plat.startswith("darwin"):
-            # Pin the decoder's code alignment.  Unaligned, its speed moved
-            # with whatever was linked before it: one constant changed in the
-            # driver made LZ4_decompress_safe ~25 % slower on real Eiger blocks
-            # (start at 0x30 vs 0x10 mod 64; EPYC 9454, 2026-10-04).
-            cmd += os.environ.get("BSLZ4_LZ4_CFLAGS",
-                                  "-falign-functions=64 -falign-loops=64").split()
         cmd += ["-c", s, "-o", obj]
         subprocess.check_call(cmd)
         objs.append(obj)
@@ -327,8 +298,8 @@ def _build_gcc(srcs, incs, outpath, plat, builddir):
 
 
 # The only symbols the extension exports: the module init functions (Python 3
-# and Python 2).  Everything else stays local to the .so, so the bundled lz4,
-# zstd and bitshuffle (whose headers force default visibility) and our own C
+# and Python 2).  Everything else stays local to the .so, so the bundled lz4
+# and zstd (whose headers force default visibility), neoshuf and our own C
 # functions cannot collide with, or be interposed by, the same names in another
 # loaded library.  Done at link time so the compiled code does not change.
 # Windows needs nothing: only __declspec(dllexport) symbols are exported there,
@@ -391,16 +362,6 @@ def main():
     outpath = os.path.join(outdir, outname)
 
     srcs = _sources()
-    builddir_ = os.path.abspath(args.build_dir or os.path.join(REPO, "build", "build_extension"))
-    _makedirs(builddir_)
-    for lib, rel in _PATCHED:
-        if _patch_files(lib):
-            # the submodule stays at the upstream commit; our patches
-            # (patches/<lib>) go into a copy compiled in its place
-            orig = os.path.join(REPO, rel)
-            patched = _apply_patches(orig, _patch_files(lib),
-                                     os.path.join(builddir_, os.path.basename(rel)))
-            srcs = [patched if s == orig else s for s in srcs]
     incs = _include_dirs()
     builddir = os.path.abspath(args.build_dir or os.path.join(REPO, "build", "build_extension"))
     _makedirs(builddir)
