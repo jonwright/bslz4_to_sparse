@@ -4,10 +4,10 @@ which compiles the kernels with NVRTC, and the driver backend, which needs only 
 (the kernels are precompiled in bslz4_kernels.fatbin).  cupy is used when it imports, else the
 driver backend; BSLZ4_CUDA_BACKEND=cupy or =driver chooses.  See _gpu.py for the differences.
 
-Porting to other devices (design note): the lz4 decoder is the only part tied to NVIDIA's 32-lane
-warps.  A future port, or zstd on the GPU, is expected to decompress on the CPU (without the bit
-shuffle) and then run the shuffle, the matrix product and the collect on the device; those kernels
-are small and need only a subgroup shuffle/ballot, shared memory and a barrier.  The CPU classes are
+Porting to other devices (design note): the builtin lz4 decoder is the only part tied to
+NVIDIA's 32-lane warps.  Bitshuffle-zstd chunks and LZ4 chunks with non-8 kB blocks are decoded
+on the GPU when the optional `slabitz` package is installed (`decoder="auto"`, or
+`decoder="slabitz"` / `BSLZ4_DECODER=slabitz` to use it for 8 kB LZ4 too).  The CPU classes are
 the test oracle for any such port."""
 
 from __future__ import absolute_import, division, print_function
